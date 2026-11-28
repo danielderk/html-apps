@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>HTML Apps</title>
+  <link rel="icon" id="svg-favicon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='46' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='40' font-weight='800'%3ES%3C/text%3E%3C/svg%3E">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="HTML Apps">
@@ -275,6 +276,15 @@
       transform: scale(0.988);
     }
 
+    .app-card-wrap {
+      position: relative;
+    }
+
+    .app-card.app-launch-card {
+      min-height: 88px;
+      padding-left: 86px;
+    }
+
     .app-icon {
       flex: 0 0 48px;
       width: 48px;
@@ -285,35 +295,331 @@
       justify-content: center;
     }
 
-    .app-icon svg {
+    .app-icon-btn {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(24, 24, 27, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: transform 120ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    .app-icon-btn:hover {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+    }
+
+    .app-icon-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-icon-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .app-icon svg,
+    .app-icon-btn svg {
       width: 24px;
       height: 24px;
       stroke-width: 1.85;
     }
 
-    .icon-valley {
+    .icon-valley,
+    .tint-emerald {
       background: #ecfdf5;
       color: #047857;
     }
 
-    .icon-unboxed {
+    .icon-unboxed,
+    .tint-amber {
       background: #fffbeb;
       color: #b45309;
     }
 
-    .icon-guitar {
+    .icon-guitar,
+    .tint-indigo {
       background: #eef2ff;
       color: #4338ca;
     }
 
-    .icon-health {
+    .icon-health,
+    .tint-rose {
       background: #fff1f2;
       color: #be123c;
     }
 
-    .icon-custom {
+    .icon-custom,
+    .tint-sky {
       background: #f0f9ff;
       color: #0369a1;
+    }
+
+    .tint-violet {
+      background: #f5f3ff;
+      color: #6d28d9;
+    }
+
+    .tint-teal {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .tint-slate {
+      background: #f4f4f5;
+      color: #3f3f46;
+    }
+
+    .icon-picker-section {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    .icon-edit-heading {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .icon-picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-3);
+    }
+
+    .selected-icon-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .selected-icon-preview {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 24, 27, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .selected-icon-preview svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.85;
+    }
+
+    .selected-icon-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .selected-icon-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .selected-icon-status-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .selected-icon-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .link-btn[hidden] {
+      display: none;
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .icon-search-wrap {
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    @media (max-width: 560px) {
+      .icon-search-wrap {
+        max-width: 100%;
+      }
+    }
+
+    .suggested-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-3);
+    }
+
+    .suggested-row[hidden] {
+      display: none;
+    }
+
+    .suggested-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .suggested-chip {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #faf9f5;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .suggested-chip:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .suggested-chip.is-selected {
+      border-color: var(--brand);
+      background: #eef2ff;
+      color: var(--brand);
+    }
+
+    .suggested-chip:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .suggested-chip-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .suggested-chip-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 8px;
+      max-height: 164px;
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 12px;
+      background: #faf9f5;
+      border: 1px solid var(--border);
+    }
+
+    .icon-grid[hidden] {
+      display: none;
+    }
+
+    .icon-tile {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      width: 100%;
+      min-height: 44px;
+      aspect-ratio: 1;
+      padding: 0;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 100ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .icon-tile svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.85;
+    }
+
+    .icon-tile:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .icon-tile.is-selected {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.2);
+    }
+
+    .icon-tile:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .icon-search-empty {
+      padding: var(--space-4);
+      border-radius: 12px;
+      background: #faf9f5;
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .icon-search-empty[hidden] {
+      display: none;
     }
 
     .app-card.is-remove-mode {
@@ -438,12 +744,60 @@
               <input class="field-input mono" id="app-file-input" type="text" placeholder="e.g., project-planner.html" autocomplete="off" autocapitalize="none" spellcheck="false">
             </div>
           </div>
+
+          <div class="icon-picker-section">
+            <div class="icon-picker-top">
+              <div class="selected-icon-summary">
+                <span class="selected-icon-preview tint-sky" id="add-icon-preview" aria-hidden="true"></span>
+                <div class="selected-icon-text">
+                  <span class="selected-icon-title">App Icon</span>
+                  <div class="selected-icon-status-row">
+                    <span class="selected-icon-status" id="add-icon-status"></span>
+                    <button type="button" class="link-btn" id="add-icon-reset-btn" hidden>Use suggested</button>
+                  </div>
+                </div>
+              </div>
+              <div class="icon-search-wrap">
+                <input class="field-input" id="add-icon-search" type="search" placeholder="Search icons (e.g., chart, ruler, home)..." aria-label="Search icons" autocomplete="off" autocapitalize="none" spellcheck="false">
+              </div>
+            </div>
+            <div class="suggested-row" id="add-suggested-row"></div>
+            <div class="icon-grid" id="add-icon-grid" role="listbox" aria-label="Available icons"></div>
+            <div class="icon-search-empty" id="add-icon-empty" hidden>No matching icons found. Try another keyword.</div>
+          </div>
+
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <div class="form-actions">
             <button type="button" class="btn btn-secondary" id="cancel-add-btn">Cancel</button>
             <button type="submit" class="btn btn-primary">Add App</button>
           </div>
         </form>
+      </section>
+
+      <section class="add-panel" id="icon-edit-panel" aria-label="Change app icon" hidden>
+        <p class="icon-edit-heading">Change icon for <span id="edit-icon-app-name"></span></p>
+        <div class="icon-picker-top">
+          <div class="selected-icon-summary">
+            <span class="selected-icon-preview tint-sky" id="edit-icon-preview" aria-hidden="true"></span>
+            <div class="selected-icon-text">
+              <span class="selected-icon-title">Selected Icon</span>
+              <div class="selected-icon-status-row">
+                <span class="selected-icon-status" id="edit-icon-status"></span>
+                <button type="button" class="link-btn" id="edit-icon-suggest-btn" hidden>Use suggested</button>
+              </div>
+            </div>
+          </div>
+          <div class="icon-search-wrap">
+            <input class="field-input" id="edit-icon-search" type="search" placeholder="Search icons (e.g., chart, ruler, home)..." aria-label="Search icons" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+        </div>
+        <div class="suggested-row" id="edit-suggested-row"></div>
+        <div class="icon-grid" id="edit-icon-grid" role="listbox" aria-label="Available icons"></div>
+        <div class="icon-search-empty" id="edit-icon-empty" hidden>No matching icons found. Try another keyword.</div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-icon-btn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="save-edit-icon-btn">Save Icon</button>
+        </div>
       </section>
 
       <div class="app-grid" id="app-grid">
@@ -520,6 +874,42 @@
             </svg>
           </span>
         </button>
+
+        <button type="button" class="app-card" data-file="https://danielderk.github.io/vacation/">
+          <span class="app-icon tint-sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Vacation</span>
+            <span class="app-file">danielderk.github.io/vacation/</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="app-card" data-file="https://danielderk.github.io/guitar/">
+          <span class="app-icon icon-guitar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Guitar</span>
+            <span class="app-file">danielderk.github.io/guitar/</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
       </div>
 
       <div class="empty-state" id="empty-state" hidden>
@@ -532,21 +922,369 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'html_apps_launcher_items_v1';
+      try {
+        var favCanvas = document.createElement('canvas');
+        favCanvas.width = 180;
+        favCanvas.height = 180;
+        var ctx2d = favCanvas.getContext('2d');
+        if (ctx2d) {
+          ctx2d.beginPath();
+          ctx2d.arc(90, 90, 90, 0, Math.PI * 2);
+          ctx2d.fillStyle = '#000000';
+          ctx2d.fill();
+          ctx2d.fillStyle = '#ffffff';
+          ctx2d.font = '800 112px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+          ctx2d.textAlign = 'center';
+          ctx2d.textBaseline = 'alphabetic';
+          ctx2d.fillText('S', 90, 129);
+          var pngDataUrl = favCanvas.toDataURL('image/png');
 
-      var DEFAULT_APPS = [
-        { name: '99 Happy Valley Plan', file: '99HappyValley-plan.html', icon: 'valley' },
-        { name: 'Unboxed Plan Tool', file: 'Unboxed_Plan_Tool.html', icon: 'unboxed' },
-        { name: "Dad's Guitar Academy", file: 'dad-guitar-academy.html', icon: 'guitar' },
-        { name: 'Health', file: 'health.html', icon: 'health' }
+          var pngFavicon = document.createElement('link');
+          pngFavicon.rel = 'icon';
+          pngFavicon.type = 'image/png';
+          pngFavicon.sizes = '180x180';
+          pngFavicon.href = pngDataUrl;
+          var svgFavicon = document.getElementById('svg-favicon');
+          if (svgFavicon && svgFavicon.parentNode) {
+            svgFavicon.parentNode.insertBefore(pngFavicon, svgFavicon);
+          } else {
+            document.head.appendChild(pngFavicon);
+          }
+
+          var touchIcon = document.createElement('link');
+          touchIcon.rel = 'apple-touch-icon';
+          touchIcon.href = pngDataUrl;
+          document.head.appendChild(touchIcon);
+        }
+      } catch (e) {
+        // SVG favicon in <head> remains active
+      }
+
+      var STORAGE_KEY = 'html_apps_launcher_items_v1';
+      var PREV_REPO_SEED_KEY = 'html_apps_launcher_prev_repos_v1';
+
+      var PREV_REPO_APPS = [
+        { name: 'Vacation', file: 'https://danielderk.github.io/vacation/', icon: 'plane', iconManual: true },
+        { name: 'Guitar', file: 'https://danielderk.github.io/guitar/', icon: 'guitar', iconManual: true }
       ];
 
-      var ICON_SVGS = {
-        valley: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9v11h14V9" /><path d="M9.5 20v-6h5v6" /></svg>',
-        unboxed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>',
-        guitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>',
-        health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>',
-        custom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M7 6.5h.01" /><path d="M10 6.5h.01" /></svg>'
+      var DEFAULT_APPS = [
+        { name: '99 Happy Valley Plan', file: '99HappyValley-plan.html', icon: 'valley', iconManual: true },
+        { name: 'Unboxed Plan Tool', file: 'Unboxed_Plan_Tool.html', icon: 'unboxed', iconManual: true },
+        { name: "Dad's Guitar Academy", file: 'dad-guitar-academy.html', icon: 'guitar', iconManual: true },
+        { name: 'Health', file: 'health.html', icon: 'health', iconManual: true }
+      ].concat(PREV_REPO_APPS);
+
+      var ICON_CATALOG = [
+        {
+          id: 'valley',
+          label: 'Home & Property',
+          tint: 'tint-emerald',
+          keywords: ['home', 'house', 'property', 'properties', 'estate', 'real', 'valley', 'address', 'mortgage', 'rent', 'rental', 'remodel', 'room', 'cabin', 'cottage', 'residence', 'living'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9v11h14V9" /><path d="M9.5 20v-6h5v6" /></svg>'
+        },
+        {
+          id: 'mountain',
+          label: 'Retreat & Outdoors',
+          tint: 'tint-emerald',
+          keywords: ['mountain', 'retreat', 'retreats', 'outdoor', 'outdoors', 'hike', 'hiking', 'trail', 'camp', 'camping', 'nature', 'park', 'land', 'landscape', 'adventure', 'trees'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>'
+        },
+        {
+          id: 'unboxed',
+          label: 'Package & Inventory',
+          tint: 'tint-amber',
+          keywords: ['box', 'unboxed', 'package', 'parcel', 'shipping', 'inventory', 'sku', 'assortment', 'product', 'products', 'warehouse', 'crate', 'supply', 'cube', 'order'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>'
+        },
+        {
+          id: 'ruler',
+          label: 'Measure & Blueprint',
+          tint: 'tint-amber',
+          keywords: ['measure', 'ruler', 'dimension', 'dimensions', 'size', 'scale', 'blueprint', 'cabinet', 'reface', 'refacing', 'spec', 'specs', 'layout', 'drafting', 'floorplan', 'inches', 'feet'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg>'
+        },
+        {
+          id: 'wrench',
+          label: 'Tools & Support',
+          tint: 'tint-slate',
+          keywords: ['wrench', 'repair', 'fix', 'support', 'maintenance', 'hardware', 'build', 'builder', 'diy', 'workshop', 'service', 'triage', 'troubleshoot', 'mechanic'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" /></svg>'
+        },
+        {
+          id: 'guitar',
+          label: 'Music & Audio',
+          tint: 'tint-indigo',
+          keywords: ['guitar', 'music', 'song', 'songs', 'chord', 'chords', 'audio', 'piano', 'band', 'tune', 'practice', 'academy', 'sound', 'instrument', 'playlist', 'podcast'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>'
+        },
+        {
+          id: 'health',
+          label: 'Health & Vitals',
+          tint: 'tint-rose',
+          keywords: ['health', 'medical', 'pulse', 'vital', 'vitals', 'doctor', 'wellness', 'clinic', 'symptom', 'meds', 'medicine', 'recovery', 'sleep', 'ecg', 'hospital'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>'
+        },
+        {
+          id: 'dumbbell',
+          label: 'Fitness & Workout',
+          tint: 'tint-rose',
+          keywords: ['fitness', 'workout', 'gym', 'exercise', 'weight', 'weights', 'lift', 'lifting', 'strength', 'training', 'run', 'running', 'cardio', 'sport', 'steps', 'athletic'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11" /><path d="m21 21-1-1" /><path d="m3 3 1 1" /><path d="m18 22 4-4" /><path d="m2 6 4-4" /><path d="m3 10 7-7" /><path d="m14 21 7-7" /></svg>'
+        },
+        {
+          id: 'heart',
+          label: 'Heart & Care',
+          tint: 'tint-rose',
+          keywords: ['heart', 'love', 'care', 'wedding', 'life', 'gratitude', 'faith', 'prayer', 'charity', 'favorite', 'mental', 'mindfulness'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>'
+        },
+        {
+          id: 'wallet',
+          label: 'Budget & Finance',
+          tint: 'tint-emerald',
+          keywords: ['budget', 'finance', 'financial', 'money', 'wallet', 'cash', 'dollar', 'expense', 'expenses', 'income', 'tax', 'taxes', 'invest', 'investment', 'investments', 'roi', 'loan', 'bank', 'savings', 'wealth', 'price', 'pricing', 'cost', 'bill', 'pay'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>'
+        },
+        {
+          id: 'calculator',
+          label: 'Calculator & Estimator',
+          tint: 'tint-indigo',
+          keywords: ['calculator', 'calc', 'estimate', 'estimator', 'math', 'convert', 'converter', 'formula', 'quote', 'number', 'numbers', 'split', 'tip', 'rate'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="10" x2="8.01" y2="10" /><line x1="12" y1="10" x2="12.01" y2="10" /><line x1="16" y1="10" x2="16.01" y2="10" /><line x1="8" y1="14" x2="8.01" y2="14" /><line x1="12" y1="14" x2="12.01" y2="14" /><line x1="16" y1="14" x2="16.01" y2="14" /><line x1="8" y1="18" x2="8.01" y2="18" /><line x1="12" y1="18" x2="16" y2="18" /></svg>'
+        },
+        {
+          id: 'chart',
+          label: 'Analytics & Charts',
+          tint: 'tint-indigo',
+          keywords: ['chart', 'charts', 'analytics', 'dashboard', 'stats', 'metric', 'metrics', 'kpi', 'report', 'reports', 'trend', 'data', 'graph', 'sales', 'revenue', 'analysis', 'score'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /><line x1="3" y1="20" x2="21" y2="20" /></svg>'
+        },
+        {
+          id: 'calendar',
+          label: 'Calendar & Schedule',
+          tint: 'tint-sky',
+          keywords: ['calendar', 'schedule', 'scheduler', 'date', 'dates', 'event', 'events', 'timeline', 'roadmap', 'release', 'weekly', 'daily', 'monthly', 'meeting', 'agenda', 'booking'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /></svg>'
+        },
+        {
+          id: 'checklist',
+          label: 'Tasks & Checklist',
+          tint: 'tint-teal',
+          keywords: ['task', 'tasks', 'todo', 'check', 'checklist', 'habit', 'habits', 'goal', 'goals', 'routine', 'chore', 'chores', 'list', 'action', 'done', 'items'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1" /><path d="m3 17 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>'
+        },
+        {
+          id: 'clipboard',
+          label: 'Clipboard & Audit',
+          tint: 'tint-teal',
+          keywords: ['clipboard', 'audit', 'validate', 'validation', 'validator', 'inspect', 'inspection', 'qa', 'review', 'survey', 'form', 'intake', 'summary', 'request', 'log', 'ticket'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 12h6" /><path d="M9 16h6" /></svg>'
+        },
+        {
+          id: 'fileText',
+          label: 'Notes & Docs',
+          tint: 'tint-slate',
+          keywords: ['note', 'notes', 'doc', 'docs', 'document', 'journal', 'write', 'writing', 'draft', 'memo', 'resume', 'cv', 'letter', 'text', 'wiki', 'article', 'markdown'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg>'
+        },
+        {
+          id: 'book',
+          label: 'Book & Study',
+          tint: 'tint-violet',
+          keywords: ['book', 'books', 'read', 'reading', 'study', 'learn', 'learning', 'course', 'lesson', 'school', 'educere', 'education', 'quiz', 'flashcard', 'exam', 'bible', 'scripture', 'guide', 'manual'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>'
+        },
+        {
+          id: 'sparkles',
+          label: 'AI & Magic',
+          tint: 'tint-violet',
+          keywords: ['ai', 'sparkles', 'prompt', 'magic', 'smart', 'assistant', 'gemini', 'claude', 'gpt', 'brain', 'robot', 'generate', 'generator', 'studio'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /><path d="M5 3v4" /><path d="M3 5h4" /><path d="M19 17v4" /><path d="M17 19h4" /></svg>'
+        },
+        {
+          id: 'lightbulb',
+          label: 'Ideas & Strategy',
+          tint: 'tint-amber',
+          keywords: ['idea', 'ideas', 'lightbulb', 'lamp', 'brainstorm', 'concept', 'concepts', 'strategy', 'innovation', 'tip', 'tips', 'vision'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>'
+        },
+        {
+          id: 'code',
+          label: 'Code & Dev',
+          tint: 'tint-indigo',
+          keywords: ['code', 'dev', 'developer', 'script', 'json', 'xml', 'edi', 'api', 'payload', 'html', 'css', 'js', 'terminal', 'git', 'debug', 'mapping', 'parser'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>'
+        },
+        {
+          id: 'briefcase',
+          label: 'Project & Business',
+          tint: 'tint-slate',
+          keywords: ['work', 'business', 'project', 'projects', 'venture', 'ventures', 'portfolio', 'company', 'office', 'career', 'job', 'client', 'ops', 'operations', 'master'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>'
+        },
+        {
+          id: 'layers',
+          label: 'Workflow & System',
+          tint: 'tint-indigo',
+          keywords: ['layers', 'stack', 'workflow', 'process', 'system', 'architecture', 'flow', 'diagram', 'pipeline', 'platform', 'suite', 'module'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>'
+        },
+        {
+          id: 'sliders',
+          label: 'Settings & Config',
+          tint: 'tint-slate',
+          keywords: ['settings', 'config', 'configuration', 'sliders', 'control', 'controls', 'setup', 'options', 'preferences', 'admin', 'tune'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" /><line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" /><line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" /><line x1="2" y1="14" x2="6" y2="14" /><line x1="10" y1="8" x2="14" y2="8" /><line x1="18" y1="16" x2="22" y2="16" /></svg>'
+        },
+        {
+          id: 'palette',
+          label: 'Design & Brand',
+          tint: 'tint-violet',
+          keywords: ['palette', 'color', 'colors', 'design', 'brand', 'branding', 'logo', 'theme', 'style', 'art', 'paint', 'ui', 'ux', 'canvas', 'swatch', 'kit'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h1.99c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z" /></svg>'
+        },
+        {
+          id: 'compass',
+          label: 'Map & Explore',
+          tint: 'tint-sky',
+          keywords: ['map', 'compass', 'travel', 'trip', 'route', 'explore', 'direction', 'location', 'gps', 'pin', 'tour', 'atlas', 'discover'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>'
+        },
+        {
+          id: 'plane',
+          label: 'Flight & Travel',
+          tint: 'tint-sky',
+          keywords: ['flight', 'flights', 'plane', 'airport', 'airline', 'itinerary', 'vacation', 'passport', 'hotel', 'pack', 'packing'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>'
+        },
+        {
+          id: 'car',
+          label: 'Car & Mileage',
+          tint: 'tint-slate',
+          keywords: ['car', 'auto', 'vehicle', 'truck', 'drive', 'driving', 'mileage', 'fuel', 'gas', 'ev', 'garage', 'commute', 'fleet'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg>'
+        },
+        {
+          id: 'utensils',
+          label: 'Food & Recipes',
+          tint: 'tint-amber',
+          keywords: ['food', 'meal', 'meals', 'recipe', 'recipes', 'cook', 'cooking', 'kitchen', 'diet', 'macro', 'macros', 'nutrition', 'calorie', 'calories', 'grocery', 'groceries', 'menu', 'dinner', 'coffee'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>'
+        },
+        {
+          id: 'shopping',
+          label: 'Shopping & Retail',
+          tint: 'tint-amber',
+          keywords: ['shop', 'shopping', 'cart', 'store', 'buy', 'wishlist', 'retail', 'commerce', 'market', 'vendor', 'supplier', 'gift', 'catalog'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>'
+        },
+        {
+          id: 'clock',
+          label: 'Timer & Focus',
+          tint: 'tint-amber',
+          keywords: ['time', 'timer', 'clock', 'pomodoro', 'countdown', 'stopwatch', 'hour', 'hours', 'focus', 'timesheet', 'reminder', 'alarm', 'outage', 'uptime'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>'
+        },
+        {
+          id: 'users',
+          label: 'People & Family',
+          tint: 'tint-teal',
+          keywords: ['team', 'people', 'users', 'user', 'person', 'family', 'kids', 'dad', 'mom', 'contact', 'contacts', 'crm', 'directory', 'staff', 'member', 'group'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>'
+        },
+        {
+          id: 'camera',
+          label: 'Photo & Video',
+          tint: 'tint-violet',
+          keywords: ['camera', 'photo', 'photos', 'video', 'image', 'media', 'production', 'productions', 'gallery', 'screen', 'recording', 'film'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>'
+        },
+        {
+          id: 'bolt',
+          label: 'Quick & Power',
+          tint: 'tint-amber',
+          keywords: ['bolt', 'zap', 'flash', 'quick', 'fast', 'power', 'energy', 'electric', 'solar', 'shortcut', 'automation', 'launch', 'instant'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>'
+        },
+        {
+          id: 'shield',
+          label: 'Security & Policy',
+          tint: 'tint-teal',
+          keywords: ['shield', 'security', 'privacy', 'safe', 'vault', 'lock', 'password', 'policy', 'terms', 'legal', 'compliance', 'insurance', 'backup'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>'
+        },
+        {
+          id: 'award',
+          label: 'Award & Milestone',
+          tint: 'tint-amber',
+          keywords: ['award', 'trophy', 'medal', 'star', 'cert', 'certification', 'win', 'milestone', 'rank', 'badge', 'scorecard', 'achievement'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>'
+        },
+        {
+          id: 'globe',
+          label: 'Web & Portal',
+          tint: 'tint-sky',
+          keywords: ['globe', 'web', 'world', 'site', 'portal', 'network', 'online', 'link', 'links', 'bookmark', 'bookmarks', 'domain', 'language'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>'
+        },
+        {
+          id: 'message',
+          label: 'Chat & Feedback',
+          tint: 'tint-sky',
+          keywords: ['chat', 'message', 'messages', 'feedback', 'comment', 'comments', 'question', 'interview', 'communication', 'social'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>'
+        },
+        {
+          id: 'mail',
+          label: 'Mail & Outreach',
+          tint: 'tint-sky',
+          keywords: ['mail', 'email', 'inbox', 'newsletter', 'send', 'outreach', 'invite', 'invitation', 'post'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>'
+        },
+        {
+          id: 'sun',
+          label: 'Weather & Garden',
+          tint: 'tint-amber',
+          keywords: ['sun', 'weather', 'morning', 'day', 'garden', 'plant', 'plants', 'lawn', 'yard', 'summer', 'forecast'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>'
+        },
+        {
+          id: 'custom',
+          label: 'App Window',
+          tint: 'tint-sky',
+          keywords: ['app', 'window', 'browser', 'custom', 'default', 'general', 'page', 'launcher'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M7 6.5h.01" /><path d="M10 6.5h.01" /></svg>'
+        }
+      ];
+
+      var ICON_BY_ID = {};
+      ICON_CATALOG.forEach(function (entry) {
+        ICON_BY_ID[entry.id] = entry;
+      });
+
+      var FALLBACK_SUGGESTION_IDS = ['checklist', 'calendar', 'calculator', 'chart', 'fileText', 'sparkles'];
+
+      var GENERIC_TOKEN_MAP = {
+        app: true,
+        apps: true,
+        tool: true,
+        tools: true,
+        plan: true,
+        planner: true,
+        tracker: true,
+        page: true,
+        hub: true,
+        my: true,
+        new: true
+      };
+
+      var GENERIC_FALLBACK_ICON_MAP = {
+        plan: 'calendar',
+        planner: 'calendar',
+        tracker: 'checklist',
+        tool: 'wrench',
+        tools: 'wrench'
       };
 
       var ARROW_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>';
@@ -570,24 +1308,320 @@
       var formError = document.getElementById('form-error');
       var cancelAddBtn = document.getElementById('cancel-add-btn');
 
-      var isRemoveMode = false;
+      var iconEditPanel = document.getElementById('icon-edit-panel');
+      var editIconAppNameEl = document.getElementById('edit-icon-app-name');
+      var cancelEditIconBtn = document.getElementById('cancel-edit-icon-btn');
+      var saveEditIconBtn = document.getElementById('save-edit-icon-btn');
 
-      function loadApps() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw !== null) {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              return parsed.filter(function (item) {
-                return item && typeof item.name === 'string' && typeof item.file === 'string';
-              });
-            }
-          }
-        } catch (e) {
-          // Fallback to default apps when storage is unavailable
-        }
-        return DEFAULT_APPS.slice();
+      var isRemoveMode = false;
+      var editingAppIndex = -1;
+      var lastIconTriggerBtn = null;
+
+      function getIconEntry(iconId) {
+        return ICON_BY_ID[iconId] || ICON_BY_ID.custom;
       }
+
+      function tokenizeContext(nameText, fileText) {
+        var cleanedFile = String(fileText || '')
+          .replace(/^https?:\/\/[^/]+\//i, '')
+          .replace(/[?#].*$/, '')
+          .replace(/\/+$/, '')
+          .replace(/\.html?$/i, '');
+
+        var combined = (String(nameText || '') + ' ' + cleanedFile)
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .toLowerCase();
+
+        var rawParts = combined.split(/[^a-z0-9]+/);
+        var seen = {};
+        var tokens = [];
+        rawParts.forEach(function (part) {
+          if (part.length >= 2 && !seen[part]) {
+            seen[part] = true;
+            tokens.push(part);
+          }
+        });
+        return tokens;
+      }
+
+      function getContextualSuggestions(nameText, fileText) {
+        var tokens = tokenizeContext(nameText, fileText);
+        if (tokens.length === 0) {
+          return {
+            bestMatch: null,
+            suggestions: FALLBACK_SUGGESTION_IDS.map(getIconEntry)
+          };
+        }
+
+        var scored = [];
+        ICON_CATALOG.forEach(function (entry) {
+          if (entry.id === 'custom') return;
+          var score = 0;
+
+          tokens.forEach(function (tok) {
+            var isGeneric = Boolean(GENERIC_TOKEN_MAP[tok]);
+            var exactPts = isGeneric ? 4 : 12;
+            var stemPts = isGeneric ? 2 : 7;
+
+            if (GENERIC_FALLBACK_ICON_MAP[tok] === entry.id) {
+              score += 5;
+            }
+
+            for (var i = 0; i < entry.keywords.length; i++) {
+              var kw = entry.keywords[i];
+              if (kw === tok) {
+                score += exactPts;
+                break;
+              }
+              if (tok.length >= 3 && (kw.indexOf(tok) === 0 || tok.indexOf(kw) === 0)) {
+                score += stemPts;
+                break;
+              }
+              if (tok.length >= 4 && kw.indexOf(tok) !== -1) {
+                score += 3;
+                break;
+              }
+            }
+          });
+
+          if (score > 0) {
+            scored.push({ entry: entry, score: score });
+          }
+        });
+
+        scored.sort(function (a, b) {
+          return b.score - a.score;
+        });
+
+        var topEntries = scored.slice(0, 6).map(function (s) {
+          return s.entry;
+        });
+
+        var bestMatch = topEntries.length > 0 ? topEntries[0] : null;
+
+        if (topEntries.length < 5) {
+          FALLBACK_SUGGESTION_IDS.forEach(function (id) {
+            if (topEntries.length >= 5) return;
+            var candidate = getIconEntry(id);
+            var alreadyIncluded = topEntries.some(function (item) {
+              return item.id === candidate.id;
+            });
+            if (!alreadyIncluded) {
+              topEntries.push(candidate);
+            }
+          });
+        }
+
+        return {
+          bestMatch: bestMatch,
+          suggestions: topEntries
+        };
+      }
+
+      function filterIconCatalog(query) {
+        var terms = String(query || '')
+          .toLowerCase()
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+
+        if (terms.length === 0) {
+          return ICON_CATALOG;
+        }
+
+        return ICON_CATALOG.filter(function (entry) {
+          var haystack = (entry.id + ' ' + entry.label + ' ' + entry.keywords.join(' ')).toLowerCase();
+          return terms.every(function (term) {
+            return haystack.indexOf(term) !== -1;
+          });
+        });
+      }
+
+      function createIconPickerController(opts) {
+        var previewEl = opts.previewEl;
+        var statusEl = opts.statusEl;
+        var resetBtn = opts.resetBtn;
+        var searchInput = opts.searchInput;
+        var suggestedRowEl = opts.suggestedRowEl;
+        var gridContainerEl = opts.gridContainerEl;
+        var emptySearchEl = opts.emptySearchEl;
+
+        var state = {
+          selectedId: 'custom',
+          isManual: false,
+          suggestedId: null,
+          contextName: '',
+          contextFile: ''
+        };
+
+        function updatePreviewUI() {
+          var currentEntry = getIconEntry(state.selectedId);
+          previewEl.className = 'selected-icon-preview ' + currentEntry.tint;
+          previewEl.innerHTML = currentEntry.svg;
+
+          if (!state.isManual && state.suggestedId) {
+            statusEl.textContent = 'Suggested: ' + currentEntry.label;
+            resetBtn.hidden = true;
+          } else if (state.isManual) {
+            statusEl.textContent = currentEntry.label;
+            resetBtn.hidden = !state.suggestedId || state.suggestedId === state.selectedId;
+          } else {
+            statusEl.textContent = 'Type an app name to auto-suggest';
+            resetBtn.hidden = true;
+          }
+        }
+
+        function renderSuggestedChips(suggestions, hasBestMatch) {
+          suggestedRowEl.textContent = '';
+          var hasSearch = searchInput.value.trim().length > 0;
+          if (hasSearch) {
+            suggestedRowEl.hidden = true;
+            return;
+          }
+
+          suggestedRowEl.hidden = false;
+          var caption = document.createElement('span');
+          caption.className = 'suggested-caption';
+          caption.textContent = hasBestMatch ? 'Suggested:' : 'Popular:';
+          suggestedRowEl.appendChild(caption);
+
+          suggestions.forEach(function (entry) {
+            var chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'suggested-chip' + (entry.id === state.selectedId ? ' is-selected' : '');
+
+            var chipIcon = document.createElement('span');
+            chipIcon.className = 'suggested-chip-icon ' + entry.tint;
+            chipIcon.setAttribute('aria-hidden', 'true');
+            chipIcon.innerHTML = entry.svg;
+
+            var chipText = document.createElement('span');
+            chipText.textContent = entry.label;
+
+            chip.appendChild(chipIcon);
+            chip.appendChild(chipText);
+
+            chip.addEventListener('click', function () {
+              state.selectedId = entry.id;
+              state.isManual = true;
+              refreshUI();
+            });
+
+            suggestedRowEl.appendChild(chip);
+          });
+        }
+
+        function renderGrid() {
+          var matches = filterIconCatalog(searchInput.value);
+          gridContainerEl.textContent = '';
+
+          if (matches.length === 0) {
+            gridContainerEl.hidden = true;
+            emptySearchEl.hidden = false;
+            return;
+          }
+
+          gridContainerEl.hidden = false;
+          emptySearchEl.hidden = true;
+
+          matches.forEach(function (entry) {
+            var tile = document.createElement('button');
+            tile.type = 'button';
+            var isSelected = entry.id === state.selectedId;
+            tile.className = 'icon-tile ' + entry.tint + (isSelected ? ' is-selected' : '');
+            tile.setAttribute('role', 'option');
+            tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            tile.setAttribute('aria-label', entry.label);
+            tile.setAttribute('title', entry.label);
+            tile.innerHTML = entry.svg;
+
+            tile.addEventListener('click', function () {
+              state.selectedId = entry.id;
+              state.isManual = true;
+              refreshUI();
+            });
+
+            gridContainerEl.appendChild(tile);
+          });
+        }
+
+        function refreshUI() {
+          var ctx = getContextualSuggestions(state.contextName, state.contextFile);
+          state.suggestedId = ctx.bestMatch ? ctx.bestMatch.id : null;
+
+          if (!state.isManual) {
+            state.selectedId = state.suggestedId || 'custom';
+          }
+
+          updatePreviewUI();
+          renderSuggestedChips(ctx.suggestions, Boolean(ctx.bestMatch));
+          renderGrid();
+        }
+
+        searchInput.addEventListener('input', function () {
+          refreshUI();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          if (state.suggestedId) {
+            state.selectedId = state.suggestedId;
+            state.isManual = false;
+            refreshUI();
+          }
+        });
+
+        return {
+          setContext: function (nameVal, fileVal) {
+            state.contextName = nameVal;
+            state.contextFile = fileVal;
+            refreshUI();
+          },
+          openForNew: function () {
+            state.selectedId = 'custom';
+            state.isManual = false;
+            state.suggestedId = null;
+            state.contextName = '';
+            state.contextFile = '';
+            searchInput.value = '';
+            refreshUI();
+          },
+          openForExisting: function (app) {
+            state.contextName = app.name;
+            state.contextFile = app.file;
+            state.selectedId = ICON_BY_ID[app.icon] ? app.icon : 'custom';
+            state.isManual = true;
+            searchInput.value = '';
+            refreshUI();
+          },
+          getSelection: function () {
+            return {
+              icon: state.selectedId,
+              iconManual: state.isManual
+            };
+          }
+        };
+      }
+
+      var addIconPicker = createIconPickerController({
+        previewEl: document.getElementById('add-icon-preview'),
+        statusEl: document.getElementById('add-icon-status'),
+        resetBtn: document.getElementById('add-icon-reset-btn'),
+        searchInput: document.getElementById('add-icon-search'),
+        suggestedRowEl: document.getElementById('add-suggested-row'),
+        gridContainerEl: document.getElementById('add-icon-grid'),
+        emptySearchEl: document.getElementById('add-icon-empty')
+      });
+
+      var editIconPicker = createIconPickerController({
+        previewEl: document.getElementById('edit-icon-preview'),
+        statusEl: document.getElementById('edit-icon-status'),
+        resetBtn: document.getElementById('edit-icon-suggest-btn'),
+        searchInput: document.getElementById('edit-icon-search'),
+        suggestedRowEl: document.getElementById('edit-suggested-row'),
+        gridContainerEl: document.getElementById('edit-icon-grid'),
+        emptySearchEl: document.getElementById('edit-icon-empty')
+      });
 
       function saveApps(list) {
         try {
@@ -597,19 +1631,106 @@
         }
       }
 
+      function loadApps() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              var upgraded = false;
+              var validApps = parsed.filter(function (item) {
+                return item && typeof item.name === 'string' && typeof item.file === 'string';
+              }).map(function (item) {
+                var copy = {
+                  name: item.name,
+                  file: item.file,
+                  icon: typeof item.icon === 'string' ? item.icon : 'custom',
+                  iconManual: Boolean(item.iconManual)
+                };
+                if (copy.icon === 'custom' && !copy.iconManual) {
+                  var ctx = getContextualSuggestions(copy.name, copy.file);
+                  if (ctx.bestMatch) {
+                    copy.icon = ctx.bestMatch.id;
+                    upgraded = true;
+                  }
+                }
+                return copy;
+              });
+
+              if (localStorage.getItem(PREV_REPO_SEED_KEY) !== '1') {
+                PREV_REPO_APPS.forEach(function (repoApp) {
+                  var alreadyPresent = validApps.some(function (existing) {
+                    return existing.file === repoApp.file;
+                  });
+                  if (!alreadyPresent) {
+                    validApps.push({
+                      name: repoApp.name,
+                      file: repoApp.file,
+                      icon: repoApp.icon,
+                      iconManual: repoApp.iconManual
+                    });
+                    upgraded = true;
+                  }
+                });
+                localStorage.setItem(PREV_REPO_SEED_KEY, '1');
+              }
+
+              if (upgraded) {
+                saveApps(validApps);
+              }
+              return validApps;
+            }
+          }
+          localStorage.setItem(PREV_REPO_SEED_KEY, '1');
+        } catch (e) {
+          // Fallback to default apps when storage is unavailable
+        }
+        return DEFAULT_APPS.map(function (item) {
+          return {
+            name: item.name,
+            file: item.file,
+            icon: item.icon,
+            iconManual: item.iconManual
+          };
+        });
+      }
+
       var apps = loadApps();
+
+      function isFullUrl(target) {
+        return /^https?:\/\//i.test(target);
+      }
+
+      function formatDisplayTarget(target) {
+        if (isFullUrl(target)) {
+          return target.replace(/^https?:\/\//i, '');
+        }
+        return target;
+      }
+
+      function getLaunchHref(target) {
+        return isFullUrl(target) ? target : './' + target;
+      }
 
       function normalizeFilename(rawFile) {
         var value = rawFile.trim();
         if (!value) return '';
 
-        // If a full GitHub Pages or repo URL was pasted, extract the filename
-        value = value.replace(/^https?:\/\/[^/]+(\/[^?#]*)*\//i, '');
-        value = value.replace(/^\.\//, '').replace(/^\/+/, '');
-
         if (/^(javascript|data|vbscript):/i.test(value)) {
           return '';
         }
+
+        if (isFullUrl(value)) {
+          var sameRepoMatch = value.match(/^https?:\/\/[^/]+\/html-apps\/([^/?#]+(?:\?[^#]*)?(?:#.*)?)$/i);
+          if (sameRepoMatch && sameRepoMatch[1]) {
+            value = sameRepoMatch[1];
+          } else {
+            return value;
+          }
+        }
+
+        value = value.replace(/^\.\//, '').replace(/^\/+/, '');
+        if (!value) return '';
 
         var basePart = value.split(/[?#]/)[0];
         if (basePart && !/\.html?$/i.test(basePart)) {
@@ -632,7 +1753,7 @@
         noteEl.appendChild(folderCode);
         noteEl.appendChild(document.createTextNode(' folder, tapping opens '));
         var fileCode = document.createElement('code');
-        fileCode.textContent = './' + file;
+        fileCode.textContent = getLaunchHref(file);
         noteEl.appendChild(fileCode);
         noteEl.appendChild(document.createTextNode('.'));
       }
@@ -659,6 +1780,35 @@
         addForm.reset();
       }
 
+      function closeIconEditPanel(restoreFocus) {
+        iconEditPanel.hidden = true;
+        editingAppIndex = -1;
+        if (restoreFocus && lastIconTriggerBtn && document.body.contains(lastIconTriggerBtn)) {
+          lastIconTriggerBtn.focus();
+        }
+        lastIconTriggerBtn = null;
+      }
+
+      function openIconEditPanel(index, triggerBtn) {
+        var targetApp = apps[index];
+        if (!targetApp) return;
+
+        if (!addPanel.hidden) {
+          closeAddPanel();
+        }
+        if (isRemoveMode) {
+          setRemoveMode(false);
+          renderApps();
+        }
+
+        editingAppIndex = index;
+        lastIconTriggerBtn = triggerBtn || null;
+        editIconAppNameEl.textContent = targetApp.name;
+        editIconPicker.openForExisting(targetApp);
+        iconEditPanel.hidden = false;
+        document.getElementById('edit-icon-search').focus();
+      }
+
       function renderApps() {
         setRemoveMode(isRemoveMode);
         gridEl.textContent = '';
@@ -673,19 +1823,7 @@
         emptyEl.hidden = true;
 
         apps.forEach(function (app, index) {
-          var card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'app-card' + (isRemoveMode ? ' is-remove-mode' : '');
-          card.setAttribute('data-file', app.file);
-          if (isRemoveMode) {
-            card.setAttribute('aria-label', 'Remove ' + app.name);
-          }
-
-          var iconKey = ICON_SVGS[app.icon] ? app.icon : 'custom';
-          var iconWrap = document.createElement('span');
-          iconWrap.className = 'app-icon icon-' + iconKey;
-          iconWrap.setAttribute('aria-hidden', 'true');
-          iconWrap.innerHTML = ICON_SVGS[iconKey];
+          var iconEntry = getIconEntry(app.icon);
 
           var meta = document.createElement('span');
           meta.className = 'app-meta';
@@ -696,58 +1834,105 @@
 
           var fileSpan = document.createElement('span');
           fileSpan.className = 'app-file';
-          fileSpan.textContent = app.file;
+          fileSpan.textContent = formatDisplayTarget(app.file);
 
           meta.appendChild(nameSpan);
           meta.appendChild(fileSpan);
 
-          card.appendChild(iconWrap);
-          card.appendChild(meta);
-
           if (isRemoveMode) {
+            var removeCard = document.createElement('button');
+            removeCard.type = 'button';
+            removeCard.className = 'app-card is-remove-mode';
+            removeCard.setAttribute('data-file', app.file);
+            removeCard.setAttribute('aria-label', 'Remove ' + app.name);
+
+            var iconWrap = document.createElement('span');
+            iconWrap.className = 'app-icon ' + iconEntry.tint;
+            iconWrap.setAttribute('aria-hidden', 'true');
+            iconWrap.innerHTML = iconEntry.svg;
+
             var removePill = document.createElement('span');
             removePill.className = 'remove-pill';
             removePill.setAttribute('aria-hidden', 'true');
             removePill.textContent = 'Remove';
-            card.appendChild(removePill);
-          } else {
-            var arrowWrap = document.createElement('span');
-            arrowWrap.className = 'app-arrow';
-            arrowWrap.setAttribute('aria-hidden', 'true');
-            arrowWrap.innerHTML = ARROW_SVG;
-            card.appendChild(arrowWrap);
-          }
 
-          card.addEventListener('click', function () {
-            if (isRemoveMode) {
+            removeCard.appendChild(iconWrap);
+            removeCard.appendChild(meta);
+            removeCard.appendChild(removePill);
+
+            removeCard.addEventListener('click', function () {
               apps.splice(index, 1);
               saveApps(apps);
               noteEl.hidden = true;
               renderApps();
-              return;
-            }
+            });
 
+            gridEl.appendChild(removeCard);
+            return;
+          }
+
+          var cardWrap = document.createElement('div');
+          cardWrap.className = 'app-card-wrap';
+
+          var launchBtn = document.createElement('button');
+          launchBtn.type = 'button';
+          launchBtn.className = 'app-card app-launch-card';
+          launchBtn.setAttribute('data-file', app.file);
+
+          var arrowWrap = document.createElement('span');
+          arrowWrap.className = 'app-arrow';
+          arrowWrap.setAttribute('aria-hidden', 'true');
+          arrowWrap.innerHTML = ARROW_SVG;
+
+          launchBtn.appendChild(meta);
+          launchBtn.appendChild(arrowWrap);
+
+          launchBtn.addEventListener('click', function () {
             if (inIframe) {
               showPreviewNote(app.file);
               return;
             }
-
-            window.location.href = './' + app.file;
+            window.location.href = getLaunchHref(app.file);
           });
 
-          gridEl.appendChild(card);
+          var iconBtn = document.createElement('button');
+          iconBtn.type = 'button';
+          iconBtn.className = 'app-icon-btn ' + iconEntry.tint;
+          iconBtn.setAttribute('aria-label', 'Change icon for ' + app.name);
+          iconBtn.setAttribute('title', 'Tap to change icon');
+          iconBtn.innerHTML = iconEntry.svg;
+
+          iconBtn.addEventListener('click', function () {
+            openIconEditPanel(index, iconBtn);
+          });
+
+          cardWrap.appendChild(launchBtn);
+          cardWrap.appendChild(iconBtn);
+          gridEl.appendChild(cardWrap);
         });
       }
+
+      nameInput.addEventListener('input', function () {
+        addIconPicker.setContext(nameInput.value, fileInput.value);
+      });
+
+      fileInput.addEventListener('input', function () {
+        addIconPicker.setContext(nameInput.value, fileInput.value);
+      });
 
       addToggleBtn.addEventListener('click', function () {
         if (!addPanel.hidden) {
           closeAddPanel();
           return;
         }
+        if (!iconEditPanel.hidden) {
+          closeIconEditPanel(false);
+        }
         if (isRemoveMode) {
           setRemoveMode(false);
           renderApps();
         }
+        addIconPicker.openForNew();
         addPanel.hidden = false;
         addToggleBtn.setAttribute('aria-expanded', 'true');
         nameInput.focus();
@@ -762,6 +1947,27 @@
         if (event.key === 'Escape') {
           closeAddPanel();
           addToggleBtn.focus();
+        }
+      });
+
+      cancelEditIconBtn.addEventListener('click', function () {
+        closeIconEditPanel(true);
+      });
+
+      saveEditIconBtn.addEventListener('click', function () {
+        if (editingAppIndex >= 0 && apps[editingAppIndex]) {
+          var chosen = editIconPicker.getSelection();
+          apps[editingAppIndex].icon = chosen.icon;
+          apps[editingAppIndex].iconManual = true;
+          saveApps(apps);
+          closeIconEditPanel(false);
+          renderApps();
+        }
+      });
+
+      iconEditPanel.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeIconEditPanel(true);
         }
       });
 
@@ -795,10 +2001,13 @@
           return;
         }
 
+        var iconChoice = addIconPicker.getSelection();
+
         apps.push({
           name: cleanName,
           file: cleanFile,
-          icon: 'custom'
+          icon: iconChoice.icon,
+          iconManual: iconChoice.iconManual
         });
 
         saveApps(apps);
@@ -809,6 +2018,9 @@
       removeToggleBtn.addEventListener('click', function () {
         if (!addPanel.hidden) {
           closeAddPanel();
+        }
+        if (!iconEditPanel.hidden) {
+          closeIconEditPanel(false);
         }
         setRemoveMode(!isRemoveMode);
         renderApps();
