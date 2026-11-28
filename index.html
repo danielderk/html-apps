@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HTML Apps</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HTML Apps">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-hover: #fcfcfa;
+      --border: #e5e2d9;
+      --border-strong: #d1cdc0;
+      --ink: #18181b;
+      --muted: #6b6b76;
+      --focus: #4338ca;
+      --brand: #4338ca;
+      --brand-hover: #3730a3;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-hover: 0 8px 20px rgba(24, 24, 27, 0.07), 0 2px 6px rgba(24, 24, 27, 0.04);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding:
+        calc(clamp(28px, 6vh, 64px) + env(safe-area-inset-top, 0px))
+        calc(clamp(16px, 4vw, 32px) + env(safe-area-inset-right, 0px))
+        calc(clamp(32px, 6vh, 64px) + env(safe-area-inset-bottom, 0px))
+        calc(clamp(16px, 4vw, 32px) + env(safe-area-inset-left, 0px));
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-8);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      min-height: 40px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-remove-active {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-remove-active:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .add-panel {
+      margin-bottom: var(--space-6);
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .add-panel[hidden] {
+      display: none;
+    }
+
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .field-input.mono {
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .form-error {
+      margin: var(--space-3) 0 0 0;
+      font-size: 13px;
+      color: var(--danger);
+    }
+
+    .form-error[hidden] {
+      display: none;
+    }
+
+    .form-actions {
+      margin-top: var(--space-4);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    .title {
+      margin: 0 0 var(--space-1) 0;
+      font-size: clamp(26px, 3.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      font-family: var(--mono);
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .app-grid[hidden] {
+      display: none;
+    }
+
+    .app-card {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color 140ms ease,
+        border-color 140ms ease,
+        box-shadow 140ms ease,
+        transform 100ms ease;
+    }
+
+    .app-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .app-card:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-card:active {
+      transform: scale(0.988);
+    }
+
+    .app-icon {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.85;
+    }
+
+    .icon-valley {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .icon-unboxed {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .icon-guitar {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .icon-health {
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .icon-custom {
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+
+    .app-card.is-remove-mode {
+      border-color: var(--danger-border);
+      background: #fffdfd;
+    }
+
+    .app-card.is-remove-mode:hover {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .remove-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .app-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .app-name {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .app-file {
+      display: block;
+      font-size: 13px;
+      font-family: var(--mono);
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-arrow {
+      flex: 0 0 auto;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      transition: transform 140ms ease, color 140ms ease;
+    }
+
+    .app-card:hover .app-arrow,
+    .app-card:focus-visible .app-arrow {
+      color: var(--ink);
+      transform: translateX(3px);
+    }
+
+    .preview-note {
+      margin-top: var(--space-6);
+      padding: var(--space-3) var(--space-4);
+      border-radius: 10px;
+      background: #efede6;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-note[hidden] {
+      display: none;
+    }
+
+    .preview-note code {
+      font-family: var(--mono);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <h1 class="title">HTML Apps</h1>
+        <p class="subtitle">danielderk.github.io/html-apps</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="add-toggle-btn" aria-expanded="false" aria-controls="add-panel">+ Add App</button>
+        <button type="button" class="btn btn-secondary" id="remove-toggle-btn" aria-pressed="false">Remove</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="add-panel" id="add-panel" aria-label="Add HTML app" hidden>
+        <form id="add-form" novalidate>
+          <div class="add-form-grid">
+            <div class="field">
+              <label class="field-label" for="app-name-input">App Name</label>
+              <input class="field-input" id="app-name-input" type="text" placeholder="e.g., Project Planner" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="field-label" for="app-file-input">Filename</label>
+              <input class="field-input mono" id="app-file-input" type="text" placeholder="e.g., project-planner.html" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-add-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add App</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="app-grid" id="app-grid">
+        <button type="button" class="app-card" data-file="99HappyValley-plan.html">
+          <span class="app-icon icon-valley" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9v11h14V9" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">99 Happy Valley Plan</span>
+            <span class="app-file">99HappyValley-plan.html</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="app-card" data-file="Unboxed_Plan_Tool.html">
+          <span class="app-icon icon-unboxed" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Unboxed Plan Tool</span>
+            <span class="app-file">Unboxed_Plan_Tool.html</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="app-card" data-file="dad-guitar-academy.html">
+          <span class="app-icon icon-guitar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Dad's Guitar Academy</span>
+            <span class="app-file">dad-guitar-academy.html</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="app-card" data-file="health.html">
+          <span class="app-icon icon-health" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Health</span>
+            <span class="app-file">health.html</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        No apps in your launcher yet. Tap <strong>+ Add App</strong> above to add one.
+      </div>
+
+      <p class="preview-note" id="preview-note" role="status" aria-live="polite" hidden></p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'html_apps_launcher_items_v1';
+
+      var DEFAULT_APPS = [
+        { name: '99 Happy Valley Plan', file: '99HappyValley-plan.html', icon: 'valley' },
+        { name: 'Unboxed Plan Tool', file: 'Unboxed_Plan_Tool.html', icon: 'unboxed' },
+        { name: "Dad's Guitar Academy", file: 'dad-guitar-academy.html', icon: 'guitar' },
+        { name: 'Health', file: 'health.html', icon: 'health' }
+      ];
+
+      var ICON_SVGS = {
+        valley: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9v11h14V9" /><path d="M9.5 20v-6h5v6" /></svg>',
+        unboxed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>',
+        guitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>',
+        health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>',
+        custom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M7 6.5h.01" /><path d="M10 6.5h.01" /></svg>'
+      };
+
+      var ARROW_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>';
+
+      var inIframe = false;
+      try {
+        inIframe = window.self !== window.top;
+      } catch (e) {
+        inIframe = true;
+      }
+
+      var gridEl = document.getElementById('app-grid');
+      var emptyEl = document.getElementById('empty-state');
+      var noteEl = document.getElementById('preview-note');
+      var addToggleBtn = document.getElementById('add-toggle-btn');
+      var removeToggleBtn = document.getElementById('remove-toggle-btn');
+      var addPanel = document.getElementById('add-panel');
+      var addForm = document.getElementById('add-form');
+      var nameInput = document.getElementById('app-name-input');
+      var fileInput = document.getElementById('app-file-input');
+      var formError = document.getElementById('form-error');
+      var cancelAddBtn = document.getElementById('cancel-add-btn');
+
+      var isRemoveMode = false;
+
+      function loadApps() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              return parsed.filter(function (item) {
+                return item && typeof item.name === 'string' && typeof item.file === 'string';
+              });
+            }
+          }
+        } catch (e) {
+          // Fallback to default apps when storage is unavailable
+        }
+        return DEFAULT_APPS.slice();
+      }
+
+      function saveApps(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Keep in-memory state when storage is blocked
+        }
+      }
+
+      var apps = loadApps();
+
+      function normalizeFilename(rawFile) {
+        var value = rawFile.trim();
+        if (!value) return '';
+
+        // If a full GitHub Pages or repo URL was pasted, extract the filename
+        value = value.replace(/^https?:\/\/[^/]+(\/[^?#]*)*\//i, '');
+        value = value.replace(/^\.\//, '').replace(/^\/+/, '');
+
+        if (/^(javascript|data|vbscript):/i.test(value)) {
+          return '';
+        }
+
+        var basePart = value.split(/[?#]/)[0];
+        if (basePart && !/\.html?$/i.test(basePart)) {
+          value = basePart + '.html' + value.slice(basePart.length);
+        }
+
+        return value;
+      }
+
+      function showPreviewNote(file) {
+        noteEl.hidden = false;
+        noteEl.textContent = '';
+        noteEl.appendChild(document.createTextNode('Preview mode: once '));
+        var indexCode = document.createElement('code');
+        indexCode.textContent = 'index.html';
+        noteEl.appendChild(indexCode);
+        noteEl.appendChild(document.createTextNode(' is placed in your '));
+        var folderCode = document.createElement('code');
+        folderCode.textContent = 'html-apps';
+        noteEl.appendChild(folderCode);
+        noteEl.appendChild(document.createTextNode(' folder, tapping opens '));
+        var fileCode = document.createElement('code');
+        fileCode.textContent = './' + file;
+        noteEl.appendChild(fileCode);
+        noteEl.appendChild(document.createTextNode('.'));
+      }
+
+      function setRemoveMode(nextState) {
+        isRemoveMode = Boolean(nextState) && apps.length > 0;
+        removeToggleBtn.disabled = apps.length === 0;
+        removeToggleBtn.setAttribute('aria-pressed', isRemoveMode ? 'true' : 'false');
+        removeToggleBtn.textContent = isRemoveMode ? 'Done' : 'Remove';
+        if (isRemoveMode) {
+          removeToggleBtn.classList.remove('btn-secondary');
+          removeToggleBtn.classList.add('btn-remove-active');
+        } else {
+          removeToggleBtn.classList.remove('btn-remove-active');
+          removeToggleBtn.classList.add('btn-secondary');
+        }
+      }
+
+      function closeAddPanel() {
+        addPanel.hidden = true;
+        addToggleBtn.setAttribute('aria-expanded', 'false');
+        formError.hidden = true;
+        formError.textContent = '';
+        addForm.reset();
+      }
+
+      function renderApps() {
+        setRemoveMode(isRemoveMode);
+        gridEl.textContent = '';
+
+        if (apps.length === 0) {
+          gridEl.hidden = true;
+          emptyEl.hidden = false;
+          return;
+        }
+
+        gridEl.hidden = false;
+        emptyEl.hidden = true;
+
+        apps.forEach(function (app, index) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'app-card' + (isRemoveMode ? ' is-remove-mode' : '');
+          card.setAttribute('data-file', app.file);
+          if (isRemoveMode) {
+            card.setAttribute('aria-label', 'Remove ' + app.name);
+          }
+
+          var iconKey = ICON_SVGS[app.icon] ? app.icon : 'custom';
+          var iconWrap = document.createElement('span');
+          iconWrap.className = 'app-icon icon-' + iconKey;
+          iconWrap.setAttribute('aria-hidden', 'true');
+          iconWrap.innerHTML = ICON_SVGS[iconKey];
+
+          var meta = document.createElement('span');
+          meta.className = 'app-meta';
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'app-name';
+          nameSpan.textContent = app.name;
+
+          var fileSpan = document.createElement('span');
+          fileSpan.className = 'app-file';
+          fileSpan.textContent = app.file;
+
+          meta.appendChild(nameSpan);
+          meta.appendChild(fileSpan);
+
+          card.appendChild(iconWrap);
+          card.appendChild(meta);
+
+          if (isRemoveMode) {
+            var removePill = document.createElement('span');
+            removePill.className = 'remove-pill';
+            removePill.setAttribute('aria-hidden', 'true');
+            removePill.textContent = 'Remove';
+            card.appendChild(removePill);
+          } else {
+            var arrowWrap = document.createElement('span');
+            arrowWrap.className = 'app-arrow';
+            arrowWrap.setAttribute('aria-hidden', 'true');
+            arrowWrap.innerHTML = ARROW_SVG;
+            card.appendChild(arrowWrap);
+          }
+
+          card.addEventListener('click', function () {
+            if (isRemoveMode) {
+              apps.splice(index, 1);
+              saveApps(apps);
+              noteEl.hidden = true;
+              renderApps();
+              return;
+            }
+
+            if (inIframe) {
+              showPreviewNote(app.file);
+              return;
+            }
+
+            window.location.href = './' + app.file;
+          });
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      addToggleBtn.addEventListener('click', function () {
+        if (!addPanel.hidden) {
+          closeAddPanel();
+          return;
+        }
+        if (isRemoveMode) {
+          setRemoveMode(false);
+          renderApps();
+        }
+        addPanel.hidden = false;
+        addToggleBtn.setAttribute('aria-expanded', 'true');
+        nameInput.focus();
+      });
+
+      cancelAddBtn.addEventListener('click', function () {
+        closeAddPanel();
+        addToggleBtn.focus();
+      });
+
+      addPanel.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeAddPanel();
+          addToggleBtn.focus();
+        }
+      });
+
+      addForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var cleanName = nameInput.value.trim();
+        var cleanFile = normalizeFilename(fileInput.value);
+
+        if (!cleanName) {
+          formError.textContent = 'Please enter an app name.';
+          formError.hidden = false;
+          nameInput.focus();
+          return;
+        }
+
+        if (!cleanFile) {
+          formError.textContent = 'Please enter a valid HTML filename.';
+          formError.hidden = false;
+          fileInput.focus();
+          return;
+        }
+
+        var exists = apps.some(function (item) {
+          return item.file === cleanFile;
+        });
+
+        if (exists) {
+          formError.textContent = 'That filename is already in your launcher.';
+          formError.hidden = false;
+          fileInput.focus();
+          return;
+        }
+
+        apps.push({
+          name: cleanName,
+          file: cleanFile,
+          icon: 'custom'
+        });
+
+        saveApps(apps);
+        closeAddPanel();
+        renderApps();
+      });
+
+      removeToggleBtn.addEventListener('click', function () {
+        if (!addPanel.hidden) {
+          closeAddPanel();
+        }
+        setRemoveMode(!isRemoveMode);
+        renderApps();
+      });
+
+      renderApps();
+    })();
+  </script>
+</body>
+</html>
