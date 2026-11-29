@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cruise Excursion Planner · Celebrity Cruises (Dec 12–22)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c6b82'/%3E%3Cpath d='M10 56c10-6 34-6 44 0v8H10z' fill='%23fbbf24'/%3E%3Cpath d='M31 53c1-11 4-20 8-28l5 2c-4 8-6 16-7 26z' fill='%2392400e'/%3E%3Ccircle cx='38' cy='26' r='2.6' fill='%2378350f'/%3E%3Ccircle cx='42' cy='27.5' r='2.5' fill='%2378350f'/%3E%3Cpath d='M40 24c-9-8-21-7-28 1 9-2 18 0 26 4z' fill='%2322c55e'/%3E%3Cpath d='M40 24c-4-10-14-15-24-12 8 2 15 7 21 14z' fill='%234ade80'/%3E%3Cpath d='M41 24c8-9 18-9 21-3-7 0-13 3-19 7z' fill='%234ade80'/%3E%3Cpath d='M41 25c10-3 18 2 20 10-6-4-13-6-21-5z' fill='%2322c55e'/%3E%3Cpath d='M39 25c-8 1-16 7-20 15 7-5 14-8 22-10z' fill='%2316a34a'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #f4f7f9;
@@ -81,7 +82,7 @@
         url("https://commons.wikimedia.org/wiki/Special:FilePath/Celebrity_Eclipse-1.jpg?width=1600"),
         linear-gradient(135deg, #0b2942 0%, #0c566d 100%);
       background-size: cover;
-      background-position: center 44%;
+      background-position: center 58%;
       background-repeat: no-repeat;
       color: #ffffff;
       padding: var(--space-8) var(--space-4);
@@ -347,7 +348,7 @@
     .card-media {
       position: relative;
       width: 100%;
-      height: 190px;
+      height: 205px;
       background: linear-gradient(135deg, #0b3a53 0%, #0c6b82 55%, #2ba3b8 100%);
       overflow: hidden;
       border-bottom: 1px solid var(--border);
@@ -355,7 +356,7 @@
 
     @media (min-width: 640px) {
       .card-media {
-        height: 215px;
+        height: 240px;
       }
     }
 
@@ -1989,6 +1990,7 @@
         portId: 'tortola',
         title: "Smuggler's Cove Secluded Beach & Reef Snorkel",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_BVI.JPG?width=800',
+        imagePosition: 'center 50%',
         imageCaption: 'British Virgin Islands Shallow Reef Snorkel',
         dontMiss: true,
         energy: 'Relaxing',
@@ -2009,6 +2011,7 @@
         portId: 'tortola',
         title: 'Long Bay Beach (West End) Shoreline Walk & Calm Swim',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg?width=800',
+        imagePosition: 'center 74%',
         imageCaption: 'Quiet White-Sand Bay · Tortola, B.V.I.',
         dontMiss: false,
         energy: 'Relaxing',
@@ -2029,6 +2032,7 @@
         portId: 'tortola',
         title: 'Brewers Bay & Cane Garden Bay North-Shore Beach Day',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cane_Garden_Bay,_Tortola.JPG?width=800',
+        imagePosition: 'center 74%',
         imageCaption: 'Cane Garden Bay · Tortola North Shore',
         dontMiss: false,
         energy: 'Medium',
@@ -2049,6 +2053,7 @@
         portId: 'tortola',
         title: 'The Baths at Virgin Gorda Boulder Trail & Grotto Swim',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Baths_-_Virgin_Gorda.jpg?width=800',
+        imagePosition: 'center 68%',
         imageCaption: 'The Baths Granite Sea Caves · Virgin Gorda',
         dontMiss: true,
         energy: 'Active',
@@ -2070,8 +2075,9 @@
         id: 'antigua-valleychurch',
         portId: 'antigua',
         title: 'Valley Church Beach Calm Turquoise Bay',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Eden_Beach,_Hawksbill_Bay,_Antigua.jpg?width=800',
-        imageCaption: 'Calm West-Coast Turquoise Waters · Antigua',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_-_Valley_Church_Bay_%E2%80%93_Fryes_Bay_%E2%80%93_Picarts_Bay_%E2%80%93_Cocobay_Resort_-_panoramio.jpg?width=960',
+        imagePosition: 'center 76%',
+        imageCaption: 'Valley Church Bay Turquoise Cove · Antigua',
         dontMiss: true,
         energy: 'Relaxing',
         bookingType: 'Independent/Taxi',
@@ -2090,7 +2096,8 @@
         id: 'antigua-dickenson',
         portId: 'antigua',
         title: 'Dickenson Bay (Dickinson Bay) Easy Short-Hop Beach Morning',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dickinson_bay_beach_antigua.jpg?width=800',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dickenson_Bay_Antigua_South.jpg?width=1200',
+        imagePosition: 'center 68%',
         imageCaption: 'Dickenson Bay Shoreline · Antigua',
         dontMiss: false,
         energy: 'Relaxing',
@@ -2111,6 +2118,7 @@
         portId: 'antigua',
         title: 'Stingray City Antigua Shallow Sandbar & Reef Snorkel',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Southern_stingray_with_fish.jpg?width=800',
+        imagePosition: 'center 52%',
         imageCaption: 'Southern Stingray Shallow Sandbar Encounter',
         dontMiss: true,
         energy: 'Medium',
@@ -2132,6 +2140,7 @@
         portId: 'antigua',
         title: "Nelson's Dockyard (UNESCO) & Shirley Heights Scenic History",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelson%27s_Dockyard.jpg?width=800',
+        imagePosition: 'center 72%',
         imageCaption: 'Nelson’s Dockyard · English Harbour, Antigua',
         dontMiss: false,
         energy: 'Active',
@@ -2154,6 +2163,7 @@
         portId: 'barbados',
         title: 'Carlisle Bay (Pebbles & Brownes Beach) Calm DIY Beach Day',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Carlisle_Bay,_Barbados.jpg?width=800',
+        imagePosition: 'center 75%',
         imageCaption: 'Carlisle Bay Crescent Beach · Barbados',
         dontMiss: true,
         energy: 'Relaxing',
@@ -2174,6 +2184,7 @@
         portId: 'barbados',
         title: 'Carlisle Bay Sea Turtle & Shallow Shipwreck Snorkel (90-Min)',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_1.jpg?width=800',
+        imagePosition: 'center 45%',
         imageCaption: 'Hawksbill Sea Turtle & Reef Snorkel · Barbados',
         dontMiss: true,
         energy: 'Medium',
@@ -2194,6 +2205,7 @@
         portId: 'barbados',
         title: "Harrison's Cave Underground Eco-Tram & Aviary Walk",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Harrisons_Cave_(6975342587).jpg?width=800',
+        imagePosition: 'center 55%',
         imageCaption: 'Harrison’s Cave Limestone Caverns · Barbados',
         dontMiss: false,
         energy: 'Medium',
@@ -2213,7 +2225,8 @@
         id: 'barbados-wildlife',
         portId: 'barbados',
         title: 'Barbados Wildlife Reserve (Green Monkeys) & Coastal Swim',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/African_Green_Monkey_from_Barbados_(4449731947).jpg?width=800',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chlorocebus_pygerythrus,_Barbados.jpg?width=960',
+        imagePosition: 'center 24%',
         imageCaption: 'Barbados Green Monkey · Wildlife Reserve',
         dontMiss: false,
         energy: 'Active',
@@ -2236,6 +2249,7 @@
         portId: 'stlucia',
         title: 'Sandy Hoofs Private Beach Horseback Ride & Ocean Wade',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_man_on_a_horse_at_beach.jpg?width=800',
+        imagePosition: 'center 68%',
         imageCaption: 'Shoreline Beach Horseback Riding Experience',
         dontMiss: true,
         energy: 'Medium',
@@ -2255,8 +2269,9 @@
         id: 'stlucia-pigeon',
         portId: 'stlucia',
         title: 'Pigeon Island National Park, Fort Rodney Lookout & Twin Coves',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cannons_at_Fort_Rodney,_Pigeon_Island,_Santa_Lucia_(December_2008).jpg?width=800',
-        imageCaption: 'Fort Rodney Lookout · Pigeon Island, St. Lucia',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Lucia_-_Pigeon_Island_from_Fort_Rodney.jpg?width=960',
+        imagePosition: 'center 68%',
+        imageCaption: 'Pigeon Island & Twin Coves from Fort Rodney · St. Lucia',
         dontMiss: true,
         energy: 'Active',
         bookingType: 'Independent/Taxi',
@@ -2275,8 +2290,9 @@
         id: 'stlucia-reduit',
         portId: 'stlucia',
         title: 'Reduit Beach (Rodney Bay) Calm Full-Service Swim Day',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rodney_Bay_Anchorage,_St._lucia_0205.jpg?width=800',
-        imageCaption: 'Calm Waters of Rodney Bay · St. Lucia',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Reduit_Beach,_Rodney_Bay,_St._Lucia_11.jpg?width=960',
+        imagePosition: 'center 74%',
+        imageCaption: 'Reduit Beach Shoreline · Rodney Bay, St. Lucia',
         dontMiss: false,
         energy: 'Relaxing',
         bookingType: 'Independent/Taxi',
@@ -2295,8 +2311,9 @@
         id: 'stlucia-pitons-guided',
         portId: 'stlucia',
         title: 'Sulphur Springs Volcano, Toraille Waterfall & Piton Views',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sulphur_Springs,_St_Lucia_(2015).jpg?width=800',
-        imageCaption: 'Sulphur Springs Geothermal Valley · St. Lucia',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soufriere_and_the_Pitons_,_St.Lucia_(30071886266).jpg?width=960',
+        imagePosition: 'center 64%',
+        imageCaption: 'The Pitons & Soufrière Bay · St. Lucia',
         dontMiss: false,
         energy: 'Medium',
         bookingType: 'Cruise Line/Guided',
@@ -2318,6 +2335,7 @@
         portId: 'stkitts',
         title: 'South Friars Bay Calm Reef Snorkel & Golden-Sand Lounge',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Frigate_Bay_St._Kitts.JPG?width=800',
+        imagePosition: 'center 75%',
         imageCaption: 'Sheltered Caribbean Shoreline · St. Kitts',
         dontMiss: true,
         energy: 'Relaxing',
@@ -2338,6 +2356,7 @@
         portId: 'stkitts',
         title: 'Cockleshell Beach & Timothy Hill Two-Ocean Overlook',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timothy_Hills_~_St._Kitts.jpg?width=800',
+        imagePosition: 'center 72%',
         imageCaption: 'Timothy Hill Two-Ocean Overlook · St. Kitts',
         dontMiss: false,
         energy: 'Relaxing',
@@ -2357,7 +2376,8 @@
         id: 'stkitts-brimstone',
         portId: 'stkitts',
         title: 'Brimstone Hill Fortress (UNESCO) & Romney Manor Gardens',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Kitts_-_Brimstone_Hill_Fortress_01.JPG?width=800',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Leeward_Islands_banner_Brimstone_Hill_Fortress.JPG?width=1200',
+        imagePosition: 'center 60%',
         imageCaption: 'Brimstone Hill Fortress Citadel · St. Kitts',
         dontMiss: true,
         energy: 'Active',
@@ -2378,6 +2398,7 @@
         portId: 'stkitts',
         title: 'St. Kitts Scenic Railway ("Sugar Train" Coastline Loop)',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Kitts_Scenic_Railway_(49931767708).jpg?width=800',
+        imagePosition: 'center 66%',
         imageCaption: 'St. Kitts Scenic Railway ("Sugar Train")',
         dontMiss: false,
         energy: 'Medium',
@@ -2659,6 +2680,7 @@
                   src="${escapeHtml(item.image)}"
                   alt="${escapeHtml(item.title)}"
                   class="card-media-img"
+                  style="object-position: ${escapeHtml(item.imagePosition || 'center')};"
                   loading="lazy"
                 >
                 <span class="card-media-caption">${escapeHtml(item.imageCaption)}</span>
