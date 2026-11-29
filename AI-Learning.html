@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI PM Learning Plan v3.9.1</title>
+  <title>AI PM Learning Plan v3.9.2</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 86,29 86,71 50,92 14,71 14,29' fill='none' stroke='%23F59E0B' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M31 65 L50 48 L69 65' fill='none' stroke='%2360A5FA' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 48 V24' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M38 35 L50 23 L62 35' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='69' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='50' cy='48' r='5.5' fill='%23FFFFFF' stroke='%2360A5FA' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -675,6 +675,27 @@
       outline: none;
     }
 
+    .dlai-supplement {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--gold-soft);
+      border: 1px solid #FDE68A;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: var(--dark-text);
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .dlai-supplement[hidden] {
+      display: none !important;
+    }
+
     /* OPTIONAL REFERENCE BOX */
     .ref-box {
       background: var(--light-bg);
@@ -787,75 +808,6 @@
       margin-top: 2px;
     }
 
-    /* ECONOMICS & GUARDRAILS */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .info-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .info-card h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--slate-light);
-    }
-
-    .ledger-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-    }
-
-    .ledger-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-      color: var(--light-text);
-    }
-
-    .ledger-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-      font-weight: 800;
-      color: var(--slate);
-    }
-
-    .ledger-val {
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--dark-text);
-      white-space: nowrap;
-    }
-
-    .guardrail-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--light-text);
-    }
-
-    .guardrail-list strong {
-      color: var(--dark-text);
-    }
-
     /* QUALIFYING QUESTIONS CALIBRATION */
     .qual-grid {
       display: grid;
@@ -909,75 +861,6 @@
       min-height: 60px;
       line-height: 1.45;
       overflow-y: hidden;
-    }
-
-    /* COMP & PTO NEGOTIATION CARD */
-    .comp-card {
-      background: var(--slate);
-      color: var(--white);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      border-left: 5px solid var(--gold);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .comp-card h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .comp-tile {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .comp-tier {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .comp-range {
-      display: block;
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 3px;
-    }
-
-    .comp-sub {
-      font-size: 12px;
-      color: #CBD5E1;
-    }
-
-    .pto-script-box {
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border-left: 3px solid var(--child-line);
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      color: #E2E8F0;
-    }
-
-    .pto-script-box strong {
-      color: var(--gold);
     }
 
     /* PORTFOLIO ARTIFACT CARDS */
@@ -1219,6 +1102,86 @@
       border-radius: 4px;
     }
 
+    /* IN-PAGE MODAL DIALOG */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 34, 56, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    .modal-msg {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--light-text);
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-btn:hover,
+    .modal-btn:focus-visible {
+      border-color: var(--slate);
+      outline: none;
+    }
+
+    .modal-btn-primary {
+      background: var(--slate);
+      color: var(--white);
+      border-color: var(--slate);
+    }
+
+    .modal-btn-primary:hover,
+    .modal-btn-primary:focus-visible {
+      background: var(--slate-light);
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 12px 8px 32px;
@@ -1265,8 +1228,6 @@
       .task-row,
       .artifact-card,
       .phase-card,
-      .info-card,
-      .comp-card,
       .risk-card,
       .qual-item {
         break-inside: avoid;
@@ -1281,8 +1242,9 @@
         page-break-after: avoid;
       }
     }
+
     code { font-family: var(--mono); font-size: 0.9em; }
-    </style>
+  </style>
 </head>
 <body>
 <main class="sheet">
@@ -1304,7 +1266,7 @@
       </div>
     </div>
     <div class="header-meta">
-      <span class="version-pill">Version 3.9.1 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
+      <span class="version-pill">Version 3.9.2 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
     </div>
   </header>
   <nav class="section-nav no-print" aria-label="Document Sections">
@@ -1339,21 +1301,25 @@
       </div>
       <div class="course-list">
 
-        <div class="task-row avoid-break" data-task-id="course-1" data-next="Sprint 1: TruEra/LlamaIndex RAG Triad Evals (2h free) + skim GenAI for Everyone ROI framing (~2h).">
+        <div class="task-row avoid-break" data-task-id="course-1" data-next="Sprint 1: IBM Advanced RAG &amp; Retrievers (~2h select) + Advanced RAG Patterns (2h) + IBM GenAI for Executives ROI framing (2h).">
           <input type="checkbox" class="task-checkbox" id="chk-course-1" aria-label="Mark Sprint 1 completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span><span class="admin-badge">~6 Hours Total</span><span class="prune-badge">4h Intro Pruned</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span><span class="admin-badge">~6–8 Hours Total</span><span class="prune-badge">Coursera Plus + Free Video</span><button type="button" id="dlaiRagToggleBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Show or hide the optional free deeplearning.ai RAG Triad video course link">Free RAG Triad Video: Off</button></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c1" data-default-date="Nov 29 – Dec 6, 2026" data-buffer-date="Nov 29 – Dec 6, 2026" title="Click to customize target dates">Nov 29 – Dec 6, 2026</span>
             </div>
-            <h3 class="task-title">Building &amp; Evaluating Advanced RAG + Advanced RAG Patterns (+ 2h GenAI ROI Skim)</h3>
-            <div class="provider-line">DeepLearning.AI / TruEra &amp; LlamaIndex (2h Free) + Coursera (2h) + Andrew Ng (2h Skim)</div>
-            <p class="task-desc"><strong>Replaces Generic Intro Week:</strong> Spend 2h skimming Andrew Ng's executive ROI framing, then go straight into the <strong>RAG Triad (Context Relevance, Groundedness, Answer Relevance)</strong>, Corrective/Self-RAG validation, A/B architecture testing, and latency-vs.-cost trade-offs.</p>
-            <div class="sprint-capstone"><strong>Paired Capstone 1:</strong> Run your 10-ticket <code>Project Measure Support Agent</code> benchmark—grading <code>precision</code>, <code>context recall</code>, <code>faithfulness</code>, <code>router tool-selection accuracy</code>, <code>p95 latency</code>, and <code>handle-time compression %</code>.</div>
+            <h3 class="task-title">Advanced RAG with Vector DBs &amp; Retrievers + Advanced RAG Patterns (+ 2h GenAI ROI)</h3>
+            <div class="provider-line">IBM on Coursera Plus (~2h Targeted Modules + 2h ROI) + Coursera (2h)</div>
+            <p class="task-desc"><strong>Coursera Plus Core + Free Supplement:</strong> Spend 2h on IBM's executive GenAI ROI, governance, and business-value framing, then go straight into <strong>LlamaIndex, parent-document/hybrid retrievers &amp; RAG evaluation</strong> with Corrective/Self/Agentic RAG validation, A/B testing, and latency-vs.-cost trade-offs; then use the free RAG Triad supplement below (~2h) for context relevance, groundedness &amp; answer relevance scoring.</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 1:</strong> Run your 10-ticket <code>Project Measure Support Agent</code> benchmark—grading <code>context relevance</code>, <code>groundedness</code>, <code>answer relevance</code>, <code>context recall</code>, <code>router tool-selection accuracy</code>, <code>p95 latency</code>, <code>cost/query</code>, and <code>handle-time compression %</code>.</div>
             <div class="badge-row">
-              <a class="course-link" href="https://www.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener">TruEra/LlamaIndex RAG Evals (2h) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-with-vector-databases-and-retrievers" target="_blank" rel="noopener">IBM: Advanced RAG &amp; Retrievers (~2h Select) &rarr;</a><span>&bull;</span>
               <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-patterns" target="_blank" rel="noopener">Advanced RAG Patterns (2h) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/learn/generative-ai-for-everyone" target="_blank" rel="noopener">GenAI for Everyone (Modules 2–3 Skim) &rarr;</a>
+              <a class="course-link" href="https://www.coursera.org/learn/generative-ai-for-executives-business-leaders-introduction" target="_blank" rel="noopener">IBM: GenAI for Executives &amp; Leaders (2h) &rarr;</a>
+            </div>
+            <div class="dlai-supplement" id="dlaiRagSupplement" hidden>
+              <span><strong>Optional $0 Supplement (DeepLearning.AI):</strong> TruEra &amp; LlamaIndex <em>RAG Triad</em> video walkthrough (Context Relevance, Groundedness, Answer Relevance) &amp; notebooks—free to watch outside Coursera Plus.</span>
+              <a class="course-link" href="https://www.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener">TruEra/LlamaIndex RAG Triad Video (Free, 2h) &rarr;</a>
             </div>
           </div>
         </div>
@@ -1391,7 +1357,7 @@
             <h3 class="task-title">IBM AI Product Manager Certificate — Courses 5–10 (Foundation Models, Strategy &amp; Lifecycle)</h3>
             <div class="provider-line">IBM Professional Certificate (Headline Credential Before the Jan 2027 Window)</div>
             <p class="task-desc"><strong>Primary December Priority:</strong> Skim Course 7's intro prompting; go deep on <em>Course 5 ML classification/anomaly framing</em>, <em>Course 8 foundation model cost/latency trade-offs</em>, and <em>Course 9 AI product lifecycle &amp; competitive analysis</em>.</p>
-            <div class="sprint-capstone"><strong>Paired Capstone 4 (part 1):</strong> Draft the 1-page <code>Enterprise AI/ML Platform &amp; ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean.</div>
+            <div class="sprint-capstone"><strong>Paired Capstone 4:</strong> Draft the 1-page <code>Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean, mapped to THD&rsquo;s 3-tier Paved Road and token economics.</div>
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Courses 5–10 (<span data-count-for="course-2b">0/6</span> Completed)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
@@ -1487,7 +1453,7 @@
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c5" data-default-date="Feb 22 – Mar 7, 2027" data-buffer-date="Mar 1 – Mar 14, 2027" title="Click to customize target dates">Feb 22 – Mar 7, 2027</span>
             </div>
             <h3 class="task-title">ChatGPT &amp; Zapier: Agentic AI (Modules 2 &amp; 3)</h3>
-            <div class="provider-line">Vanderbilt University (Modules 1 &amp; 4 Already Covered in DeepLearning.AI Agentic AI)</div>
+            <div class="provider-line">Vanderbilt University (Modules 1 &amp; 4 Skipped — Overlap with Sprints 1 &amp; 2B)</div>
             <p class="task-desc"><strong>External Webhook Literacy:</strong> Take Module 2 (<em>Custom GPTs</em>) and Module 3 (<em>Building an Agent with Zapier</em>) to learn webhook/action triggers. Any hands-on practice build happens off THD systems.</p>
             <a class="course-link" href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener">Open on Coursera: ChatGPT &amp; Zapier (Modules 2 &amp; 3) &rarr;</a>
           </div>
@@ -1496,9 +1462,9 @@
 
       <div class="ref-box avoid-break">
         <h3>Technical Reference &amp; Summer 2027 "Credential #2" Shelf</h3>
-        <div>Production engineering references for hybrid search and multi-agent MCP architectures:</div>
+        <div>Coursera Plus production engineering references for retrieval evaluation, vector indexing, and multi-agent MCP architectures:</div>
         <div class="ref-grid">
-          <div class="ref-item"><strong>Retrieval Augmented Generation (DeepLearning.AI on Coursera)</strong><span>Cherry-pick Module 2 (<em>BM25 + Semantic Hybrid Search &amp; Reciprocal Rank Fusion</em>) &amp; Module 5 (<em>Production RAG Logging</em>).</span><br><a class="course-link" href="https://www.coursera.org/learn/retrieval-augmented-generation-rag" target="_blank" rel="noopener">Coursera Link &rarr;</a></div>
+          <div class="ref-item"><strong>Vector Databases &amp; Retrieval Data Engineering (IBM on Coursera)</strong><span>Cherry-pick the <em>Embeddings &amp; Vector Retrieval Foundations</em> module and the <em>retrieval evaluation &amp; observability</em> module—included in Coursera Plus.</span><br><a class="course-link" href="https://www.coursera.org/learn/vector-databases-and-retrieval-data-engineering" target="_blank" rel="noopener">Coursera Link &rarr;</a></div>
           <div class="ref-item"><strong>IBM RAG &amp; Agentic AI Professional Certificate</strong><span>Advanced series (Vector DBs, LangGraph, CrewAI, MCP). Optional Summer 2027 "Credential #2".</span><br><a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai" target="_blank" rel="noopener">Coursera Link &rarr;</a></div>
         </div>
       </div>
@@ -1515,7 +1481,7 @@
           <div class="artifact-content">
             <div class="artifact-meta"><span class="artifact-tag">Capstone 1 • Pillars 1 &amp; 2</span><span class="artifact-due">Sprint 1 • <span data-end-of="date-c1">Dec 6</span></span></div>
             <h3 class="artifact-title">10-Ticket Support Agent &amp; RAG Triad Eval Scorecard</h3>
-            <p class="artifact-desc">Benchmarks 5 manual vs. 5 AI-assisted <code>measure_mobile_support</code> escalations across 23+ SOPs—scoring context recall, faithfulness, router accuracy, p95 latency, cost/query, and cycle-time compression %.</p>
+            <p class="artifact-desc">Benchmarks 5 manual vs. 5 AI-assisted <code>measure_mobile_support</code> escalations across 23+ SOP sources—scoring the RAG Triad (context relevance, groundedness, answer relevance) plus context recall, router accuracy, p95 latency, cost/query, and handle-time compression %.</p>
             <div class="ats-tags"><span class="ats-chip">RAG Evals</span><span class="ats-chip">Faithfulness</span><span class="ats-chip">Router Accuracy</span><span class="ats-chip">p95 Latency</span></div>
           </div>
         </label>
@@ -1537,11 +1503,11 @@
             <div class="ats-tags"><span class="ats-chip">REST / OpenAPI</span><span class="ats-chip">Hybrid Retrieval</span><span class="ats-chip">Idempotency</span><span class="ats-chip">Metadata Schema</span></div>
           </div>
         </label>
-        <label class="artifact-card avoid-break" data-task-id="art-4" data-next="Capstone 4: 3-Tier ADK / Magic Forge, BPML &amp; Tokenomics ROI brief.">
+        <label class="artifact-card avoid-break" data-task-id="art-4" data-next="Capstone 4: Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief.">
           <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 4 completed">
           <div class="artifact-content">
             <div class="artifact-meta"><span class="artifact-tag">Capstone 4 • Pillar 4 &amp; Strategy</span><span class="artifact-due">Sprint 2B &amp; THD • <span data-end-of="date-c2b">Dec 31</span></span></div>
-            <h3 class="artifact-title">3-Tier ADK / Magic Forge, BPML &amp; Tokenomics ROI Brief</h3>
+            <h3 class="artifact-title">Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</h3>
             <p class="artifact-desc">Maps THD's Paved Road (<em>Tier 1 Agentspace</em> &rarr; <em>Tier 2/3 Google ADK on Magic Forge</em>, Vertex AI <code>BPML</code> CI/CD, <code>PSRB</code>/Legal gates &amp; output-token economics) with platform ROI comparisons.</p>
             <div class="ats-tags"><span class="ats-chip">Magic Forge / ADK</span><span class="ats-chip">Vertex BPML</span><span class="ats-chip">PSRB &amp; Tokenomics</span><span class="ats-chip">Model Drift</span></div>
           </div>
@@ -1556,18 +1522,18 @@
       </div>
       <div class="roadmap-grid">
         <div class="phase-card highlight-gold avoid-break">
-          <div class="phase-head"><h3>Phase 1: Evals, IBM Lock &amp; Résumé V4</h3><span class="date-badge sync-date" data-default-date="Nov 29 – Dec 31, 2026" data-buffer-date="Nov 29, 2026 – Jan 4, 2027">Nov 29 – Dec 31, 2026</span></div>
+          <div class="phase-head"><h3>Phase 1: Evals, IBM Lock &amp; Résumé V4</h3><span class="date-badge sync-date" data-phase-from="date-c1" data-phase-to="date-c2b" data-default-date="Nov 29 – Dec 31, 2026" data-buffer-date="Nov 29, 2026 – Jan 4, 2027">Nov 29 – Dec 31, 2026</span></div>
           <div class="phase-checklist">
-            <label class="mini-task" data-task-id="rm-1a"><input type="checkbox" class="task-checkbox"><span><strong>Finish Sprints 1, 2A, 2B + THD Track:</strong> RAG Triad Evals (<span data-end-of="date-c1">Dec 6</span>), IBM 1–4 quiz bypass (<span data-end-of="date-c2a">Dec 13</span>), full <em>IBM AI PM Certificate</em> (<span data-end-of="date-c2b">Dec 31</span>), and ~3h THD EA/Claude portals.</span></label>
+            <label class="mini-task" data-task-id="rm-1a"><input type="checkbox" class="task-checkbox"><span><strong>Finish Sprints 1, 2A, 2B + THD Track:</strong> IBM Advanced RAG &amp; Evals (<span data-end-of="date-c1">Dec 6</span>), IBM 1–4 quiz bypass (<span data-end-of="date-c2a">Dec 13</span>), full <em>IBM AI PM Certificate</em> (<span data-end-of="date-c2b">Dec 31</span>), and ~3h THD EA/Claude portals.</span></label>
             <label class="mini-task" data-task-id="rm-1b"><input type="checkbox" class="task-checkbox"><span><strong>Lock Metrics + Book Claude Office Hours Demo:</strong> Close your 10-ticket benchmark and book a <strong>10-min demo slot (Wed 1:00 PM ET)</strong> with Orange AI leadership ahead of Jan postings.</span></label>
-            <label class="mini-task" data-task-id="rm-1d"><input type="checkbox" class="task-checkbox"><span><strong>Résumé V4 (Internal):</strong> Open the summary with <em>&ldquo;Product leader with 17+ years at The Home Depot&hellip;&rdquo;</em>; keep full bullets for Measure Apps, myApron HRKB &amp; Web Communications Project Supervisor (2012–2014); compress 2009–2012 into one <em>&ldquo;Earlier THD Roles&rdquo;</em> line: <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010)</em>, with an optional phrase on the six-day approval-time cut from metadata governance. Drop ExpandaSpace (2008–2009); fold in Capstone 1 metrics. <strong>External version:</strong> start at Aug 2012 and use <em>&ldquo;15+ years at The Home Depot.&rdquo;</em></span></label>
+            <label class="mini-task" data-task-id="rm-1d"><input type="checkbox" class="task-checkbox"><span><strong>Résumé V4 (Internal):</strong> Open the summary with <em>&ldquo;Product leader with 17+ years at The Home Depot&hellip;&rdquo;</em>; keep full bullets for Measure Apps, myApron HRKB &amp; Web Communications Project Supervisor (2012–2014); compress 2009–2012 into one <em>&ldquo;Earlier THD Roles&rdquo;</em> line: <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010)</em>, with an optional phrase on the six-day approval-time cut from metadata governance. Drop ExpandaSpace (2008–2009); fold in Capstone 1 metrics. <strong>External version:</strong> start the role list at Aug 2012 but keep <em>&ldquo;17+ years at The Home Depot&rdquo;</em> (tenure stays true even when early roles are omitted).</span></label>
           </div>
         </div>
         <div class="phase-card avoid-break">
-          <div class="phase-head"><h3>Phase 2: Internal Applications &amp; Capstones 2–4</h3><span class="date-badge sync-date" data-default-date="Jan 1 – Mar 7, 2027" data-buffer-date="Jan 5 – Mar 14, 2027">Jan 1 – Mar 7, 2027</span></div>
+          <div class="phase-head"><h3>Phase 2: Internal Applications &amp; Capstones 2–3</h3><span class="date-badge sync-date" data-phase-from="date-c2c" data-phase-to="date-c5" data-default-date="Jan 1 – Mar 7, 2027" data-buffer-date="Jan 5 – Mar 14, 2027">Jan 1 – Mar 7, 2027</span></div>
           <div class="phase-checklist">
             <label class="mini-task" data-task-id="rm-2a"><input type="checkbox" class="task-checkbox"><span><strong>Apply Internally Across Top THD Pillars (Week 1 Jan):</strong> Lead with <em>Pillar 1 (Domain)</em> &amp; <em>Pillar 2 (Sr. Tech PM — AI Retrieval, Remote)</em>, plus <em>Pillar 3 (Platforms)</em>.</span></label>
-            <label class="mini-task" data-task-id="rm-2b"><input type="checkbox" class="task-checkbox"><span><strong>Complete Sprints 2C, 3, 4 &amp; 5 + Capstones 2–4:</strong> TDD/BDD (<span data-end-of="date-c2c">Jan 10</span>), Duke Courses 2–3 (<span data-end-of="date-c3">Jan 31</span>), GCP Apigee + GenAI Apps (<span data-end-of="date-c4">Feb 21</span>), and Zapier Modules 2–3 (<span data-end-of="date-c5">Mar 7</span>).</span></label>
+            <label class="mini-task" data-task-id="rm-2b"><input type="checkbox" class="task-checkbox"><span><strong>Complete Sprints 2C, 3, 4 &amp; 5 + Capstones 2–3:</strong> TDD/BDD (<span data-end-of="date-c2c">Jan 10</span>), Duke Courses 2–3 (<span data-end-of="date-c3">Jan 31</span>), GCP Apigee + GenAI Apps (<span data-end-of="date-c4">Feb 21</span>), and Zapier Modules 2–3 (<span data-end-of="date-c5">Mar 7</span>).</span></label>
           </div>
         </div>
         <div class="phase-card avoid-break">
@@ -1590,15 +1556,15 @@
             <thead><tr><th>Target Pillar &amp; Score</th><th>Live THD Benchmark</th><th>Verified Proof + Paired Capstone</th><th>Qualification Screen</th></tr></thead>
             <tbody>
               <tr><td><strong>Pillar 1: Domain AI PM</strong><br><span class="sev-pill sev-fit">9.2/10 &bull; Primary</span></td><td><strong>PM / Sr. PM</strong><br>(Online CX, Pro, Field Apps)</td><td>93.8% <code>MEASPRO</code> + 96.6% Blueprint POC + <strong>Capstones 1 &amp; 2</strong>.</td><td>1–3 yrs (PM) / 3–6 yrs (Sr. PM)</td></tr>
-              <tr><td><strong>Pillar 2: AI Search &amp; RAG</strong><br><span class="sev-pill sev-fit">8.5/10 &bull; Remote</span></td><td><strong>Sr. Technical PM — AI Retrieval</strong><br>(Remote • Job #24218499)</td><td>7,674 <code>myApron</code> HRKB audit + 23-source RAG + <strong>Capstones 1 &amp; 3</strong>.</td><td><strong>Bachelor's or equivalent</strong> + 3–6 yrs</td></tr>
+              <tr><td><strong>Pillar 2: AI Search &amp; RAG</strong><br><span class="sev-pill sev-fit">8.5/10 &bull; Remote</span></td><td><strong>Sr. Technical PM — AI Retrieval</strong><br>(Remote • Job #24218499)</td><td>7,674 <code>myApron</code> HRKB audit + 23+ SOP-source RAG + <strong>Capstones 1 &amp; 3</strong>.</td><td><strong>Bachelor's or equivalent</strong> + 3–6 yrs</td></tr>
               <tr><td><strong>Pillar 3: Orchestration</strong><br><span class="sev-pill sev-fit">8.5/10 &bull; High Fit</span></td><td><strong>PM – Platforms &amp; Orchestration</strong><br>(Onsite ATL • Job #24228748)</td><td>-46.7% SNOW drop (440+ assigned) + <code>BOS.json</code> batch + <strong>Capstones 2 &amp; 3</strong>.</td><td>Enterprise Agile / MVP &amp; Integration</td></tr>
               <tr><td><strong>Pillar 4: Core AI/ML</strong><br><span class="sev-pill sev-med">6.5/10 &bull; Stretch</span></td><td><strong>Sr. PM – Enterprise AI/ML</strong><br>(Onsite ATL • Req198666)</td><td>125K-row / 28-rule QA pipeline + SQL/Tableau + <strong>Capstone 4</strong>.</td><td>Strict Bachelor's + 3 yrs AI/ML PM</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="matrix-tip-bar"><strong>Tenure Note:</strong> THD start date <strong>May 11, 2009 (17+ years)</strong>. <strong>Internal résumé:</strong> claim 17+ years—full detail for Measure Apps (Jul 2019–Present), myApron HR Knowledge Base (Aug 2014–Jul 2019) &amp; Web Comms Project Supervisor (2012–2014), plus one &ldquo;Earlier THD Roles&rdquo; line for Web Communications Specialist (2010–2012) and Resolution Expeditor roles (2009–2010). <strong>External résumé:</strong> start at Aug 2012 and use &ldquo;15+ years at The Home Depot.&rdquo; Retire the older 12+ / 14+ figures.</div>
+        <div class="matrix-tip-bar"><strong>Tenure Note:</strong> THD start date <strong>May 11, 2009 (17+ years)</strong>. <strong>Internal résumé:</strong> claim 17+ years—full detail for Measure Apps (Jul 2019–Present), myApron HR Knowledge Base (Aug 2014–Jul 2019) &amp; Web Comms Project Supervisor (2012–2014), plus one &ldquo;Earlier THD Roles&rdquo; line for Web Communications Specialist (2010–2012) and Resolution Expeditor roles (2009–2010). <strong>External résumé:</strong> list roles from Aug 2012 onward and still claim &ldquo;17+ years at The Home Depot.&rdquo;</div>
       </div>
-    
+
       <div class="risk-card avoid-break" id="role-history" style="margin-top:16px;">
         <div class="risk-card-head"><h3>THD Role History &amp; Résumé Treatment</h3><span class="pace-note">Start Date: May 11, 2009</span></div>
         <div class="risk-table-wrap">
@@ -1615,7 +1581,7 @@
             </tbody>
           </table>
         </div>
-        <div class="matrix-tip-bar"><strong>Earlier THD Roles line (internal):</strong> <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010). Built myApron metadata and governance standards that cut approval wait time by six days.</em></div>
+        <div class="matrix-tip-bar"><strong>Earlier THD Roles line (internal):</strong> <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010).</em> <span>Optional add-on: <em>&ldquo;Built myApron metadata and governance standards that cut approval wait time by six days.&rdquo;</em></span></div>
       </div>
     </section>
 
@@ -1635,16 +1601,61 @@
   </div>
   <footer class="sheet-footer">
     <div class="footer-action"><span class="action-tag">Next Action</span><span id="nextAction">—</span></div>
-    <div>AI PM Learning Plan v3.9.1</div>
+    <div>AI PM Learning Plan v3.9.2</div>
   </footer>
 </main>
-<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10"]};</script>
+
+<div class="modal-backdrop no-print" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+    <p class="modal-msg" id="modalMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn" id="modalCancelBtn">Cancel</button>
+      <button type="button" class="modal-btn modal-btn-primary" id="modalConfirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10", "course-2c", "rm-1d", "tdd-bdd"]};</script>
 <script>
 (function () {
   const CFG = window.PLAN_CFG;
   const K_CHECKS = CFG.prefix + '_checks_v22', K_QUAL = CFG.prefix + '_qual_v22', K_DATES = CFG.prefix + '_dates_v22';
   function getJ(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
   function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  const modalEl = document.getElementById('appModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMsg = document.getElementById('modalMsg');
+  const modalCancelBtn = document.getElementById('modalCancelBtn');
+  const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+  let modalHandler = null;
+
+  function closeModal() {
+    modalEl.hidden = true;
+    modalHandler = null;
+  }
+  function openModal(opts) {
+    modalTitle.textContent = opts.title || 'Confirm';
+    modalMsg.textContent = opts.message || '';
+    modalCancelBtn.hidden = !!opts.noticeOnly;
+    modalConfirmBtn.textContent = opts.confirmText || 'OK';
+    modalHandler = opts.onConfirm || null;
+    modalEl.hidden = false;
+    modalConfirmBtn.focus();
+  }
+  modalCancelBtn.addEventListener('click', closeModal);
+  modalConfirmBtn.addEventListener('click', function () {
+    const fn = modalHandler;
+    closeModal();
+    if (fn) fn();
+  });
+  modalEl.addEventListener('click', function (e) {
+    if (e.target === modalEl) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modalEl.hidden) closeModal();
+  });
 
   let checkState = getJ(K_CHECKS, null);
   if (!checkState) {
@@ -1679,7 +1690,8 @@
     const pct = total ? Math.round(done / total * 100) : 0;
     document.getElementById('milestoneProgressLabel').innerHTML = '<strong>' + done + '</strong> of ' + total + ' Milestones';
     const f = document.getElementById('milestoneProgressFill');
-    f.style.width = pct + '%'; f.classList.toggle('complete', done === total && total > 0);
+    f.style.width = pct + '%';
+    f.classList.toggle('complete', done === total && total > 0);
     const bar = document.getElementById('milestoneProgressBar');
     bar.setAttribute('aria-valuemax', total); bar.setAttribute('aria-valuenow', done);
     nextAction();
@@ -1707,20 +1719,57 @@
     });
   });
   document.getElementById('resetChecklistBtn').addEventListener('click', function () {
-    if (!confirm('Clear all checkmarks? Notes and dates are kept. Tip: Export first if you want a backup.')) return;
-    Object.keys(checkState).forEach(function (k) { delete checkState[k]; });
-    setJ(K_CHECKS, checkState); renderChecks();
+    openModal({
+      title: 'Clear Checkmarks?',
+      message: 'Clear all checkmarks? Notes and custom dates are kept. Tip: Export first if you want a backup.',
+      confirmText: 'Clear Checkmarks',
+      onConfirm: function () {
+        Object.keys(checkState).forEach(function (k) { delete checkState[k]; });
+        setJ(K_CHECKS, checkState);
+        renderChecks();
+      }
+    });
   });
 
-  const dateState = getJ(K_DATES, null) || getJ('stoneside_career_plan_dates_v22', { bufferOn: false, custom: {} });
+  const dateState = getJ(K_DATES, null) || getJ('stoneside_career_plan_dates_v22', { bufferOn: false, dlaiRagOn: true, custom: {} });
   if (!dateState.custom) dateState.custom = {};
   const badges = document.querySelectorAll('[data-date-id]');
   const bufBtn = document.getElementById('holidayBufferBtn');
-  function endOf(t) { return t.split(/[–—-]/).pop().replace(/\(.*?\)/g, '').replace(/,\s*\d{4}/, '').trim(); }
+  const dlaiBtn = document.getElementById('dlaiRagToggleBtn');
+  const dlaiBox = document.getElementById('dlaiRagSupplement');
+  function parts(t) { return (t || '').replace(/\(.*?\)/g, '').split(/\s*[–—-]\s*/).map(function (x) { return x.trim(); }).filter(Boolean); }
+    function endOf(t) {
+      const p = parts(t); if (!p.length) return '';
+      let end = p[p.length - 1].replace(/,\s*\d{4}/, '').trim();
+      if (/^\d{1,2}$/.test(end)) { const m = (p[0].match(/^[A-Za-z]{3,}/) || [''])[0]; if (m) end = m + ' ' + end; }
+      return end;
+    }
+    function startOf(t) { const p = parts(t); return p.length ? p[0] : ''; }
+    function phaseRange(s, attr) {
+      const f = document.querySelector('[data-date-id="' + s.getAttribute('data-phase-from') + '"]');
+      const l = document.querySelector('[data-date-id="' + s.getAttribute('data-phase-to') + '"]');
+      if (!f || !l) return s.getAttribute(attr);
+      const fid = f.getAttribute('data-date-id'), lid = l.getAttribute('data-date-id');
+      if (!dateState.custom[fid] && !dateState.custom[lid]) return s.getAttribute(attr);
+      const lp = parts(l.textContent); const yr = ((lp[lp.length - 1] || '').match(/\d{4}/) || [''])[0];
+      const fp = parts(f.textContent); const fyr = ((fp[fp.length - 1] || '').match(/\d{4}/) || [''])[0];
+      let st = startOf(f.textContent);
+      if (fyr && yr && fyr !== yr && !/\d{4}/.test(st)) st += ', ' + fyr;
+      return st + ' – ' + endOf(l.textContent) + (yr ? ', ' + yr : '');
+    }
+  function renderDlaiToggle() {
+    const on = !!dateState.dlaiRagOn;
+    if (dlaiBox) dlaiBox.hidden = !on;
+    if (dlaiBtn) {
+      dlaiBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      dlaiBtn.textContent = 'Free RAG Triad Video: ' + (on ? 'On' : 'Off');
+      dlaiBtn.classList.toggle('active', on);
+    }
+  }
   function renderDates() {
     const attr = dateState.bufferOn ? 'data-buffer-date' : 'data-default-date';
     badges.forEach(function (b) { const id = b.getAttribute('data-date-id'); b.textContent = dateState.custom[id] || b.getAttribute(attr); });
-    document.querySelectorAll('.sync-date').forEach(function (s) { s.textContent = s.getAttribute(attr); });
+    document.querySelectorAll('.sync-date').forEach(function (s) { s.textContent = phaseRange(s, attr); });
     document.querySelectorAll('[data-end-of]').forEach(function (s) {
       const src = document.querySelector('[data-date-id="' + s.getAttribute('data-end-of') + '"]');
       if (src) s.textContent = endOf(src.textContent);
@@ -1730,8 +1779,10 @@
       bufBtn.textContent = 'Holiday Buffer (Jan 4): ' + (dateState.bufferOn ? 'On' : 'Off');
       bufBtn.classList.toggle('active', !!dateState.bufferOn);
     }
+    renderDlaiToggle();
   }
   if (bufBtn) bufBtn.addEventListener('click', function () { dateState.bufferOn = !dateState.bufferOn; renderDates(); setJ(K_DATES, dateState); });
+  if (dlaiBtn) dlaiBtn.addEventListener('click', function () { dateState.dlaiRagOn = !dateState.dlaiRagOn; renderDlaiToggle(); setJ(K_DATES, dateState); });
   badges.forEach(function (b) {
     const id = b.getAttribute('data-date-id');
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.blur(); } });
@@ -1767,14 +1818,30 @@
     r.onload = function () {
       try {
         const d = JSON.parse(r.result);
-        if (d.file && d.file !== CFG.prefix && !confirm('This backup came from a different plan file. Import anyway?')) return;
-        if (!confirm('Replace current progress, dates and notes with this backup?')) return;
-        Object.keys(checkState).forEach(function (k) { delete checkState[k]; }); Object.assign(checkState, d.checks || {});
-        dateState.bufferOn = !!(d.dates && d.dates.bufferOn); dateState.custom = (d.dates && d.dates.custom) || {};
-        qual = d.notes || {};
-        setJ(K_CHECKS, checkState); setJ(K_DATES, dateState); setJ(K_QUAL, qual);
-        renderChecks(); renderDates(); renderQual();
-      } catch (e) { alert('That file is not a valid plan backup.'); }
+        const applyImport = function () {
+          Object.keys(checkState).forEach(function (k) { delete checkState[k]; }); Object.assign(checkState, d.checks || {});
+          dateState.bufferOn = !!(d.dates && d.dates.bufferOn); dateState.dlaiRagOn = !!(d.dates && d.dates.dlaiRagOn); dateState.custom = (d.dates && d.dates.custom) || {};
+          qual = d.notes || {};
+          setJ(K_CHECKS, checkState); setJ(K_DATES, dateState); setJ(K_QUAL, qual);
+          renderChecks(); renderDates(); renderQual();
+        };
+        const msg = (d.file && d.file !== CFG.prefix)
+          ? 'This backup came from a different plan file (' + d.file + '). Replace current progress, dates, and notes anyway?'
+          : 'Replace current progress, dates, and notes with this backup?';
+        openModal({
+          title: 'Import Backup?',
+          message: msg,
+          confirmText: 'Import Backup',
+          onConfirm: applyImport
+        });
+      } catch (e) {
+        openModal({
+          title: 'Invalid Backup File',
+          message: 'That file is not a valid JSON plan backup.',
+          noticeOnly: true,
+          confirmText: 'Close'
+        });
+      }
       imp.value = '';
     };
     r.readAsText(f);

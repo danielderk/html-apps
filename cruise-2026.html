@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.9.0 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.9.3 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -80,7 +80,7 @@
       background-color: #0b2942;
       background-image:
         linear-gradient(96deg, rgba(8, 28, 46, 0.88) 0%, rgba(10, 44, 68, 0.62) 48%, rgba(10, 44, 68, 0.14) 100%),
-        url("about:invalid#zPythonSafez"),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Celebrity_Eclipse-1.jpg?width=1600"),
         linear-gradient(135deg, #0b2942 0%, #0c566d 100%);
       background-size: cover;
       background-position: right 80%;
@@ -262,9 +262,9 @@
       position: sticky;
       top: 0;
       z-index: 35;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(16, 36, 55, 0.04);
+      background: linear-gradient(180deg, #eef6f8 0%, #e4f0f3 100%);
+      border-bottom: 1px solid #c9dde3;
+      box-shadow: 0 4px 14px rgba(16, 36, 55, 0.10);
       padding: 10px var(--space-4);
     }
 
@@ -272,51 +272,96 @@
       max-width: 1260px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
     }
 
     .view-nav-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      flex: 1 1 auto;
+      gap: 6px;
+      padding: 5px;
+      background: #d6e9ee;
+      border: 1px solid #bcd8e0;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 2px rgba(16, 36, 55, 0.08);
+      flex: 0 1 auto;
+      max-width: 100%;
     }
 
     .view-nav-btn {
+      position: relative;
       font: inherit;
-      font-size: 0.875rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid #9cc3cf;
+      background: #ffffff;
+      color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.15s ease;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
+
+    .view-nav-btn .nav-icon { font-size: 1.05rem; line-height: 1; }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e4f0f3;
+      color: var(--brand);
+      border: 1px solid #bcd8e0;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-badge.done { background: #dcfce7; color: #166534; border-color: #86efac; }
 
     .view-nav-btn:hover {
       border-color: var(--brand);
       color: var(--brand);
-      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(12, 107, 130, 0.18);
+      transform: translateY(-1px);
     }
 
     .view-nav-btn.active {
       background: var(--brand);
-      color: var(--brand-ink);
-      border-color: var(--brand);
-      box-shadow: 0 1px 3px rgba(12, 107, 130, 0.22);
+      color: #ffffff;
+      border-color: var(--brand-hover);
+      box-shadow: 0 4px 12px rgba(12, 107, 130, 0.38);
+      transform: none;
     }
+    .view-nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 4px;
+      height: 3px;
+      border-radius: 3px;
+      background: #f08a5d;
+    }
+    .view-nav-btn.active .nav-badge { background: rgba(255,255,255,0.2); color: #ffffff; border-color: rgba(255,255,255,0.45); }
+    .view-nav-btn.active .nav-badge.done { background: #dcfce7; color: #166534; border-color: #86efac; }
 
     .view-nav-btn:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 3px solid #f08a5d;
       outline-offset: 2px;
+    }
+
+    @media (max-width: 560px) {
+      .view-nav-bar { padding: 8px 8px; }
+      .view-nav-group { width: 100%; }
+      .view-nav-btn { flex: 1 1 0; justify-content: center; padding: 8px 4px 10px; font-size: 0.82rem; gap: 3px; flex-direction: column; white-space: normal; text-align: center; }
+      .nav-badge { font-size: 0.68rem; padding: 1px 6px; }
+      .view-nav-btn .nav-icon { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view-nav-btn { transition: none; }
+      .view-nav-btn:hover { transform: none; }
     }
 
     /* Mobile Sub-Toggle inside Excursions View (Browse Cards vs. 10-Day Plan) */
@@ -1056,8 +1101,16 @@
     @media (min-width: 1060px) {
       .planner-panel {
         position: sticky;
-        top: 68px;
+        top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
+        /* v1.9.3: keep the whole panel reachable when it is taller than the window */
+        max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
+        max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        scrollbar-color: #9cc3cf transparent;
       }
     }
 
@@ -1379,6 +1432,21 @@
     .prep-list li {
       margin-bottom: 8px;
     }
+    /* v1.9.3 Saved Prep Checkboxes */
+    .prep-list.prep-checklist { list-style: none; padding-left: 0; }
+    .prep-checklist li { margin-bottom: 6px; }
+    .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
+    .prep-check-label:hover { background: #eef6f8; }
+    .prep-check-input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); cursor: pointer; }
+    .prep-check-input:focus-visible { outline: 3px solid #f08a5d; outline-offset: 2px; }
+    .prep-checklist li.is-done .prep-check-text { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(90,113,134,.55); }
+    .prep-card-progress { display: inline-block; margin: 4px 0 8px; font-size: .75rem; font-weight: 800; color: var(--brand); background: #e4f0f3; border: 1px solid #bcd8e0; border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums; }
+    .prep-card-progress.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .prep-overall { margin: 0 0 14px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+    .prep-overall-bar { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-top: 6px; max-width: 420px; }
+    .prep-overall-fill { height: 100%; width: 0; background: var(--brand); transition: width .2s ease; }
+    .prep-overall-fill.done { background: #16a34a; }
+    @media (prefers-reduced-motion: reduce) { .prep-overall-fill, .prep-check-label { transition: none; } }
 
     /* Packing Check List View & Family Member Selector */
     .member-picker-hero {
@@ -1858,7 +1926,7 @@
     <div class="header-inner">
       <div class="header-top-meta">
         <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.9.0</span>
+        <span class="version-badge">Version 1.9.3</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -1901,13 +1969,13 @@
     <div class="view-nav-inner">
       <div class="view-nav-group" role="tablist" aria-label="Cruise planner sections">
         <button type="button" id="view-btn-excursions" class="view-nav-btn active" role="tab" aria-selected="true" aria-controls="view-excursions">
-          Excursions
+          <span class="nav-icon" aria-hidden="true">🏝️</span><span class="nav-label">Excursions</span><span class="nav-badge" id="nav-badge-excursions" title="Primary excursions booked">0/5 booked</span>
         </button>
         <button type="button" id="view-btn-prep" class="view-nav-btn" role="tab" aria-selected="false" aria-controls="view-prep" tabindex="-1">
-          Pre-Cruise Preparation Tasks
+          <span class="nav-icon" aria-hidden="true">✅</span><span class="nav-label">Pre-Cruise Prep</span><span class="nav-badge" id="nav-badge-prep" title="Pre-cruise prep tasks done">0/16</span>
         </button>
         <button type="button" id="view-btn-packing" class="view-nav-btn" role="tab" aria-selected="false" aria-controls="view-packing" tabindex="-1">
-          Packing Check List
+          <span class="nav-icon" aria-hidden="true">🧳</span><span class="nav-label">Packing</span><span class="nav-badge" id="nav-badge-packing" title="Family packing complete">0%</span>
         </button>
       </div>
     </div>
@@ -2013,6 +2081,7 @@
     <!-- VIEW 2: PRE-CRUISE PREPARATION TASKS -->
     <section id="view-prep" class="view-panel" role="tabpanel" aria-labelledby="view-btn-prep" tabindex="-1" hidden>
       <div class="prep-section-bar"><h2>Pre-Cruise Preparation Tasks</h2><p>Step-by-step countdown milestones for your Dec 12–22, 2026 Celebrity Cruises sailing out of Fort Lauderdale.</p></div>
+      <div class="prep-overall" id="prep-overall" aria-live="polite"><span id="prep-overall-text">0 of 16 prep tasks done</span><div class="prep-overall-bar" aria-hidden="true"><div class="prep-overall-fill" id="prep-overall-fill"></div></div></div>
       <div class="prep-grid">
         <article class="prep-card"><span class="prep-timeframe">60–90+ Days Before Sailing</span><h3 class="prep-card-title">Passports, Flights & Priority Shore Bookings</h3><ul class="prep-list"><li><strong>Check all four passports:</strong> Verify expiration dates extend well past your Dec 22 return.</li><li><strong>Reserve limited-capacity excursions early:</strong> Lock in private or high-demand tours before ship-day slots fill.</li><li><strong>Plan a Dec 11 arrival in Fort Lauderdale:</strong> Arriving a day early reduces embarkation-day travel risk.</li><li><strong>Review Cruise Planner & travel protection:</strong> Check pre-cruise purchases and confirm family travel insurance.</li></ul></article>
         <article class="prep-card"><span class="prep-timeframe">45 Days Out (Oct 28, 2026)</span><h3 class="prep-card-title">Celebrity Online Check-In & Xpress Pass</h3><ul class="prep-list"><li><strong>Check in at 45 days:</strong> Use the Celebrity Cruises App or Guest Account to select a Port Everglades arrival window.</li><li><strong>Scan passports & upload security headshots:</strong> Complete the family check-in information before terminal day.</li><li><strong>Set up the onboard expense account:</strong> Link the preferred payment card for SeaPass spending.</li><li><strong>Save Xpress Boarding Passes offline:</strong> Keep wallet passes or screenshots available without connectivity.</li></ul></article>
@@ -2108,7 +2177,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.9.0';
+    const APP_VERSION = 'v1.9.3';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -2191,7 +2260,7 @@
         id: 'tortola-smugglers',
         portId: 'tortola',
         title: "Smuggler's Cove Secluded Beach & Reef Snorkel",
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_BVI.JPG?width=800',
         imagePosition: 'center 50%',
         tallMedia: false,
         imageCaption: 'British Virgin Islands Shallow Reef Snorkel',
@@ -2216,8 +2285,8 @@
         familyFit: 'A peaceful, tucked-away West End cove with a totally laid-back vibe—wonderful for snorkeling right off the beach over shallow coral reefs with views of Jost Van Dyke. Easy on the budget too, with shared safari taxis at $14 per person each way.',
         bookingInstructions: 'Take an official BVI safari/van taxi at Road Town Pier Park ($14 pp each way for 3+ riders) or pre-book round-trip transfer via Yo Yo Mr. Taxi ($60/adult, $55/child ages 3–9 w/ drink). Crucial: Pre-arrange a fixed pickup time (e.g., 3:30 PM) with your driver, as there is no taxi rank at the cove.',
         links: [
-          { label: 'Smuggler’s Cove Taxi & Guide', url: 'about:invalid#zPythonSafez' },
-          { label: 'Yo Yo Mr. Taxi Round-Trip Transfer', url: 'about:invalid#zPythonSafez' }
+          { label: 'Smuggler’s Cove Taxi & Guide', url: 'https://www.vislandguide.com/beach/smugglers-cove' },
+          { label: 'Yo Yo Mr. Taxi Round-Trip Transfer', url: 'https://www.vislandguide.com/beach/smugglers-cove' }
         ],
         risksAndMotion: 'Transit: ~30–35 min (9.9 miles) each way along the flatter south-coast road, ending on a bumpy unpaved dirt lane. Motion sickness: Mild-to-moderate road sway—take Dramamine 45 min before disembarking. Water/Amenities: Sheltered, typically glass-calm bay; no lifeguards or permanent public restrooms (portable toilets & 2 small snack bars only—pack water, reef shoes, and snorkel masks).'
       },
@@ -2225,7 +2294,7 @@
         id: 'tortola-longbay',
         portId: 'tortola',
         title: 'Long Bay Beach (West End) Shoreline Walk & Calm Swim',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg?width=800',
         imagePosition: 'center 74%',
         tallMedia: false,
         imageCaption: 'Quiet White-Sand Bay · Tortola, B.V.I.',
@@ -2250,8 +2319,8 @@
         familyFit: 'A mile-long ribbon of soft white sand on Tortola’s quieter West End—far removed from crowded beach bars, with plenty of room for beachcombing, easy family swimming, and an unhurried seaside lunch.',
         bookingInstructions: 'Hail a regulated taxi at Tortola Pier Park (~$14 pp each way for groups of 3+) or pre-book a private beach transfer with Yo Yo Mr. Taxi. Confirm return pickup time with your driver before they leave and verify current resort day-access or restaurant rules in advance.',
         links: [
-          { label: 'Tortola Cruise Port & Taxi Guide', url: 'about:invalid#zPythonSafez' },
-          { label: 'Yo Yo Mr. Taxi Beach Transfers', url: 'about:invalid#zPythonSafez' }
+          { label: 'Tortola Cruise Port & Taxi Guide', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' },
+          { label: 'Yo Yo Mr. Taxi Beach Transfers', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' }
         ],
         risksAndMotion: 'Transit: ~25–30 min each way along coastal Route 1 (less steep than crossing the central mountain ridge). Motion sickness: Low-to-moderate car motion; Dramamine 30–45 min pre-ride keeps everyone comfortable. Water notes: Watch for occasional winter north-swell shorebreak and scattered coral pebbles at the waterline.'
       },
@@ -2259,7 +2328,7 @@
         id: 'tortola-canebrewers',
         portId: 'tortola',
         title: 'Brewers Bay & Cane Garden Bay North-Shore Beach Day',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cane_Garden_Bay,_Tortola.JPG?width=800',
         imagePosition: 'center 74%',
         tallMedia: false,
         imageCaption: 'Cane Garden Bay · Tortola North Shore',
@@ -2284,8 +2353,8 @@
         familyFit: 'A classic palm-lined bay with gentle, welcoming water. Head to neighboring Brewers Bay for uncrowded snorkeling away from multi-ship crowds, or settle along the quiet family end of Cane Garden Bay.',
         bookingInstructions: 'Board a regulated open-air safari taxi right inside Tortola Pier Park ($10–$16 pp each way, cash USD) or book a guided beach break via Celebrity Cruise Planner. Verify live ship count, chair rental rates, and return taxi timing.',
         links: [
-          { label: 'Tortola Port & Safari Taxi Info', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Tortola Port & Safari Taxi Info', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' }
         ],
         risksAndMotion: 'Transit: ~20–30 min each way OVER steep, narrow, hairpin mountain roads with dramatic switchbacks. Motion sickness ALERT: High road-curve trigger—take Dramamine 45–60 min before leaving the ship and sit near the front of the safari bus. Water notes: Calm in gentle trade winds, though winter north swells can occasionally stir surf.'
       },
@@ -2293,7 +2362,7 @@
         id: 'tortola-baths',
         portId: 'tortola',
         title: 'The Baths at Virgin Gorda Boulder Trail & Grotto Swim',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Baths_-_Virgin_Gorda.jpg?width=1000',
         imagePosition: 'center 58%',
         tallMedia: true,
         imageCaption: 'The Baths Granite Sea Caves · Virgin Gorda',
@@ -2318,8 +2387,8 @@
         familyFit: 'An unforgettable bucket-list adventure for the whole family: wading, climbing wooden ladders, and swimming through sunlit granite sea caves out to Devil’s Bay. Pure natural wonder without a party scene in sight.',
         bookingInstructions: 'Book directly through Celebrity Cruises Shore Excursions (Cruise Planner) for guaranteed ship-wait protection on the inter-island ferry, or compare Virgin Gorda tours on SmartCruiser/Viator. Verify minimum age, footwear rules, and cancellation cutoffs.',
         links: [
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' },
-          { label: 'Tortola & Baths Ferry Info', url: 'about:invalid#zPythonSafez' }
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'Tortola & Baths Ferry Info', url: 'https://www.celebritycruises.com/shore-excursions' }
         ],
         risksAndMotion: 'Transit: 30–40 min ferry across Sir Francis Drake Channel + 10 min open-air bus to trailhead. Motion sickness ALERT: Channel crossing can have moderate boat chop—dose Dramamine 60 min prior and choose mid-ship lower-deck outdoor seating. Water/Trail notes: Uneven boulders, tight cave squeezes, and seasonal swell flags—wear grippy water shoes.'
       },
@@ -2329,7 +2398,7 @@
         id: 'antigua-valleychurch',
         portId: 'antigua',
         title: 'Valley Church Beach Calm Turquoise Bay',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_-_Valley_Church_Bay_%E2%80%93_Fryes_Bay_%E2%80%93_Picarts_Bay_%E2%80%93_Cocobay_Resort_-_panoramio.jpg?width=960',
         imagePosition: 'center 76%',
         tallMedia: false,
         imageCaption: 'Valley Church Bay Turquoise Cove · Antigua',
@@ -2354,8 +2423,8 @@
         familyFit: 'A sheltered west-coast cove in Lignum Vitae Bay loved for its calm, milky-turquoise water—heavenly for floating, swimming together, and enjoying a casual lunch at The Nest with no loud club scene.',
         bookingInstructions: 'Take a government-regulated taxi at Heritage Quay (~$30–$40 per family van each way) or pre-book via Antigua Sea Port Taxi. Confirm exact pickup for 1:30 PM due to early 4:00 PM ship departure.',
         links: [
-          { label: 'Valley Church Beach Guide', url: 'about:invalid#zPythonSafez' },
-          { label: 'Antigua Sea Port Taxi Service', url: 'about:invalid#zPythonSafez' }
+          { label: 'Valley Church Beach Guide', url: 'https://bestantigua.com/attractions/valley-church-beach' },
+          { label: 'Antigua Sea Port Taxi Service', url: 'https://bestantigua.com/attractions/valley-church-beach' }
         ],
         risksAndMotion: 'Transit: ~25–30 min each way along rolling coastal roads. Motion sickness: Mild road curves; take Dramamine 30–45 min ahead if sensitive to stop-and-go town traffic through St. John’s. Water notes: Very calm leeward bay, visibility is milky-blue rather than reef-clear; rent an umbrella early for midday shade.'
       },
@@ -2363,7 +2432,7 @@
         id: 'antigua-dickenson',
         portId: 'antigua',
         title: 'Dickenson Bay (Dickinson Bay) Easy Short-Hop Beach Morning',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dickenson_Bay_Antigua_South.jpg?width=1200',
         imagePosition: 'center 68%',
         tallMedia: false,
         imageCaption: 'Dickenson Bay Shoreline · Antigua',
@@ -2388,8 +2457,8 @@
         familyFit: 'The quickest, easiest beach hop for Antigua’s early 7:00 AM–4:00 PM port day: powdery white sand, gentle turquoise water, and peaceful stretches away from jet-ski zones if you stroll slightly north.',
         bookingInstructions: 'Grab a quick regulated port taxi outside Heritage Quay (~$14–$16 per van one-way, 10 min) or pre-book via Antigua Taxi and Tours. Verify lounger pricing before settling in.',
         links: [
-          { label: 'Antigua Sea Port Taxi Service', url: 'about:invalid#zPythonSafez' },
-          { label: 'Stingray & Antigua Tours (GetYourGuide)', url: 'about:invalid#zPythonSafez' }
+          { label: 'Antigua Sea Port Taxi Service', url: 'https://antiguataxiandtours.com/antigua-sea-port-taxi-service-ride-with-antigua-taxi-and-tours/' },
+          { label: 'Stingray & Antigua Tours (GetYourGuide)', url: 'https://antiguataxiandtours.com/antigua-sea-port-taxi-service-ride-with-antigua-taxi-and-tours/' }
         ],
         risksAndMotion: 'Transit: Only ~10–15 min each way on mostly flat roads—an easy, low-stress ride for anyone prone to motion sickness (minimal or no Dramamine needed). Water notes: Calm sheltered water; stay inside swim buoys away from watersport boats.'
       },
@@ -2397,7 +2466,7 @@
         id: 'antigua-stingray',
         portId: 'antigua',
         title: 'Stingray City Antigua Shallow Sandbar & Reef Snorkel',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Southern_stingray_with_fish.jpg?width=1000',
         imagePosition: 'center 50%',
         tallMedia: true,
         imageCaption: 'Southern Stingray Shallow Sandbar Encounter',
@@ -2422,9 +2491,9 @@
         familyFit: 'A memorable open-water wildlife experience (no cages or pens) out on a shallow offshore sandbar (~4.5 ft) where everyone can float, snorkel, and feed gentle Southern stingrays with life vests provided. Book the 9:00 AM slot for an early return.',
         bookingInstructions: 'Book the morning 9:00 AM departure via GetYourGuide (round-trip Heritage Quay port pickup included) or Celebrity Cruises Shore Excursions. Verify live 9:00 AM slot availability and 24-hour cancellation terms.',
         links: [
-          { label: 'Stingray City w/ Transfer (GetYourGuide)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Stingray City Hub (GetYourGuide)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Stingray City w/ Transfer (GetYourGuide)', url: 'https://www.getyourguide.com/st-john-s-l329/stingray-city-antigua-for-all-the-ages-transfer-round-trip-t605875/' },
+          { label: 'Stingray City Hub (GetYourGuide)', url: 'https://www.getyourguide.com/st-john-s-l329/stingray-city-antigua-for-all-the-ages-transfer-round-trip-t605875/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.getyourguide.com/stingray-city-antigua-l227961/' }
         ],
         risksAndMotion: 'Transit: ~35–45 min van across island to Seatons + short 8–10 min calm reef-protected skiff ride. Motion sickness: Mild road hills + brief flat-lagoon boat ride; take Dramamine 45 min before pickup. Water notes: ~4.5 ft sandbar depth (complimentary vests available; shuffle feet as guides show you).'
       },
@@ -2432,7 +2501,7 @@
         id: 'antigua-dockyard',
         portId: 'antigua',
         title: "Nelson's Dockyard (UNESCO) & Shirley Heights Scenic History",
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelson%27s_Dockyard.jpg?width=800',
         imagePosition: 'center 72%',
         tallMedia: false,
         imageCaption: 'Nelson’s Dockyard · English Harbour, Antigua',
@@ -2457,8 +2526,8 @@
         familyFit: 'A fascinating step back in time for curious explorers: wander 18th-century stone sail lofts, cannons at Fort Berkeley, the Admiral’s museum, and sweeping harbor views at Shirley Heights during peaceful daytime hours.',
         bookingInstructions: 'Book a morning half-day heritage tour via Celebrity Cruises or a private/small-group morning tour via Antigua Taxi and Tours / GetYourGuide so you return well before the 4:00 PM sailing.',
         links: [
-          { label: 'Antigua Island Tours (GetYourGuide)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Antigua Island Tours (GetYourGuide)', url: 'https://www.getyourguide.com/antigua-antigua-and-barbuda-l215658/island-tours-tc313/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.getyourguide.com/antigua-antigua-and-barbuda-l215658/island-tours-tc313/' }
         ],
         risksAndMotion: 'Transit: ~40 min each way across Antigua with winding hill climbs up to Shirley Heights lookout. Motion sickness: Moderate winding roads—take Dramamine 45 min prior to tour departure. Walking notes: Warm cobblestones and optional short nature walk to Fort Berkeley; pack sun hats and water.'
       },
@@ -2468,7 +2537,7 @@
         id: 'barbados-carlisle-beach',
         portId: 'barbados',
         title: 'Carlisle Bay (Pebbles & Brownes Beach) Calm DIY Beach Day',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Carlisle_Bay,_Barbados.jpg?width=800',
         imagePosition: 'center 75%',
         tallMedia: false,
         imageCaption: 'Carlisle Bay Crescent Beach · Barbados',
@@ -2493,8 +2562,8 @@
         familyFit: 'A protected marine-park crescent with silky sand and gentle turquoise water. Skip louder beach clubs by heading to peaceful Pebbles Beach or quiet stretches of Brownes Beach—and it’s only a $5 USD per person taxi ride.',
         bookingInstructions: 'Follow the green dots out of Bridgetown Cruise Terminal to the official taxi stand ($5 USD pp each way, ~10 min—bring exact $1/$5 bills) or browse Carlisle Bay packages on Viator.',
         links: [
-          { label: 'Barbados & Carlisle Bay Tours (Viator)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Barbados & Carlisle Bay Tours (Viator)', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' }
         ],
         risksAndMotion: 'Transit: Minimal—just 10 min flat coastal taxi ride from the ship (virtually zero motion-sickness risk!). Water notes: Sheltered southwest bay; natural tree shade is scarce, so rent an umbrella early and watch for anchored snorkel boats if swimming far offshore.'
       },
@@ -2502,7 +2571,7 @@
         id: 'barbados-carlisle-snorkel',
         portId: 'barbados',
         title: 'Carlisle Bay Sea Turtle & Shallow Shipwreck Snorkel (90-Min)',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_1.jpg?width=800',
         imagePosition: 'center 45%',
         tallMedia: false,
         imageCaption: 'Hawksbill Sea Turtle & Reef Snorkel · Barbados',
@@ -2527,8 +2596,8 @@
         familyFit: 'A fun, compact 90-minute reef and shipwreck snorkel right inside calm Carlisle Bay—spot shallow sunken shipwrecks like the tugboat Berwyn, tropical fish, and wild sea turtles without an all-day party catamaran.',
         bookingInstructions: 'Book a short 90-minute morning/midday Turtle & Shipwreck boat tour (~$40/pp) on Viator or Expedia/GetYourGuide, paired with a 10-min $5/pp port taxi to Carlisle Bay. Verify swim/vest rules, exact beach meeting point, and 24-hour free cancellation.',
         links: [
-          { label: 'Barbados Snorkel & Cave Hub (Viator)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Barbados Snorkel & Cave Hub (Viator)', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' }
         ],
         risksAndMotion: 'Transit: 10 min flat taxi + 90 min sheltered harbor boat. Motion sickness: Gentle harbor swell while anchored over wrecks—take Dramamine 45–60 min before boarding so stationary boat rocking stays comfortable. Water notes: Wear bright swim rashguards; wildlife sightings vary naturally.'
       },
@@ -2536,7 +2605,7 @@
         id: 'barbados-harrisons',
         portId: 'barbados',
         title: "Harrison's Cave Underground Eco-Tram & Aviary Walk",
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Harrisons_Cave_(6975342587).jpg?width=800',
         imagePosition: 'center 55%',
         tallMedia: false,
         imageCaption: 'Harrison’s Cave Limestone Caverns · Barbados',
@@ -2561,8 +2630,8 @@
         familyFit: 'A refreshing break from sun and salt water: ride an electric tram deep through glowing limestone caverns, underground waterfalls, and emerald pools, then stroll a shaded gully trail and colorful walk-in bird aviary.',
         bookingInstructions: 'Book via Viator (with port/Bridgetown pickup) or Celebrity Cruises Shore Excursions to coordinate timed tram entry with the 9:30 AM arrival. Verify child ticket pricing, helmet/tram seating rules, and cancellation terms.',
         links: [
-          { label: 'Harrison’s Cave Tours on Viator', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Harrison’s Cave Tours on Viator', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' }
         ],
         risksAndMotion: 'Transit: ~30–35 min each way inland into central St. Thomas uplands along curving country lanes. Motion sickness: Moderate inland hills + slow winding underground tram—take Dramamine 45 min before departure. Cave notes: Dripping water from stalactites; wear non-slip sandals/sneakers.'
       },
@@ -2570,7 +2639,7 @@
         id: 'barbados-wildlife',
         portId: 'barbados',
         title: 'Barbados Wildlife Reserve (Green Monkeys) & Coastal Swim',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chlorocebus_pygerythrus,_Barbados.jpg?width=960',
         imagePosition: 'center 24%',
         tallMedia: false,
         imageCaption: 'Barbados Green Monkey · Wildlife Reserve',
@@ -2595,8 +2664,8 @@
         familyFit: 'A delight for animal-loving kids and parents alike: stroll shaded mahogany forest paths alongside free-roaming green monkeys, red-footed tortoises, and peacocks, paired with a calm beach swim afterward.',
         bookingInstructions: 'Because of the shorter 9:30 AM–5:00 PM port window and northern island drive, book a guided half-day tour via Viator or Celebrity Cruises rather than DIY buses. Confirm return arrival by 3:15 PM and check cancellation policies.',
         links: [
-          { label: 'Wildlife & Cave Combos (Viator)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Wildlife & Cave Combos (Viator)', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.viator.com/Barbados-attractions/Harrisons-Cave/d30-a2422' }
         ],
         risksAndMotion: 'Transit: ~40–45 min each way up to St. Peter Parish. Motion sickness: Moderate island road motion—take Dramamine 45 min prior. Safety notes: Keep snacks/loose items tucked away around wild green monkeys and allow buffer for afternoon Bridgetown port traffic.'
       },
@@ -2606,7 +2675,7 @@
         id: 'stlucia-sandyhoofs',
         portId: 'stlucia',
         title: 'Sandy Hoofs Private Beach Horseback Ride & Ocean Wade',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_man_on_a_horse_at_beach.jpg?width=800',
         imagePosition: 'center 68%',
         tallMedia: false,
         imageCaption: 'Shoreline Beach Horseback Riding Experience',
@@ -2631,9 +2700,9 @@
         familyFit: 'A true trip highlight! Enjoy a 100% private 2-hour ride just for Daniel, Kristen, Lizzie, and Lillian—with gentle, beginner-friendly horses matched to each rider—across breezy hillside trails and two quiet beaches, plus an optional wade into the sea on horseback.',
         bookingInstructions: 'Book the morning 2-hour Private Beach Ride ($99/pp) directly at SandyHoofsStLucia.com (add their port taxi transfer; closed Sundays, open Thu Dec 18!) or via GetYourGuide. IMPORTANT: Submit accurate rider weights at booking (strict 220 lb max limit enforced on arrival; min age 6) and wear closed-toe shoes.',
         links: [
-          { label: 'Sandy Hoofs Official Tours & Pricing', url: 'about:invalid#zPythonSafez' },
-          { label: 'Sandy Hoofs Plan & Taxi Info', url: 'about:invalid#zPythonSafez' },
-          { label: 'St. Lucia Horse Riding (GetYourGuide)', url: 'about:invalid#zPythonSafez' }
+          { label: 'Sandy Hoofs Official Tours & Pricing', url: 'https://www.sandyhoofsstlucia.com/' },
+          { label: 'Sandy Hoofs Plan & Taxi Info', url: 'https://www.sandyhoofsstlucia.com/' },
+          { label: 'St. Lucia Horse Riding (GetYourGuide)', url: 'https://www.sandyhoofsstlucia.com/about-3' }
         ],
         risksAndMotion: 'Transit: ~35–45 min taxi each way north from Castries to Beausejour (Gros Islet)—avoids the extreme 90-min hairpin Soufrière mountain roads! Motion sickness: Mild-to-moderate northern highway curves; take Dramamine 45 min pre-taxi. Ocean/Trail notes: Ocean wade depends on daily surf & seasonal sargassum seaweed; closed-toe shoes mandatory.'
       },
@@ -2641,7 +2710,7 @@
         id: 'stlucia-pigeon',
         portId: 'stlucia',
         title: 'Pigeon Island National Park, Fort Rodney Lookout & Twin Coves',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Lucia_-_Pigeon_Island_from_Fort_Rodney.jpg?width=960',
         imagePosition: 'center 68%',
         tallMedia: false,
         imageCaption: 'Pigeon Island & Twin Coves from Fort Rodney · St. Lucia',
@@ -2666,8 +2735,8 @@
         familyFit: 'A scenic 44-acre coastal park blending 18th-century stone fort ruins, a rewarding climb up Fort Rodney for sweeping views, and two calm leeward coves for an easy swim and shaded picnic.',
         bookingInstructions: 'Hire a fixed-fare official port taxi at Pointe Seraphine (~25–30 min each way; pay $10 adult / $3 child park entry at gate) or book a Castries excursion via Celebrity. Confirm return pickup for ~3:00 PM to beat afternoon Castries–Gros Islet traffic.',
         links: [
-          { label: 'St. Lucia Tours (GetYourGuide)', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'St. Lucia Tours (GetYourGuide)', url: 'https://www.getyourguide.com/saint-lucia-l169165/horse-riding-tc891/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.getyourguide.com/saint-lucia-l169165/horse-riding-tc891/' }
         ],
         risksAndMotion: 'Transit: ~25–30 min road transfer north along the Castries–Gros Islet highway (far gentler than southern Piton roads). Motion sickness: Low-to-moderate road motion; take Dramamine 30–45 min before departure if traffic stop-and-go triggers nausea. Trail/Water notes: Wear sneakers for the Fort Rodney climb, then swap to swim gear for the calm western coves.'
       },
@@ -2675,7 +2744,7 @@
         id: 'stlucia-reduit',
         portId: 'stlucia',
         title: 'Reduit Beach (Rodney Bay) Calm Full-Service Swim Day',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Reduit_Beach,_Rodney_Bay,_St._Lucia_11.jpg?width=960',
         imagePosition: 'center 74%',
         tallMedia: false,
         imageCaption: 'Reduit Beach Shoreline · Rodney Bay, St. Lucia',
@@ -2700,8 +2769,8 @@
         familyFit: 'St. Lucia’s longest, calmest swimming bay near Castries, with easy beachfront lunch spots (like Spinnakers) and an optional offshore floating water course if Lizzie and Lillian want extra fun. Stroll toward the northern end for a quieter family stretch.',
         bookingInstructions: 'Use a regulated port taxi at Pointe Seraphine/La Place Carenage (agree on round-trip fare & 3:15 PM pickup) or browse Celebrity Castries beach breaks. Verify chair/umbrella bundle prices (~$25–$30) before sitting.',
         links: [
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' },
-          { label: 'St. Lucia Activities (GetYourGuide)', url: 'about:invalid#zPythonSafez' }
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'St. Lucia Activities (GetYourGuide)', url: 'https://www.celebritycruises.com/shore-excursions' }
         ],
         risksAndMotion: 'Transit: ~20–25 min north of Castries by road. Motion sickness: Mild northern corridor drive; take Dramamine 30 min ahead if sensitive. Beach notes: Polite "no thank you" needed for local chair/craft vendors; northern shoreline is noticeably calmer and less crowded.'
       },
@@ -2709,7 +2778,7 @@
         id: 'stlucia-pitons-guided',
         portId: 'stlucia',
         title: 'Sulphur Springs Volcano, Toraille Waterfall & Piton Views',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soufriere_and_the_Pitons_,_St.Lucia_(30071886266).jpg?width=960',
         imagePosition: 'center 64%',
         tallMedia: false,
         imageCaption: 'The Pitons & Soufrière Bay · St. Lucia',
@@ -2734,8 +2803,8 @@
         familyFit: 'Postcard Piton views, warm geothermal mineral pools, and a refreshing waterfall dip—wonderful island sightseeing, best booked via Celebrity or a top-rated land-and-sea tour so return timing is completely stress-free.',
         bookingInstructions: 'Book via Celebrity Cruises Shore Excursions (catamaran or land+sea option reduces road hairpins) so ship-return guarantee protects your 6:00 PM departure. Verify minimum age for mud baths and pack dark swimsuits.',
         links: [
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' },
-          { label: 'St. Lucia Excursions (GetYourGuide)', url: 'about:invalid#zPythonSafez' }
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'St. Lucia Excursions (GetYourGuide)', url: 'https://www.celebritycruises.com/shore-excursions' }
         ],
         risksAndMotion: 'Transit WARNING: 75–90 min each way by van on notoriously steep, twisting West Coast mountain switchbacks (or 60 min coastal catamaran). Motion sickness HIGH ALERT: Mandatory Dramamine 60 min before departure + ginger chews/wristbands; choose a catamaran-one-way combo to halve mountain driving.'
       },
@@ -2745,7 +2814,7 @@
         id: 'stkitts-southfriars',
         portId: 'stkitts',
         title: 'South Friars Bay Calm Reef Snorkel & Golden-Sand Lounge',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Frigate_Bay_St._Kitts.JPG?width=800',
         imagePosition: 'center 75%',
         tallMedia: false,
         imageCaption: 'Sheltered Caribbean Shoreline · St. Kitts',
@@ -2770,8 +2839,8 @@
         familyFit: 'An easy 20-minute ride from Port Zante to a sheltered Caribbean bay with mellow waves, comfortable family-friendly loungers at Carambola Beach Club (reserve ahead—polished and relaxed, never rowdy), and fun reef snorkeling right off shore.',
         bookingInstructions: 'Walk out of Port Zante to the official taxi dispatch (~$32 total per van each way for up to 4, or pre-book via Extra Mile Taxi). Reserve loungers early if choosing Carambola, and confirm a 3:00 PM return taxi pickup.',
         links: [
-          { label: 'Extra Mile St. Kitts Port Taxi Rates', url: 'about:invalid#zPythonSafez' },
-          { label: 'Extra Mile Private Tours', url: 'about:invalid#zPythonSafez' }
+          { label: 'Extra Mile St. Kitts Port Taxi Rates', url: 'https://extramiletaxi.com/taxi/' },
+          { label: 'Extra Mile Private Tours', url: 'https://extramiletaxi.com/taxi/' }
         ],
         risksAndMotion: 'Transit: Only ~20 min each way over smooth Frigate Bay hills—ask driver for a quick 5-min photo stop at Timothy Hill two-ocean overlook! Motion sickness: Low-to-moderate gentle hills; take Dramamine 30–45 min prior if sensitive. Water notes: Calm leeward bay; wear water shoes near rocky reef edges.'
       },
@@ -2779,7 +2848,7 @@
         id: 'stkitts-cockleshell',
         portId: 'stkitts',
         title: 'Cockleshell Beach & Timothy Hill Two-Ocean Overlook',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timothy_Hills_~_St._Kitts.jpg?width=800',
         imagePosition: 'center 72%',
         tallMedia: false,
         imageCaption: 'Timothy Hill Two-Ocean Overlook · St. Kitts',
@@ -2804,8 +2873,8 @@
         familyFit: 'A wide two-mile crescent at St. Kitts’ southern tip with postcard views straight across The Narrows to Nevis Peak. Settle near Spice Mill or quieter mid-beach loungers away from louder bar speakers for calm, clear-water swimming.',
         bookingInstructions: 'Take a regulated Port Zante taxi (~$40 per van one-way for 1–4 riders; $80 round-trip) or pre-book via Extra Mile Taxi. Lock in a 2:35 PM return pickup to allow plenty of cushion on the single-lane peninsula road.',
         links: [
-          { label: 'Extra Mile St. Kitts Beach Taxi', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' }
+          { label: 'Extra Mile St. Kitts Beach Taxi', url: 'https://extramiletaxi.com/taxi/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://extramiletaxi.com/taxi/' }
         ],
         risksAndMotion: 'Transit: ~30 min each way along the winding Southeast Peninsula road (loops up and down coastal hills). Motion sickness: Moderate road curves—take Dramamine 45 min before leaving the pier. Buffer caution: Only one main road connects the peninsula to Basseterre, so never cut the return buffer close.'
       },
@@ -2813,7 +2882,7 @@
         id: 'stkitts-brimstone',
         portId: 'stkitts',
         title: 'Brimstone Hill Fortress (UNESCO) & Romney Manor Gardens',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Leeward_Islands_banner_Brimstone_Hill_Fortress.JPG?width=1200',
         imagePosition: 'center 60%',
         tallMedia: false,
         imageCaption: 'Brimstone Hill Fortress Citadel · St. Kitts',
@@ -2838,8 +2907,8 @@
         familyFit: 'Perched 800 ft above the Caribbean, this dramatic hilltop fortress offers old cannons, stone ramparts, and five-island views—paired with Romney Manor’s giant 400-year-old Saman tree, lush botanical gardens, and colorful Caribelle Batik demonstrations.',
         bookingInstructions: 'Hire a regulated private taxi tour at Port Zante or pre-book a custom heritage route with Extra Mile Taxi & Tours (note $15/pp Brimstone Hill & $3/pp Caribelle Batik entries paid at gate).',
         links: [
-          { label: 'Extra Mile Heritage & Island Tours', url: 'about:invalid#zPythonSafez' },
-          { label: 'Extra Mile St. Kitts Info', url: 'about:invalid#zPythonSafez' }
+          { label: 'Extra Mile Heritage & Island Tours', url: 'https://extramiletaxi.com/tours/' },
+          { label: 'Extra Mile St. Kitts Info', url: 'https://extramiletaxi.com/tours/' }
         ],
         risksAndMotion: 'Transit: ~30 min coastal drive + steep, narrow switchback road climbing up to the fortress citadel. Motion sickness: Moderate-to-steep final hill climb—take Dramamine 45 min prior. Activity notes: Steep stone steps and sunny ramparts at Fort George Citadel—wear supportive sneakers and carry water.'
       },
@@ -2847,7 +2916,7 @@
         id: 'stkitts-railway',
         portId: 'stkitts',
         title: 'St. Kitts Scenic Railway ("Sugar Train" Coastline Loop)',
-        image: 'about:invalid#zPythonSafez',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Kitts_Scenic_Railway_(49931767708).jpg?width=1000',
         imagePosition: 'center 58%',
         tallMedia: true,
         imageCaption: 'St. Kitts Scenic Railway ("Sugar Train")',
@@ -2872,8 +2941,8 @@
         familyFit: 'An easygoing 3-hour narrow-gauge double-decker train and scenic van loop across historic steel cane bridges, coastal cliffs, and villages with live choir singing and fruit punch—minimal walking for tired legs on your final port day.',
         bookingInstructions: 'Must be booked directly through Celebrity Cruises Shore Excursions (cruise lines hold virtually all rail allocations on ship days). Verify morning departure slot, child fare, and cancellation cutoff in Celebrity Cruise Planner.',
         links: [
-          { label: 'Celebrity Shore Excursions', url: 'about:invalid#zPythonSafez' },
-          { label: 'Celebrity Excursions Hub', url: 'about:invalid#zPythonSafez' }
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'Celebrity Excursions Hub', url: 'https://www.celebritycruises.com/shore-excursions' }
         ],
         risksAndMotion: 'Transit: ~3 hrs total (18 miles by slow narrow-gauge train + 12 miles by sightseeing bus). Motion sickness: Gentle side-to-side narrow-gauge rail sway—sit on the lower air-conditioned deck or face forward on the breezy upper deck, and take Dramamine 45 min before departure.'
       }
@@ -3019,6 +3088,7 @@
       showSharedPacking: false,
       expanded: {},
       memberChecks: {},
+      prepChecks: {},
       editingPackItemId: null,
       showUnpackedOnly: false,
       booking: {
@@ -3044,12 +3114,19 @@
       const savedBooking = saved.state.booking || {};
       const { activeView, mobileExcursionPane, editingPackItemId, expanded, ...durableSaved } = saved.state;
       Object.assign(state, durableSaved);
+      if (!state.prepChecks || typeof state.prepChecks !== 'object') state.prepChecks = {};
       state.plan = Object.assign({ tortola:{primary:'',backup:''}, antigua:{primary:'',backup:''}, barbados:{primary:'',backup:''}, stlucia:{primary:'',backup:''}, stkitts:{primary:'',backup:''} }, savedPlan);
       state.booking = Object.assign({ tortola:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, antigua:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, barbados:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stlucia:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stkitts:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''} }, savedBooking);
     } if(saved.family) FAMILY_MEMBERS.splice(0,FAMILY_MEMBERS.length,...saved.family); if(saved.shared) SHARED_PACKING_CATEGORIES.splice(0,SHARED_PACKING_CATEGORIES.length,...saved.shared); } catch(_) { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} } }
     function minutesFromTime(text) { const m=String(text).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!m)return null; let h=Number(m[1])%12; if(m[3].toUpperCase()==='PM')h+=12; return h*60+Number(m[2]); }
     function returnBuffer(port,item) { const departure=port.shipHours.split('–').pop().trim(); const diff=minutesFromTime(departure)-minutesFromTime(item.backBy); if(!Number.isFinite(diff)||diff<0)return 'Verify return buffer'; return Math.floor(diff/60)+' hr '+(diff%60)+' min buffer'; }
-    function updateReadiness(costStats) { const booked=PORTS.filter(p=>state.plan[p.id].primary&&state.booking[p.id]?.status==='Booked').length; const allItems=FAMILY_MEMBERS.flatMap(m=>m.checklist); const packed=allItems.filter(i=>state.memberChecks[i.id]).length; const pct=allItems.length?Math.round(packed/allItems.length*100):0; document.getElementById('dash-selected').textContent=costStats.selectedTotal+'/5'; document.getElementById('dash-booked').textContent=booked+'/5'; document.getElementById('dash-packed').textContent=pct+'%'; document.getElementById('dash-budget').textContent=costStats.selectedTotal?formatUsd(costStats.totalAllInLow)+'–'+formatUsd(costStats.totalAllInHigh):'$0'; let next='Choose a primary excursion for the first unplanned port.'; if(costStats.selectedTotal===5&&booked<5)next='Book or confirm the remaining selected excursions.'; else if(costStats.selectedTotal===5&&booked===5&&pct<100)next='Continue packing; '+(allItems.length-packed)+' personal items remain.'; else if(costStats.selectedTotal===5&&booked===5&&pct===100)next='Review cancellation deadlines and meeting instructions before departure.'; document.getElementById('dash-next-action').innerHTML='<strong>Next action:</strong> '+escapeHtml(next); }
+    function updateNavBadges(booked, pct) {
+      const ex = document.getElementById('nav-badge-excursions');
+      if (ex) { ex.textContent = booked + '/5 booked'; ex.classList.toggle('done', booked === 5); }
+      const pk = document.getElementById('nav-badge-packing');
+      if (pk) { pk.textContent = pct + '%'; pk.classList.toggle('done', pct === 100); }
+    }
+    function updateReadiness(costStats) { const booked=PORTS.filter(p=>state.plan[p.id].primary&&state.booking[p.id]?.status==='Booked').length; const allItems=FAMILY_MEMBERS.flatMap(m=>m.checklist); const packed=allItems.filter(i=>state.memberChecks[i.id]).length; const pct=allItems.length?Math.round(packed/allItems.length*100):0; document.getElementById('dash-selected').textContent=costStats.selectedTotal+'/5'; document.getElementById('dash-booked').textContent=booked+'/5'; document.getElementById('dash-packed').textContent=pct+'%'; updateNavBadges(booked,pct); document.getElementById('dash-budget').textContent=costStats.selectedTotal?formatUsd(costStats.totalAllInLow)+'–'+formatUsd(costStats.totalAllInHigh):'$0'; let next='Choose a primary excursion for the first unplanned port.'; if(costStats.selectedTotal===5&&booked<5)next='Book or confirm the remaining selected excursions.'; else if(costStats.selectedTotal===5&&booked===5&&pct<100)next='Continue packing; '+(allItems.length-packed)+' personal items remain.'; else if(costStats.selectedTotal===5&&booked===5&&pct===100)next='Review cancellation deadlines and meeting instructions before departure.'; document.getElementById('dash-next-action').innerHTML='<strong>Next action:</strong> '+escapeHtml(next); }
     function getExpandedState(excId) {
       if (!state.expanded[excId]) {
         state.expanded[excId] = { dontmiss: false, cost: false, considerations: false, booking: false };
@@ -4024,6 +4101,7 @@
     }
 
     // Main View Switcher Listeners
+    const LAST_VIEW_KEY = 'cruisePlanner2026-lastView';
     const mainViewButtons = Array.from(document.querySelectorAll('.view-nav-btn[role="tab"]'));
     function prefersReducedMotion() {
       return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4046,6 +4124,7 @@
     function activateMainView(viewName, options = {}) {
       if (state.activeView === viewName && !options.force) return; // no re-render/jump for the current tab
       state.activeView = viewName;
+      try { localStorage.setItem(LAST_VIEW_KEY, viewName); } catch (_) {}
       if (viewName === 'excursions') state.mobileExcursionPane = 'browse';
       renderAll();
       const target = document.getElementById(`view-${viewName}`);
@@ -4175,11 +4254,70 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
+    // v1.9.3: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    function initPrepChecklist() {
+      document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
+        const list = card.querySelector('.prep-list');
+        if (!list || list.dataset.enhanced) return;
+        list.dataset.enhanced = 'true';
+        list.classList.add('prep-checklist');
+        const badge = document.createElement('span');
+        badge.className = 'prep-card-progress';
+        card.insertBefore(badge, list);
+        list.querySelectorAll(':scope > li').forEach((li, i) => {
+          const id = `prep-${c + 1}-${i + 1}`;
+          li.dataset.prepId = id;
+          const label = document.createElement('label');
+          label.className = 'prep-check-label';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.className = 'prep-check-input';
+          box.dataset.prepId = id;
+          const text = document.createElement('span');
+          text.className = 'prep-check-text';
+          while (li.firstChild) text.appendChild(li.firstChild);
+          label.append(box, text);
+          li.appendChild(label);
+          box.addEventListener('change', () => {
+            if (box.checked) state.prepChecks[id] = true; else delete state.prepChecks[id];
+            saveState();
+            syncPrepChecklist();
+          });
+        });
+      });
+    }
+    function syncPrepChecklist() {
+      let done = 0, total = 0;
+      document.querySelectorAll('#view-prep .prep-card').forEach(card => {
+        const boxes = Array.from(card.querySelectorAll('.prep-check-input'));
+        let cardDone = 0;
+        boxes.forEach(box => {
+          const on = !!state.prepChecks[box.dataset.prepId];
+          box.checked = on;
+          box.closest('li').classList.toggle('is-done', on);
+          if (on) cardDone++;
+        });
+        done += cardDone; total += boxes.length;
+        const badge = card.querySelector('.prep-card-progress');
+        if (badge) { badge.textContent = `${cardDone}/${boxes.length} done`; badge.classList.toggle('done', boxes.length > 0 && cardDone === boxes.length); }
+      });
+      const pct = total ? Math.round(done / total * 100) : 0;
+      const txt = document.getElementById('prep-overall-text');
+      if (txt) txt.textContent = done === total && total ? `All ${total} prep tasks done ✓` : `${done} of ${total} prep tasks done`;
+      const fill = document.getElementById('prep-overall-fill');
+      if (fill) { fill.style.width = pct + '%'; fill.classList.toggle('done', done === total && total > 0); }
+      const nav = document.getElementById('nav-badge-prep');
+      if (nav) { nav.textContent = `${done}/${total}`; nav.classList.toggle('done', done === total && total > 0); }
+    }
+
     loadState();
-    state.activeView = 'excursions';
+    initPrepChecklist();
+    syncPrepChecklist();
+    state.activeView = (() => { try { const v = localStorage.getItem(LAST_VIEW_KEY); return ['excursions','prep','packing'].includes(v) ? v : 'excursions'; } catch (_) { return 'excursions'; } })();
     state.mobileExcursionPane = 'browse';
     state.editingPackItemId = null;
     renderAll();
+    if (state.activeView !== 'excursions') renderPlanner(); // keep nav badges current when reopening Prep/Packing
     navOffset();
     window.addEventListener('resize', navOffset);
     (function syncUnpackedToggle() {

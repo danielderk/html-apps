@@ -152,6 +152,17 @@
       border-color: #a5b4fc;
     }
 
+    .btn-reorder-active {
+      background: #f0fdfa;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .btn-reorder-active:hover:not(:disabled) {
+      background: #ccfbf1;
+      border-color: #5eead4;
+    }
+
     .add-panel {
       margin-bottom: var(--space-6);
       padding: 20px 22px;
@@ -709,6 +720,92 @@
       font-weight: 600;
     }
 
+    .app-card.is-reorder-mode {
+      border-color: #99f6e4;
+      background: #fbfffe;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      position: relative;
+    }
+
+    .app-card.is-reorder-mode:hover {
+      background: #f0fdfa;
+      border-color: #5eead4;
+    }
+
+    .app-card.is-reorder-mode:active {
+      transform: none;
+    }
+
+    .app-card.is-reorder-mode.is-dragging {
+      cursor: grabbing;
+      z-index: 20;
+      opacity: 0.94;
+      border-color: #0f766e;
+      box-shadow: 0 14px 28px rgba(24, 24, 27, 0.14), 0 4px 10px rgba(24, 24, 27, 0.08);
+      transition: none;
+    }
+
+    .app-card.is-reorder-mode.is-drop-target {
+      border-color: #0f766e;
+      background: #ccfbf1;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22);
+    }
+
+    .reorder-grip {
+      flex: 0 0 auto;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -4px;
+    }
+
+    .reorder-controls {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reorder-step-btn {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid #99f6e4;
+      background: #ffffff;
+      color: #0f766e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+    }
+
+    .reorder-step-btn:hover:not(:disabled) {
+      background: #ccfbf1;
+      border-color: #5eead4;
+    }
+
+    .reorder-step-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .reorder-step-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .reorder-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     .empty-state {
       padding: var(--space-8) var(--space-6);
       text-align: center;
@@ -780,7 +877,7 @@
       color: var(--ink);
     }
   </style>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body>
   <div class="shell">
     <header class="header">
@@ -793,6 +890,7 @@
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-primary" id="add-toggle-btn" aria-expanded="false" aria-controls="add-panel">+ Add App</button>
+        <button type="button" class="btn btn-secondary" id="reorder-toggle-btn" aria-pressed="false">Reorder</button>
         <button type="button" class="btn btn-secondary" id="rename-toggle-btn" aria-pressed="false">Rename</button>
         <button type="button" class="btn btn-secondary" id="remove-toggle-btn" aria-pressed="false">Remove</button>
       </div>
@@ -1426,6 +1524,9 @@
       };
 
       var ARROW_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>';
+      var GRIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.75" /><circle cx="15" cy="6" r="1.75" /><circle cx="9" cy="12" r="1.75" /><circle cx="15" cy="12" r="1.75" /><circle cx="9" cy="18" r="1.75" /><circle cx="15" cy="18" r="1.75" /></svg>';
+      var MOVE_UP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg>';
+      var MOVE_DOWN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>';
 
       var inIframe = false;
       try {
@@ -1438,6 +1539,7 @@
       var emptyEl = document.getElementById('empty-state');
       var noteEl = document.getElementById('preview-note');
       var addToggleBtn = document.getElementById('add-toggle-btn');
+      var reorderToggleBtn = document.getElementById('reorder-toggle-btn');
       var renameToggleBtn = document.getElementById('rename-toggle-btn');
       var removeToggleBtn = document.getElementById('remove-toggle-btn');
       var addPanel = document.getElementById('add-panel');
@@ -1459,6 +1561,8 @@
       var cancelEditIconBtn = document.getElementById('cancel-edit-icon-btn');
       var saveEditIconBtn = document.getElementById('save-edit-icon-btn');
 
+      var isReorderMode = false;
+      var isDraggingCard = false;
       var isRenameMode = false;
       var renamingAppIndex = -1;
       var isRemoveMode = false;
@@ -2091,6 +2195,53 @@
         renameNameInput.select();
       }
 
+      function setReorderMode(nextState) {
+        isReorderMode = Boolean(nextState) && apps.length > 1;
+        reorderToggleBtn.disabled = apps.length < 2;
+        reorderToggleBtn.setAttribute('aria-pressed', isReorderMode ? 'true' : 'false');
+        reorderToggleBtn.textContent = isReorderMode ? 'Done' : 'Reorder';
+        if (isReorderMode) {
+          reorderToggleBtn.classList.remove('btn-secondary');
+          reorderToggleBtn.classList.add('btn-reorder-active');
+        } else {
+          reorderToggleBtn.classList.remove('btn-reorder-active');
+          reorderToggleBtn.classList.add('btn-secondary');
+        }
+      }
+
+      function moveAppItem(fromIdx, toIdx, focusStepDir) {
+        if (
+          fromIdx < 0 ||
+          fromIdx >= apps.length ||
+          toIdx < 0 ||
+          toIdx >= apps.length ||
+          fromIdx === toIdx
+        ) {
+          return;
+        }
+        var moved = apps.splice(fromIdx, 1)[0];
+        apps.splice(toIdx, 0, moved);
+        saveApps(apps);
+        noteEl.hidden = true;
+        renderApps();
+
+        if (focusStepDir) {
+          var cardNode = gridEl.querySelector('[data-reorder-index="' + toIdx + '"]');
+          if (cardNode) {
+            var preferredBtn = cardNode.querySelector('[data-step="' + focusStepDir + '"]');
+            if (preferredBtn && !preferredBtn.disabled) {
+              preferredBtn.focus();
+            } else {
+              var altDir = focusStepDir === 'up' ? 'down' : 'up';
+              var altBtn = cardNode.querySelector('[data-step="' + altDir + '"]');
+              if (altBtn && !altBtn.disabled) {
+                altBtn.focus();
+              }
+            }
+          }
+        }
+      }
+
       function setRemoveMode(nextState) {
         isRemoveMode = Boolean(nextState) && apps.length > 0;
         removeToggleBtn.disabled = apps.length === 0;
@@ -2129,6 +2280,10 @@
         if (!addPanel.hidden) {
           closeAddPanel();
         }
+        if (isReorderMode) {
+          setReorderMode(false);
+          renderApps();
+        }
         if (isRenameMode) {
           setRenameMode(false);
           renderApps();
@@ -2147,6 +2302,7 @@
       }
 
       function renderApps() {
+        setReorderMode(isReorderMode);
         setRenameMode(isRenameMode);
         setRemoveMode(isRemoveMode);
         gridEl.textContent = '';
@@ -2176,6 +2332,141 @@
 
           meta.appendChild(nameSpan);
           meta.appendChild(fileSpan);
+
+          if (isReorderMode) {
+            var reorderCard = document.createElement('div');
+            reorderCard.className = 'app-card is-reorder-mode';
+            reorderCard.setAttribute('data-file', app.file);
+            reorderCard.setAttribute('data-reorder-index', String(index));
+
+            var gripWrap = document.createElement('span');
+            gripWrap.className = 'reorder-grip';
+            gripWrap.setAttribute('aria-hidden', 'true');
+            gripWrap.innerHTML = GRIP_SVG;
+
+            var reorderIconWrap = document.createElement('span');
+            reorderIconWrap.className = 'app-icon ' + iconEntry.tint;
+            reorderIconWrap.setAttribute('aria-hidden', 'true');
+            reorderIconWrap.innerHTML = iconEntry.svg;
+
+            var controlsWrap = document.createElement('span');
+            controlsWrap.className = 'reorder-controls';
+
+            var upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'reorder-step-btn';
+            upBtn.setAttribute('data-step', 'up');
+            upBtn.setAttribute('aria-label', 'Move ' + app.name + ' earlier');
+            upBtn.setAttribute('title', 'Move earlier');
+            upBtn.disabled = index === 0;
+            upBtn.innerHTML = MOVE_UP_SVG;
+            upBtn.addEventListener('click', function () {
+              moveAppItem(index, index - 1, 'up');
+            });
+
+            var downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'reorder-step-btn';
+            downBtn.setAttribute('data-step', 'down');
+            downBtn.setAttribute('aria-label', 'Move ' + app.name + ' later');
+            downBtn.setAttribute('title', 'Move later');
+            downBtn.disabled = index === apps.length - 1;
+            downBtn.innerHTML = MOVE_DOWN_SVG;
+            downBtn.addEventListener('click', function () {
+              moveAppItem(index, index + 1, 'down');
+            });
+
+            controlsWrap.appendChild(upBtn);
+            controlsWrap.appendChild(downBtn);
+
+            reorderCard.appendChild(gripWrap);
+            reorderCard.appendChild(reorderIconWrap);
+            reorderCard.appendChild(meta);
+            reorderCard.appendChild(controlsWrap);
+
+            reorderCard.addEventListener('pointerdown', function (event) {
+              if (event.pointerType === 'mouse' && event.button !== 0) return;
+              if (event.target && event.target.closest && event.target.closest('.reorder-step-btn')) {
+                return;
+              }
+
+              var startX = event.clientX;
+              var startY = event.clientY;
+              var pointerId = event.pointerId;
+              var hasStartedDrag = false;
+              var dropIndex = index;
+
+              function clearDropHighlights() {
+                var allCards = gridEl.querySelectorAll('.app-card.is-reorder-mode');
+                for (var c = 0; c < allCards.length; c++) {
+                  allCards[c].classList.remove('is-drop-target');
+                }
+              }
+
+              function onPointerMove(moveEvent) {
+                if (moveEvent.pointerId !== pointerId) return;
+                var dx = moveEvent.clientX - startX;
+                var dy = moveEvent.clientY - startY;
+
+                if (!hasStartedDrag) {
+                  if (Math.sqrt(dx * dx + dy * dy) < 6) return;
+                  hasStartedDrag = true;
+                  isDraggingCard = true;
+                  noteEl.hidden = true;
+                  reorderCard.classList.add('is-dragging');
+                }
+
+                moveEvent.preventDefault();
+                reorderCard.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+
+                clearDropHighlights();
+                dropIndex = index;
+
+                var siblings = gridEl.querySelectorAll('.app-card.is-reorder-mode');
+                for (var s = 0; s < siblings.length; s++) {
+                  var candidate = siblings[s];
+                  if (candidate === reorderCard) continue;
+                  var rect = candidate.getBoundingClientRect();
+                  if (
+                    moveEvent.clientX >= rect.left &&
+                    moveEvent.clientX <= rect.right &&
+                    moveEvent.clientY >= rect.top &&
+                    moveEvent.clientY <= rect.bottom
+                  ) {
+                    var parsedIdx = parseInt(candidate.getAttribute('data-reorder-index'), 10);
+                    if (!isNaN(parsedIdx)) {
+                      candidate.classList.add('is-drop-target');
+                      dropIndex = parsedIdx;
+                    }
+                    break;
+                  }
+                }
+              }
+
+              function onPointerFinish(endEvent) {
+                if (endEvent.pointerId !== pointerId) return;
+                window.removeEventListener('pointermove', onPointerMove);
+                window.removeEventListener('pointerup', onPointerFinish);
+                window.removeEventListener('pointercancel', onPointerFinish);
+
+                isDraggingCard = false;
+                reorderCard.classList.remove('is-dragging');
+                reorderCard.style.transform = '';
+                clearDropHighlights();
+
+                if (endEvent.type === 'pointerup' && hasStartedDrag && dropIndex !== index) {
+                  moveAppItem(index, dropIndex, null);
+                }
+              }
+
+              window.addEventListener('pointermove', onPointerMove, { passive: false });
+              window.addEventListener('pointerup', onPointerFinish);
+              window.addEventListener('pointercancel', onPointerFinish);
+            });
+
+            gridEl.appendChild(reorderCard);
+            return;
+          }
 
           if (isRenameMode) {
             var renameCard = document.createElement('button');
@@ -2299,6 +2590,10 @@
         if (!iconEditPanel.hidden) {
           closeIconEditPanel(false);
         }
+        if (isReorderMode) {
+          setReorderMode(false);
+          renderApps();
+        }
         if (isRenameMode) {
           setRenameMode(false);
           renderApps();
@@ -2325,12 +2620,33 @@
         }
       });
 
+      reorderToggleBtn.addEventListener('click', function () {
+        if (!addPanel.hidden) {
+          closeAddPanel();
+        }
+        if (!iconEditPanel.hidden) {
+          closeIconEditPanel(false);
+        }
+        if (isRenameMode) {
+          setRenameMode(false);
+        }
+        if (isRemoveMode) {
+          setRemoveMode(false);
+        }
+        noteEl.hidden = true;
+        setReorderMode(!isReorderMode);
+        renderApps();
+      });
+
       renameToggleBtn.addEventListener('click', function () {
         if (!addPanel.hidden) {
           closeAddPanel();
         }
         if (!iconEditPanel.hidden) {
           closeIconEditPanel(false);
+        }
+        if (isReorderMode) {
+          setReorderMode(false);
         }
         if (isRemoveMode) {
           setRemoveMode(false);
@@ -2476,6 +2792,9 @@
         }
         if (!iconEditPanel.hidden) {
           closeIconEditPanel(false);
+        }
+        if (isReorderMode) {
+          setReorderMode(false);
         }
         if (isRenameMode) {
           setRenameMode(false);
@@ -2648,7 +2967,7 @@
       }
 
       function refreshGridIfIdle() {
-        if (renamingAppIndex === -1 && editingAppIndex === -1) {
+        if (renamingAppIndex === -1 && editingAppIndex === -1 && !isDraggingCard) {
           renderApps();
         }
       }
