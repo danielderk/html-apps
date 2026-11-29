@@ -787,7 +787,7 @@
       <div>
         <div class="title-row">
           <h1 class="title">HTML Apps</h1>
-          <span class="version-badge" id="app-version">v1.6</span>
+          <span class="version-badge" id="app-version">v1.9</span>
         </div>
         <p class="subtitle">danielderk.github.io/html-apps</p>
       </div>
@@ -897,7 +897,7 @@
             </svg>
           </span>
           <span class="app-meta">
-            <span class="app-name">99 Happy Valley Plan</span>
+            <span class="app-name">Stoneside Retreats</span>
             <span class="app-file">99HappyValley-plan.html</span>
           </span>
           <span class="app-arrow" aria-hidden="true">
@@ -962,7 +962,7 @@
           </span>
         </button>
 
-        <button type="button" class="app-card" data-file="https://danielderk.github.io/vacation/">
+        <button type="button" class="app-card" data-file="../vacation/">
           <span class="app-icon tint-sky" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
@@ -970,7 +970,7 @@
           </span>
           <span class="app-meta">
             <span class="app-name">Vacation</span>
-            <span class="app-file">danielderk.github.io/vacation/</span>
+            <span class="app-file">../vacation/</span>
           </span>
           <span class="app-arrow" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -979,17 +979,37 @@
           </span>
         </button>
 
-        <button type="button" class="app-card" data-file="https://danielderk.github.io/guitar/">
-          <span class="app-icon icon-guitar" aria-hidden="true">
+        <button type="button" class="app-card" data-file="AI-Learning.html">
+          <span class="app-icon tint-violet" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
           </span>
           <span class="app-meta">
-            <span class="app-name">Guitar</span>
-            <span class="app-file">danielderk.github.io/guitar/</span>
+            <span class="app-name">AI School</span>
+            <span class="app-file">AI-Learning.html</span>
+          </span>
+          <span class="app-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="app-card" data-file="cruise-2026.html">
+          <span class="app-icon tint-teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+              <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
+              <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+              <path d="M12 10v4" />
+              <path d="M12 2v3" />
+            </svg>
+          </span>
+          <span class="app-meta">
+            <span class="app-name">Cruise</span>
+            <span class="app-file">cruise-2026.html</span>
           </span>
           <span class="app-arrow" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1049,18 +1069,24 @@
 
       var STORAGE_KEY = 'html_apps_launcher_items_v1';
       var PREV_REPO_SEED_KEY = 'html_apps_launcher_prev_repos_v1';
+      var V17_SEED_KEY = 'html_apps_launcher_seed_v1_7';
+      var V18_SEED_KEY = 'html_apps_launcher_seed_v1_8';
+      var V19_SEED_KEY = 'html_apps_launcher_seed_v1_9';
 
-      var PREV_REPO_APPS = [
-        { name: 'Vacation', file: 'https://danielderk.github.io/vacation/', icon: 'plane', iconManual: true },
-        { name: 'Guitar', file: 'https://danielderk.github.io/guitar/', icon: 'guitar', iconManual: true }
+      var VACATION_APP = { name: 'Vacation', file: '../vacation/', icon: 'plane', iconManual: true };
+
+      var ADDED_MASTER_APPS = [
+        { name: 'AI School', file: 'AI-Learning.html', icon: 'book', iconManual: true },
+        { name: 'Cruise', file: 'cruise-2026.html', icon: 'ship', iconManual: true }
       ];
 
       var DEFAULT_APPS = [
-        { name: '99 Happy Valley Plan', file: '99HappyValley-plan.html', icon: 'valley', iconManual: true },
+        { name: 'Stoneside Retreats', file: '99HappyValley-plan.html', icon: 'valley', iconManual: true },
         { name: 'Unboxed Plan Tool', file: 'Unboxed_Plan_Tool.html', icon: 'unboxed', iconManual: true },
         { name: "Dad's Guitar Academy", file: 'dad-guitar-academy.html', icon: 'guitar', iconManual: true },
-        { name: 'Health', file: 'health.html', icon: 'health', iconManual: true }
-      ].concat(PREV_REPO_APPS);
+        { name: 'Health', file: 'health.html', icon: 'health', iconManual: true },
+        VACATION_APP
+      ].concat(ADDED_MASTER_APPS);
 
       var ICON_CATALOG = [
         {
@@ -1244,6 +1270,13 @@
           tint: 'tint-sky',
           keywords: ['flight', 'flights', 'plane', 'airport', 'airline', 'itinerary', 'vacation', 'passport', 'hotel', 'pack', 'packing'],
           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>'
+        },
+        {
+          id: 'ship',
+          label: 'Cruise & Voyage',
+          tint: 'tint-teal',
+          keywords: ['cruise', 'ship', 'boat', 'yacht', 'ferry', 'sail', 'sailing', 'ocean', 'sea', 'voyage', 'port', 'deck', 'nautical', 'excursion', 'island'],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" /><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" /><path d="M12 10v4" /><path d="M12 2v3" /></svg>'
         },
         {
           id: 'car',
@@ -1728,6 +1761,11 @@
         }
       }
 
+      function isInvalidPlaceholder(fileVal) {
+        var text = String(fileVal || '');
+        return /^about:invalid/i.test(text) || text.indexOf('zPythonSafez') !== -1;
+      }
+
       function loadApps() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
@@ -1736,7 +1774,14 @@
             if (Array.isArray(parsed)) {
               var upgraded = false;
               var validApps = parsed.filter(function (item) {
-                return item && typeof item.name === 'string' && typeof item.file === 'string';
+                if (!item || typeof item.name !== 'string' || typeof item.file !== 'string') {
+                  return false;
+                }
+                if (isInvalidPlaceholder(item.file)) {
+                  upgraded = true;
+                  return false;
+                }
+                return true;
               }).map(function (item) {
                 var copy = {
                   name: item.name,
@@ -1754,22 +1799,96 @@
                 return copy;
               });
 
-              if (localStorage.getItem(PREV_REPO_SEED_KEY) !== '1') {
-                PREV_REPO_APPS.forEach(function (repoApp) {
+              if (localStorage.getItem(V18_SEED_KEY) !== '1') {
+                validApps.forEach(function (existing) {
+                  if (existing.file === '99HappyValley-plan.html' && existing.name === '99 Happy Valley Plan') {
+                    existing.name = 'Stoneside Retreats';
+                    upgraded = true;
+                  }
+                });
+
+                var hasAiLearning = validApps.some(function (existing) {
+                  return existing.file.toLowerCase() === 'ai-learning.html';
+                });
+
+                if (hasAiLearning) {
+                  var beforeLen = validApps.length;
+                  validApps = validApps.filter(function (existing) {
+                    return existing.file.toLowerCase() !== 'ai_consulting_career_plan.html';
+                  });
+                  if (validApps.length !== beforeLen) {
+                    upgraded = true;
+                  }
+                } else {
+                  validApps.forEach(function (existing) {
+                    if (existing.file.toLowerCase() === 'ai_consulting_career_plan.html') {
+                      existing.name = 'AI School';
+                      existing.file = 'AI-Learning.html';
+                      existing.icon = 'book';
+                      existing.iconManual = true;
+                      upgraded = true;
+                    }
+                  });
+                }
+
+                ADDED_MASTER_APPS.forEach(function (masterApp) {
                   var alreadyPresent = validApps.some(function (existing) {
-                    return existing.file === repoApp.file;
+                    return existing.file.toLowerCase() === masterApp.file.toLowerCase();
                   });
                   if (!alreadyPresent) {
                     validApps.push({
-                      name: repoApp.name,
-                      file: repoApp.file,
-                      icon: repoApp.icon,
-                      iconManual: repoApp.iconManual
+                      name: masterApp.name,
+                      file: masterApp.file,
+                      icon: masterApp.icon,
+                      iconManual: masterApp.iconManual
                     });
                     upgraded = true;
                   }
                 });
-                localStorage.setItem(PREV_REPO_SEED_KEY, '1');
+
+                localStorage.setItem(V17_SEED_KEY, '1');
+                localStorage.setItem(V18_SEED_KEY, '1');
+              }
+
+              if (localStorage.getItem(V19_SEED_KEY) !== '1') {
+                var hasVacation = validApps.some(function (existing) {
+                  return existing.name.toLowerCase() === 'vacation' || /(^|\/)vacation\/?$/i.test(existing.file);
+                });
+
+                if (!hasVacation) {
+                  var insertIdx = -1;
+                  for (var vIdx = 0; vIdx < validApps.length; vIdx++) {
+                    if (validApps[vIdx].file.toLowerCase() === 'ai-learning.html') {
+                      insertIdx = vIdx;
+                      break;
+                    }
+                  }
+                  var vacationCopy = {
+                    name: VACATION_APP.name,
+                    file: VACATION_APP.file,
+                    icon: VACATION_APP.icon,
+                    iconManual: VACATION_APP.iconManual
+                  };
+                  if (insertIdx !== -1) {
+                    validApps.splice(insertIdx, 0, vacationCopy);
+                  } else {
+                    validApps.push(vacationCopy);
+                  }
+                  upgraded = true;
+                }
+
+                validApps.forEach(function (existing) {
+                  if (
+                    existing.file.toLowerCase() === 'cruise-2026.html' &&
+                    (existing.icon === 'camera' || existing.icon === 'custom')
+                  ) {
+                    existing.icon = 'ship';
+                    existing.iconManual = true;
+                    upgraded = true;
+                  }
+                });
+
+                localStorage.setItem(V19_SEED_KEY, '1');
               }
 
               if (upgraded) {
@@ -1779,6 +1898,9 @@
             }
           }
           localStorage.setItem(PREV_REPO_SEED_KEY, '1');
+          localStorage.setItem(V17_SEED_KEY, '1');
+          localStorage.setItem(V18_SEED_KEY, '1');
+          localStorage.setItem(V19_SEED_KEY, '1');
         } catch (e) {
           // Fallback to default apps when storage is unavailable
         }
@@ -1806,7 +1928,10 @@
       }
 
       function getLaunchHref(target) {
-        return isFullUrl(target) ? target : './' + target;
+        if (isFullUrl(target) || /^\.\.?\//.test(target) || /^\//.test(target)) {
+          return target;
+        }
+        return './' + target;
       }
 
       function normalizeFilename(rawFile) {
@@ -1826,11 +1951,14 @@
           }
         }
 
-        value = value.replace(/^\.\//, '').replace(/^\/+/, '');
+        value = value.replace(/^\.\//, '');
+        if (!/^\.\.\//.test(value)) {
+          value = value.replace(/^\/+/, '');
+        }
         if (!value) return '';
 
         var basePart = value.split(/[?#]/)[0];
-        if (basePart && !/\.html?$/i.test(basePart)) {
+        if (basePart && !/\/$/.test(basePart) && !/\.html?$/i.test(basePart)) {
           value = basePart + '.html' + value.slice(basePart.length);
         }
 
