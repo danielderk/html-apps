@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.6 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.8.2 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -274,9 +274,8 @@
       }
     }
 
-    .view-panel[hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
+    .view-panel[hidden] { display: none !important; }
 
     .excursions-layout {
       display: grid;
@@ -968,8 +967,7 @@
       .planner-panel {
         position: sticky;
         top: 68px;
-        max-height: calc(100vh - 84px);
-        overflow-y: auto;
+        align-self: start;
       }
     }
 
@@ -1712,6 +1710,56 @@
       .print-member-box h4.dont-h4 { color: #92400e; }
       .print-member-box ul, .print-list-box ul, .print-reminders ul { margin: 0; padding-left: 15px; font-size: 8.2pt; line-height: 1.36; }
     }
+
+    /* v1.7: readiness, persistence, accessibility and resilience */
+    .readiness-dashboard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); padding: var(--space-4); margin-bottom: var(--space-5);
+    }
+    .readiness-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .readiness-title { margin:0; font-size:1.15rem; }
+    .save-status { font-size:.78rem; color:var(--muted); font-weight:600; }
+    .readiness-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    .readiness-metric { background:var(--surface-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; }
+    .readiness-value { display:block; font-size:1.25rem; font-weight:800; color:var(--brand); }
+    .readiness-label { display:block; font-size:.76rem; color:var(--muted); font-weight:600; }
+    .readiness-next { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--border); font-size:.86rem; }
+    .status-row { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); }
+    @media (min-width:520px) { .status-row { grid-template-columns:1fr 1fr; } }
+    .status-field label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); margin-bottom:3px; }
+    .status-input { width:100%; font:inherit; font-size:.8rem; padding:7px 9px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:#fff; color:var(--ink); }
+    .buffer-strong { color:#065f46; font-weight:800; }
+    .verification-note { font-size:.74rem; color:var(--muted); margin-top:4px; }
+    .image-failed::before { content:attr(data-fallback); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:#fff; font-weight:700; background:linear-gradient(135deg,#0b3a53,#0c6b82 55%,#2ba3b8); }
+    .packing-progress { margin:0 0 10px; font-size:.8rem; color:var(--muted); font-weight:700; }
+    .packing-progress-bar { height:7px; border-radius:99px; background:#e2e8f0; overflow:hidden; margin-top:5px; }
+    .packing-progress-fill { height:100%; background:var(--brand); transition:width .2s ease; }
+    .toast { position:fixed; right:18px; bottom:18px; z-index:100; max-width:360px; background:#102437; color:#fff; padding:11px 14px; border-radius:10px; box-shadow:0 8px 28px rgba(0,0,0,.25); font-size:.84rem; }
+    .toast[hidden] { display:none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+
+    .itinerary-summary-list { display:grid; gap:10px; margin-top:14px; }
+    .itinerary-row { border:1px solid var(--border); border-left:4px solid #cbd5e1; border-radius:var(--radius-md); padding:12px; background:var(--surface); }
+    .itinerary-row.is-planned { border-left-color:#15936f; background:#fbfffd; }
+    .itinerary-row-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .itinerary-port { font-weight:800; font-size:.88rem; color:var(--ink); }
+    .itinerary-hours { color:var(--muted); font-size:.72rem; white-space:nowrap; }
+    .itinerary-primary { margin:8px 0 3px; font-weight:750; color:var(--ink); font-size:.84rem; }
+    .itinerary-backup { margin:0; color:var(--muted); font-size:.76rem; }
+    .itinerary-meta { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; color:#0b6954; font-size:.73rem; font-weight:750; }
+    .itinerary-empty { margin:8px 0 0; color:var(--muted); font-size:.8rem; }
+    .itinerary-empty button { border:0; background:transparent; color:var(--brand); padding:0; font:inherit; font-weight:750; cursor:pointer; }
+    .planner-actions { display:flex; flex-wrap:wrap; gap:8px; padding-top:16px; margin-top:16px; border-top:1px solid var(--border); }
+    .visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+    /* v1.8.5: keep anchored content clear of the sticky nav bar */
+    :root { --nav-offset: 72px; }
+    #view-excursions, #view-prep, #view-packing, #excursion-date-filter-card { scroll-margin-top: calc(var(--nav-offset) + 8px); }
+    .itinerary-booking { margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); }
+    .itinerary-booking-status { display:flex; align-items:center; gap:8px; font-size:.74rem; font-weight:700; color:var(--muted); }
+    .itinerary-booking-status select { width:auto; }
+    .itinerary-booking-details summary { cursor:pointer; font-size:.74rem; font-weight:700; color:var(--brand); margin-top:6px; }
+    .itinerary-booking-details .status-row { grid-template-columns:1fr; }
+    .itinerary-booking-details .status-field label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); }
   </style>
 </head>
 <body>
@@ -1719,8 +1767,8 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="header-top-meta">
-        <p class="header-eyebrow">Celebrity Cruises · Dec 12–22 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.6</span>
+        <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
+        <span class="version-badge">Version 1.8.5</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -1738,14 +1786,14 @@
   <!-- Global View Switcher Bar -->
   <nav class="view-nav-bar" aria-label="Main app views">
     <div class="view-nav-inner">
-      <div class="view-nav-group">
-        <button type="button" id="view-btn-excursions" class="view-nav-btn active" aria-pressed="true">
+      <div class="view-nav-group" role="tablist" aria-label="Cruise planner sections">
+        <button type="button" id="view-btn-excursions" class="view-nav-btn active" role="tab" aria-selected="true" aria-controls="view-excursions">
           Excursions
         </button>
-        <button type="button" id="view-btn-prep" class="view-nav-btn" aria-pressed="false">
+        <button type="button" id="view-btn-prep" class="view-nav-btn" role="tab" aria-selected="false" aria-controls="view-prep" tabindex="-1">
           Pre-Cruise Preparation Tasks
         </button>
-        <button type="button" id="view-btn-packing" class="view-nav-btn" aria-pressed="false">
+        <button type="button" id="view-btn-packing" class="view-nav-btn" role="tab" aria-selected="false" aria-controls="view-packing" tabindex="-1">
           Packing Check List
         </button>
       </div>
@@ -1753,8 +1801,10 @@
   </nav>
 
   <main class="main-container">
+
     <!-- VIEW 1: EXCURSIONS + OUR 10-DAY CRUISE PLAN -->
-    <div id="view-excursions" class="view-panel">
+    <div id="view-excursions" class="view-panel" role="tabpanel" aria-labelledby="view-btn-excursions" tabindex="-1">
+    <section id="trip-readiness" class="readiness-dashboard" aria-labelledby="readiness-title"><div class="readiness-head"><div><h2 id="readiness-title" class="readiness-title">Trip Readiness</h2><span id="save-status" class="save-status">Saved locally in this browser</span></div><button type="button" id="reset-all-data-btn" class="btn">Reset All Saved Data</button></div><div class="readiness-grid"><div class="readiness-metric"><span id="dash-selected" class="readiness-value">0/5</span><span class="readiness-label">Port days selected</span></div><div class="readiness-metric"><span id="dash-booked" class="readiness-value">0/5</span><span class="readiness-label">Primary excursions booked</span></div><div class="readiness-metric"><span id="dash-packed" class="readiness-value">0%</span><span class="readiness-label">Family packing complete</span></div><div class="readiness-metric"><span id="dash-budget" class="readiness-value">$0</span><span class="readiness-label">Estimated all-in range</span></div></div><p id="dash-next-action" class="readiness-next"><strong>Next action:</strong> Choose a primary excursion for the first port.</p></section>
       <div class="mobile-excursion-subbar" role="group" aria-label="Excursion mobile view toggle">
         <button type="button" id="mob-sub-browse" class="mobile-sub-btn active">Browse Activities</button>
         <button type="button" id="mob-sub-plan" class="mobile-sub-btn">Our 10-Day Cruise Plan</button>
@@ -1819,129 +1869,56 @@
           <div id="cards-container" class="cards-stack"></div>
         </section>
 
-        <!-- Right Column: Our 10-Day Cruise Plan -->
-        <aside id="plan-pane" class="planner-panel mobile-pane-hidden" aria-label="Our 10-Day Cruise Plan">
+        <!-- Right Column: Compact 5-Port Itinerary Summary -->
+        <aside id="plan-pane" class="planner-panel mobile-pane-hidden" aria-label="Your 5-Port Itinerary">
           <div class="planner-header">
-            <h2 class="planner-title">Our 10-Day Cruise Plan</h2>
-            <p class="planner-desc">Pick 1 Primary excursion and 1 Backup across your 5 port days (Dec 15–19) to track live pace and estimated family costs.</p>
+            <h2 class="planner-title">Your 5-Port Itinerary</h2>
+            <p class="planner-desc">A compact summary of primary and backup choices made from the excursion cards.</p>
           </div>
-
-          <!-- Live Automatic Estimated Cost Total -->
           <div class="cost-total-box" aria-live="polite">
-            <p class="cost-total-eyebrow">Estimated Excursion Cost Total (Family of 4)</p>
-            <div class="cost-total-main">
-              <span id="live-base-total" class="cost-total-amount">$0</span>
-              <span id="live-ports-count" class="cost-total-ports">0 of 5 ports selected</span>
-            </div>
-            <p id="live-allin-note" class="cost-total-sub">
-              Select Primary excursions to calculate activity + transit base costs and estimated all-in spend (with tips, food, chairs &amp; incidentals).
-            </p>
+            <p class="cost-total-eyebrow">Trip Snapshot · Family of 4</p>
+            <div class="cost-total-main"><span id="live-base-total" class="cost-total-amount">$0</span><span id="live-ports-count" class="cost-total-ports">0 of 5 ports planned</span></div>
+            <p id="live-allin-note" class="cost-total-note">Select Primary excursions to calculate estimated costs.</p>
           </div>
-
-          <!-- Live Pace & Energy Balance -->
-          <div class="balance-box" aria-live="polite">
-            <h3 class="balance-title">Port-Day Pace &amp; Energy Balance</h3>
-            <div class="balance-bar" role="presentation">
-              <div id="bar-relax" class="bar-seg-relax" style="width: 0%"></div>
-              <div id="bar-medium" class="bar-seg-medium" style="width: 0%"></div>
-              <div id="bar-active" class="bar-seg-active" style="width: 0%"></div>
-            </div>
-            <div class="balance-counts">
-              <span class="count-relax">Relaxing: <strong id="count-relax">0</strong></span>
-              <span class="count-medium">Medium: <strong id="count-medium">0</strong></span>
-              <span class="count-active">Active: <strong id="count-active">0</strong></span>
-            </div>
-            <p id="balance-message" class="balance-feedback">
-              No primary excursions selected yet. Choose options from the cards or dropdowns below to build your 5-port itinerary.
-            </p>
+          <div id="pace-balance" class="balance-box" aria-live="polite">
+            <p class="balance-title">Port-Day Pace & Energy Balance</p>
+            <div class="balance-bar"><span id="bar-relax" class="bar-relax" style="width:0%"></span><span id="bar-medium" class="bar-medium" style="width:0%"></span><span id="bar-active" class="bar-active" style="width:0%"></span></div>
+            <div class="balance-counts"><span>Relaxing: <strong id="count-relax">0</strong></span><span>Medium: <strong id="count-medium">0</strong></span><span>Active: <strong id="count-active">0</strong></span></div>
+            <p id="balance-message" class="balance-message">Choose primary excursions to see the pace balance.</p>
           </div>
-
-          <div id="plan-slots" class="plan-ports-list"></div>
-
-          <div class="checklist-section">
-            <div class="checklist-actions">
-              <button type="button" id="copy-checklist-btn" class="btn btn-action-main">
-                Copy Summary Checklist
-              </button>
-              <button type="button" id="print-plan-btn" class="btn">
-                Print / Save as PDF
-              </button>
-              <button type="button" id="clear-plan-btn" class="btn">
-                Reset Plan
-              </button>
-            </div>
-            <label for="checklist-output" class="checklist-preview-label">
-              Summary Checklist, Budget &amp; Buffer Prep
-            </label>
-            <textarea id="checklist-output" class="checklist-textarea" readonly></textarea>
+          <div id="plan-slots" class="itinerary-summary-list"></div>
+          <div class="planner-actions">
+            <button type="button" id="copy-checklist-btn" class="btn btn-primary">Copy Itinerary Summary</button>
+            <button type="button" id="print-plan-btn" class="btn">Print / Save as PDF</button>
+            <button type="button" id="clear-plan-btn" class="btn">Reset Plan</button>
           </div>
+          <textarea id="checklist-output" class="visually-hidden" readonly tabindex="-1" aria-hidden="true"></textarea>
         </aside>
       </div>
+    </section>
+
     </div>
 
     <!-- VIEW 2: PRE-CRUISE PREPARATION TASKS -->
-    <section id="view-prep" class="view-panel" aria-label="Pre-Cruise Preparation Tasks" hidden>
-      <div class="prep-section-bar">
-        <h2>Pre-Cruise Preparation Tasks</h2>
-        <p>Step-by-step countdown milestones for your Dec 12–22 Celebrity Cruises sailing out of Fort Lauderdale.</p>
-      </div>
-
+    <section id="view-prep" class="view-panel" role="tabpanel" aria-labelledby="view-btn-prep" tabindex="-1" hidden>
+      <div class="prep-section-bar"><h2>Pre-Cruise Preparation Tasks</h2><p>Step-by-step countdown milestones for your Dec 12–22, 2026 Celebrity Cruises sailing out of Fort Lauderdale.</p></div>
       <div class="prep-grid">
-        <article class="prep-card">
-          <span class="prep-timeframe">60–90+ Days Before Sailing</span>
-          <h3 class="prep-card-title">Passports, Flights &amp; Priority Shore Bookings</h3>
-          <ul class="prep-list">
-            <li><strong>Check all four passports:</strong> Verify expiration dates extend well past your Dec 22 return (passports are required for British Virgin Islands ferries like The Baths and speed up Port Everglades customs).</li>
-            <li><strong>Reserve limited-capacity excursions early:</strong> Lock in private or high-demand tours before ship-day slots fill—especially <strong>Sandy Hoofs&rsquo; morning 2-hour private beach ride</strong> in St. Lucia (submit accurate rider weights at booking; 220 lb limit), <strong>Stingray City Antigua&rsquo;s 9:00 AM slot</strong>, or <strong>St. Kitts Scenic Railway</strong>.</li>
-            <li><strong>Plan a Dec 11 arrival in Fort Lauderdale:</strong> Flying or driving in a day early removes winter travel-delay stress before embarkation morning.</li>
-            <li><strong>Review Cruise Planner &amp; travel protection:</strong> Check pre-cruise pricing in Celebrity Cruise Planner for Wi-Fi, specialty dining, or pre-paid gratuities, and confirm family travel insurance.</li>
-          </ul>
-        </article>
-
-        <article class="prep-card">
-          <span class="prep-timeframe">45 Days Out (~Oct 28)</span>
-          <h3 class="prep-card-title">Celebrity Online Check-In &amp; Xpress Pass</h3>
-          <ul class="prep-list">
-            <li><strong>Check in right at 45 days prior:</strong> Open the <strong>Celebrity Cruises App</strong> or Guest Account online when check-in launches 45 days before Dec 12 to claim your preferred <strong>Port Everglades arrival window</strong> (web check-in closes 3 days out; app check-in stays open until sailing morning).</li>
-            <li><strong>Scan passports &amp; upload security headshots:</strong> One adult can check in the whole family on the reservation—uploading clear, hat-free, glasses-free photos at home skips the terminal photo line.</li>
-            <li><strong>Set up your onboard expense account:</strong> Link a no-foreign-transaction-fee credit card to cover cashless onboard SeaPass spending for the group.</li>
-            <li><strong>Save your Xpress Boarding Passes offline:</strong> Add Xpress Passes to Apple Wallet and save phone screenshots so spotty terminal Wi-Fi never slows you down.</li>
-          </ul>
-        </article>
-
-        <article class="prep-card">
-          <span class="prep-timeframe">2–3 Weeks Before Sailing</span>
-          <h3 class="prep-card-title">Luggage Tags, Taxi Cash &amp; Gear Fit-Test</h3>
-          <ul class="prep-list">
-            <li><strong>Print Electronic Luggage Tags:</strong> Download and print your personalized Celebrity luggage tags from <em>View Your Documents</em> in your Guest Account (keep them flat in a travel folder and wait until Dec 12 morning to attach them after any flights).</li>
-            <li><strong>Withdraw small USD bills for port days:</strong> Visit your bank for crisp <strong>$1, $5, $10, and $20 bills</strong> to cover regulated island safari taxis, beach chair/umbrella rentals, tips, and luggage porters.</li>
-            <li><strong>Stock prescriptions &amp; motion-comfort kit:</strong> Refill regular medications and pick up less-drowsy and kids&rsquo; Dramamine, ginger chews, Sea-Bands, and mineral reef-safe sunscreen.</li>
-            <li><strong>Test-fit snorkel masks &amp; excursion shoes:</strong> Have everyone try on snorkel masks, grippy water shoes, and closed-toe horseback sneakers at home so nothing pinches or leaks ashore.</li>
-          </ul>
-        </article>
-
-        <article class="prep-card">
-          <span class="prep-timeframe">24–72 Hours Out &amp; Embarkation Morning (Dec 11–12)</span>
-          <h3 class="prep-card-title">Health Check, Muster 2.0 &amp; Carry-On Prep</h3>
-          <ul class="prep-list">
-            <li><strong>Complete the App Health Questionnaire:</strong> Answer the brief pre-boarding health questions in the Celebrity Cruises App once they unlock 24 hours before sailing.</li>
-            <li><strong>Watch Muster 2.0 on embarkation morning:</strong> Complete the digital safety video and horn-signal check in the Celebrity app before or right as you board, then stop by your assigned muster station to get scanned in minutes.</li>
-            <li><strong>Lock a Ship-Time watch &amp; prep Airplane Mode:</strong> Turn off automatic time-zone switching on your shore-day watch/phone so it stays on Ship Time, and switch phones to Airplane Mode as you sail away to prevent maritime roaming fees.</li>
-            <li><strong>Attach tags &amp; keep essentials in your carry-on:</strong> Fold and attach Celebrity luggage tags before heading to Port Everglades, keeping <strong>passports, Xpress Passes, Dramamine/meds, valuables, and Day-1 swimsuits</strong> in your carry-on (checked bags can take 2–6 hours to reach your cabin).</li>
-          </ul>
-        </article>
+        <article class="prep-card"><span class="prep-timeframe">60–90+ Days Before Sailing</span><h3 class="prep-card-title">Passports, Flights & Priority Shore Bookings</h3><ul class="prep-list"><li><strong>Check all four passports:</strong> Verify expiration dates extend well past your Dec 22 return.</li><li><strong>Reserve limited-capacity excursions early:</strong> Lock in private or high-demand tours before ship-day slots fill.</li><li><strong>Plan a Dec 11 arrival in Fort Lauderdale:</strong> Arriving a day early reduces embarkation-day travel risk.</li><li><strong>Review Cruise Planner & travel protection:</strong> Check pre-cruise purchases and confirm family travel insurance.</li></ul></article>
+        <article class="prep-card"><span class="prep-timeframe">45 Days Out (Oct 28, 2026)</span><h3 class="prep-card-title">Celebrity Online Check-In & Xpress Pass</h3><ul class="prep-list"><li><strong>Check in at 45 days:</strong> Use the Celebrity Cruises App or Guest Account to select a Port Everglades arrival window.</li><li><strong>Scan passports & upload security headshots:</strong> Complete the family check-in information before terminal day.</li><li><strong>Set up the onboard expense account:</strong> Link the preferred payment card for SeaPass spending.</li><li><strong>Save Xpress Boarding Passes offline:</strong> Keep wallet passes or screenshots available without connectivity.</li></ul></article>
+        <article class="prep-card"><span class="prep-timeframe">2–3 Weeks Before Sailing</span><h3 class="prep-card-title">Luggage Tags, Taxi Cash & Gear Fit-Test</h3><ul class="prep-list"><li><strong>Print electronic luggage tags:</strong> Download the personalized Celebrity tags and keep them flat until embarkation morning.</li><li><strong>Withdraw small USD bills:</strong> Bring $1, $5, $10, and $20 bills for taxis, rentals, tips, and port purchases.</li><li><strong>Stock prescriptions & motion-comfort kit:</strong> Refill medications and pack the family's preferred motion-sickness supplies.</li><li><strong>Test-fit snorkel masks & excursion shoes:</strong> Check water shoes, closed-toe shoes, and masks before traveling.</li></ul></article>
+        <article class="prep-card"><span class="prep-timeframe">24–72 Hours Out & Embarkation Morning (Dec 11–12)</span><h3 class="prep-card-title">Health Check, Muster 2.0 & Carry-On Prep</h3><ul class="prep-list"><li><strong>Complete the App Health Questionnaire:</strong> Finish any required pre-boarding questions when available.</li><li><strong>Complete Muster 2.0:</strong> Follow the Celebrity app and onboard instructions for the safety briefing and muster-station check-in.</li><li><strong>Lock a Ship-Time watch & prep Airplane Mode:</strong> Keep shore-day timing aligned with ship time and avoid maritime roaming.</li><li><strong>Attach tags & keep essentials in the carry-on:</strong> Keep passports, boarding passes, medications, valuables, and Day-1 essentials with you.</li></ul></article>
       </div>
     </section>
 
     <!-- VIEW 3: PACKING CHECK LIST (Select Daniel, Kristen, Lizzie, or Lillian) -->
-    <section id="view-packing" class="view-panel" aria-label="Packing Check List and What Not to Bring" hidden>
+    <section id="view-packing" class="view-panel" role="tabpanel" aria-labelledby="view-btn-packing" tabindex="-1" hidden>
       <div class="member-picker-hero">
         <div class="member-picker-top">
           <div>
             <h2>Select a Family Member&rsquo;s Packing Check List</h2>
             <p>Choose Daniel, Kristen, Lizzie, or Lillian to check off, add, edit, or remove personal items and see their &ldquo;What Not to Bring&rdquo; reminders.</p>
           </div>
-          <button type="button" id="reset-member-checks-btn" class="btn">Reset Checkmarks</button>
+          <div class="filter-row"><button type="button" id="show-unpacked-btn" class="btn" aria-pressed="false">Show Unpacked Only</button><button type="button" id="reset-member-checks-btn" class="btn">Reset Checkmarks</button></div>
         </div>
 
         <div class="member-selector-cards" id="member-selector-cards" role="group" aria-label="Choose family member">
@@ -2018,8 +1995,10 @@
 
   <section id="print-plan-sheet" class="print-plan-sheet" aria-hidden="true"></section>
 
+  <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.6';
+    const APP_VERSION = 'v1.8.5';
+    const STORAGE_KEY = 'cruisePlanner2026-v1.7';
 
     const PORTS = [
       {
@@ -2894,6 +2873,14 @@
       expanded: {},
       memberChecks: {},
       editingPackItemId: null,
+      showUnpackedOnly: false,
+      booking: {
+        tortola: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' },
+        antigua: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' },
+        barbados: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' },
+        stlucia: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' },
+        stkitts: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' }
+      },
       plan: {
         tortola: { primary: '', backup: '' },
         antigua: { primary: '', backup: '' },
@@ -2903,6 +2890,19 @@
       }
     };
 
+    function showToast(message) { const toast=document.getElementById('app-toast'); if(!toast)return; toast.textContent=message; toast.hidden=false; clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.hidden=true,2600); }
+    function saveState() { try { const { activeView, mobileExcursionPane, editingPackItemId, expanded, ...durable } = state; localStorage.setItem(STORAGE_KEY, JSON.stringify({state: durable, family:FAMILY_MEMBERS, shared:SHARED_PACKING_CATEGORIES})); const el=document.getElementById('save-status'); if(el) el.textContent='Saved locally · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); } catch(_) { const el=document.getElementById('save-status'); if(el) el.textContent='Local saving unavailable in this browser mode'; } }
+    function loadState() { try { const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(!saved)return; if(saved.state) {
+      const savedPlan = saved.state.plan || {};
+      const savedBooking = saved.state.booking || {};
+      const { activeView, mobileExcursionPane, editingPackItemId, expanded, ...durableSaved } = saved.state;
+      Object.assign(state, durableSaved);
+      state.plan = Object.assign({ tortola:{primary:'',backup:''}, antigua:{primary:'',backup:''}, barbados:{primary:'',backup:''}, stlucia:{primary:'',backup:''}, stkitts:{primary:'',backup:''} }, savedPlan);
+      state.booking = Object.assign({ tortola:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, antigua:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, barbados:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stlucia:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stkitts:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''} }, savedBooking);
+    } if(saved.family) FAMILY_MEMBERS.splice(0,FAMILY_MEMBERS.length,...saved.family); if(saved.shared) SHARED_PACKING_CATEGORIES.splice(0,SHARED_PACKING_CATEGORIES.length,...saved.shared); } catch(_) { localStorage.removeItem(STORAGE_KEY); } }
+    function minutesFromTime(text) { const m=String(text).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!m)return null; let h=Number(m[1])%12; if(m[3].toUpperCase()==='PM')h+=12; return h*60+Number(m[2]); }
+    function returnBuffer(port,item) { const departure=port.shipHours.split('–').pop().trim(); const diff=minutesFromTime(departure)-minutesFromTime(item.backBy); if(!Number.isFinite(diff)||diff<0)return 'Verify return buffer'; return Math.floor(diff/60)+' hr '+(diff%60)+' min buffer'; }
+    function updateReadiness(costStats) { const booked=PORTS.filter(p=>state.plan[p.id].primary&&state.booking[p.id]?.status==='Booked').length; const allItems=FAMILY_MEMBERS.flatMap(m=>m.checklist); const packed=allItems.filter(i=>state.memberChecks[i.id]).length; const pct=allItems.length?Math.round(packed/allItems.length*100):0; document.getElementById('dash-selected').textContent=costStats.selectedTotal+'/5'; document.getElementById('dash-booked').textContent=booked+'/5'; document.getElementById('dash-packed').textContent=pct+'%'; document.getElementById('dash-budget').textContent=costStats.selectedTotal?formatUsd(costStats.totalAllInLow)+'–'+formatUsd(costStats.totalAllInHigh):'$0'; let next='Choose a primary excursion for the first unplanned port.'; if(costStats.selectedTotal===5&&booked<5)next='Book or confirm the remaining selected excursions.'; else if(costStats.selectedTotal===5&&booked===5&&pct<100)next='Continue packing; '+(allItems.length-packed)+' personal items remain.'; else if(costStats.selectedTotal===5&&booked===5&&pct===100)next='Review cancellation deadlines and meeting instructions before departure.'; document.getElementById('dash-next-action').innerHTML='<strong>Next action:</strong> '+escapeHtml(next); }
     function getExpandedState(excId) {
       if (!state.expanded[excId]) {
         state.expanded[excId] = { dontmiss: false, cost: false, considerations: false, booking: false };
@@ -3007,7 +3007,7 @@
         html += `
           <div class="port-section-header">
             <h2 class="port-section-title">${escapeHtml(port.date)}: ${escapeHtml(port.name)}</h2>
-            <span class="port-section-meta">Ship in Port: ${escapeHtml(port.shipHours)}</span>
+            <span><span class="port-section-meta">Ship in Port: ${escapeHtml(port.shipHours)}</span><span class="verification-note">Planning estimates · Last reviewed Nov 2026 · Verify before booking</span></span>
           </div>
         `;
 
@@ -3027,7 +3027,7 @@
 
           html += `
             <article class="excursion-card ${cardStateClass}">
-              <div class="card-media ${item.tallMedia ? 'card-media-tall' : ''}">
+              <div class="card-media ${item.tallMedia ? 'card-media-tall' : ''}" data-fallback="Image unavailable: ${escapeHtml(item.title)}">
                 <img
                   src="${escapeHtml(item.image)}"
                   alt="${escapeHtml(item.title)}"
@@ -3194,7 +3194,7 @@
 
       container.querySelectorAll('img.card-media-img').forEach(img => {
         img.addEventListener('error', () => {
-          img.style.display = 'none';
+          img.style.display = 'none'; img.parentElement.classList.add('image-failed');
         });
       });
 
@@ -3203,10 +3203,21 @@
           const excId = btn.dataset.id;
           const section = btn.dataset.expand;
           const exp = getExpandedState(excId);
-          exp[section] = !exp[section];
-          const panel = document.getElementById(`${section}-${excId}`);
-          btn.setAttribute('aria-expanded', exp[section] ? 'true' : 'false');
-          if (panel) panel.hidden = !exp[section];
+          const wasOpen = !!exp[section];
+          // Accordion behavior: opening one detail panel closes the others on this excursion card.
+          ['dontmiss', 'cost', 'considerations', 'booking'].forEach(key => { exp[key] = false; });
+          if (!wasOpen) exp[section] = true;
+
+          const card = btn.closest('.excursion-card');
+          if (card) {
+            card.querySelectorAll('button[data-expand]').forEach(toggle => {
+              const key = toggle.dataset.expand;
+              const isOpen = !!exp[key];
+              toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              const detailPanel = document.getElementById(`${key}-${excId}`);
+              if (detailPanel) detailPanel.hidden = !isOpen;
+            });
+          }
         });
       });
 
@@ -3229,89 +3240,71 @@
       let totalAllInHigh = 0;
 
       let slotsHtml = '';
-
       PORTS.forEach(port => {
-        const portOptions = EXCURSIONS.filter(e => e.portId === port.id);
-        const currentPrimaryId = state.plan[port.id].primary;
-        const currentBackupId = state.plan[port.id].backup;
-        const primaryObj = getExcursionById(currentPrimaryId);
-
-        if (primaryObj) {
-          selectedTotal++;
-          totalBaseUsd += primaryObj.estBaseCost;
-          totalAllInLow += primaryObj.estAllInLow;
-          totalAllInHigh += primaryObj.estAllInHigh;
-          if (primaryObj.energy === 'Relaxing') relaxCount++;
-          else if (primaryObj.energy === 'Medium') mediumCount++;
-          else if (primaryObj.energy === 'Active') activeCount++;
+        const primaryObj = getExcursionById(state.plan[port.id].primary);
+        const backupObj = getExcursionById(state.plan[port.id].backup);
+        if (!primaryObj) {
+          slotsHtml += `
+            <article class="itinerary-row" data-port-summary="${escapeHtml(port.id)}">
+              <div class="itinerary-row-head"><span class="itinerary-port">${escapeHtml(port.date)} · ${escapeHtml(port.name)}</span><span class="itinerary-hours">${escapeHtml(port.shipHours)}</span></div>
+              <p class="itinerary-empty">No primary selected · <button type="button" data-jump-port="${escapeHtml(port.id)}">Choose from excursions →</button></p>
+            </article>`;
+          return;
         }
-
-        const primaryOptionsHtml = [
-          `<option value="">— Choose Primary Pick —</option>`,
-          ...portOptions.map(opt => `
-            <option value="${escapeHtml(opt.id)}" ${opt.id === currentPrimaryId ? 'selected' : ''}>
-              [${escapeHtml(opt.priceTier)} · ~${formatUsd(opt.estBaseCost)}] ${escapeHtml(opt.title)}
-            </option>
-          `)
-        ].join('');
-
-        const backupOptionsHtml = [
-          `<option value="">— Optional Backup Pick —</option>`,
-          ...portOptions
-            .filter(opt => opt.id !== currentPrimaryId)
-            .map(opt => `
-              <option value="${escapeHtml(opt.id)}" ${opt.id === currentBackupId ? 'selected' : ''}>
-                [${escapeHtml(opt.priceTier)} · ${escapeHtml(opt.energy)}] ${escapeHtml(opt.title)}
-              </option>
-            `)
-        ].join('');
-
+        selectedTotal += 1;
+        totalBaseUsd += Number(primaryObj.estBaseCost) || 0;
+        totalAllInLow += Number(primaryObj.estAllInLow) || 0;
+        totalAllInHigh += Number(primaryObj.estAllInHigh) || 0;
+        if (primaryObj.energy === 'Relaxing') relaxCount += 1;
+        else if (primaryObj.energy === 'Medium') mediumCount += 1;
+        else activeCount += 1;
+        const bk = state.booking[port.id] || (state.booking[port.id] = { status:'Not booked', confirmation:'', deadline:'', meeting:'', paid:'' });
+        const opt = v => `<option ${bk.status===v?'selected':''}>${v}</option>`;
         slotsHtml += `
-          <div class="plan-port-slot">
-            <div class="slot-header">
-              <span class="slot-port-name">${escapeHtml(port.date)} &middot; ${escapeHtml(port.name)}</span>
-              <span class="slot-port-hours">${escapeHtml(port.shipHours)}</span>
+          <article class="itinerary-row is-planned" data-port-summary="${escapeHtml(port.id)}">
+            <div class="itinerary-row-head"><span class="itinerary-port">✓ ${escapeHtml(port.date)} · ${escapeHtml(port.name)}</span><span class="itinerary-hours">${escapeHtml(port.shipHours)}</span></div>
+            <p class="itinerary-primary">★ ${escapeHtml(primaryObj.title)}</p>
+            <p class="itinerary-backup">Backup: ${backupObj ? escapeHtml(backupObj.title) : 'None selected'}</p>
+            <div class="itinerary-meta"><span>${formatUsd(primaryObj.estAllInLow)}–${formatUsd(primaryObj.estAllInHigh)}</span><span>· ${escapeHtml(primaryObj.energy)}</span><span>· ${escapeHtml(returnBuffer(port, primaryObj))}</span></div>
+            <div class="itinerary-booking" data-booking-port="${escapeHtml(port.id)}">
+              <label class="itinerary-booking-status">Status
+                <select class="status-input booking-field" data-field="status">${opt('Not booked')}${opt('Researching')}${opt('Booked')}</select>
+              </label>
+              <details class="itinerary-booking-details">
+                <summary>Booking details</summary>
+                <div class="status-row">
+                  <div class="status-field"><label>Confirmation #<input class="status-input booking-field" data-field="confirmation" value="${escapeHtml(bk.confirmation || '')}"></label></div>
+                  <div class="status-field"><label>Cancel by<input type="date" class="status-input booking-field" data-field="deadline" value="${escapeHtml(bk.deadline || '')}"></label></div>
+                  <div class="status-field"><label>Meeting time / place<input class="status-input booking-field" data-field="meeting" value="${escapeHtml(bk.meeting || '')}"></label></div>
+                  <div class="status-field"><label>Paid / balance<input class="status-input booking-field" data-field="paid" value="${escapeHtml(bk.paid || '')}"></label></div>
+                </div>
+              </details>
             </div>
-            <div class="slot-select-group">
-              <label class="slot-label" for="primary-${escapeHtml(port.id)}">Primary Excursion</label>
-              <select class="slot-select" id="primary-${escapeHtml(port.id)}" data-role="primary" data-port="${escapeHtml(port.id)}">
-                ${primaryOptionsHtml}
-              </select>
-            </div>
-            <div class="slot-select-group">
-              <label class="slot-label" for="backup-${escapeHtml(port.id)}">Backup Plan (Weather / Sold-Out)</label>
-              <select class="slot-select" id="backup-${escapeHtml(port.id)}" data-role="backup" data-port="${escapeHtml(port.id)}">
-                ${backupOptionsHtml}
-              </select>
-            </div>
-            ${primaryObj ? `
-              <div class="slot-meta-row">
-                <span class="slot-buffer-hint">Back to Ship By: ${escapeHtml(primaryObj.backBy)}</span>
-                <span class="slot-cost-hint">Est. Base: ~${formatUsd(primaryObj.estBaseCost)} (${escapeHtml(primaryObj.priceTier)})</span>
-              </div>
-            ` : ''}
-          </div>
-        `;
+          </article>`;
       });
-
       slotsContainer.innerHTML = slotsHtml;
-
-      slotsContainer.querySelectorAll('select.slot-select').forEach(sel => {
-        sel.addEventListener('change', (e) => {
-          const portId = e.target.dataset.port;
-          const role = e.target.dataset.role;
-          const val = e.target.value;
-          state.plan[portId][role] = val;
-          if (role === 'primary' && val && state.plan[portId].backup === val) {
-            state.plan[portId].backup = '';
-          }
+      slotsContainer.querySelectorAll('[data-booking-port]').forEach(group => {
+        const portId = group.dataset.bookingPort;
+        group.querySelectorAll('.booking-field').forEach(field => {
+          field.addEventListener('change', e => {
+            state.booking[portId][e.target.dataset.field] = e.target.value;
+            if (e.target.dataset.field === 'status') renderPlanner(); else saveState();
+          });
+        });
+      });
+      slotsContainer.querySelectorAll('[data-jump-port]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.portFilter = btn.dataset.jumpPort;
+          state.mobileExcursionPane = 'browse';
           renderAll();
+          const filterCard = document.getElementById('excursion-date-filter-card');
+          if (filterCard) { navOffset(); filterCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'start' }); }
         });
       });
 
       // Update Live Cost Total Box
       document.getElementById('live-base-total').textContent = selectedTotal > 0 ? '~' + formatUsd(totalBaseUsd) : '$0';
-      document.getElementById('live-ports-count').textContent = `${selectedTotal} of 5 ports selected`;
+      document.getElementById('live-ports-count').textContent = `${selectedTotal} of 5 ports planned`;
       const allInEl = document.getElementById('live-allin-note');
       if (selectedTotal === 0) {
         allInEl.textContent = 'Select Primary excursions to calculate activity + transit base costs and estimated all-in spend (with tips, food, chairs & incidentals).';
@@ -3331,9 +3324,9 @@
 
       const msgEl = document.getElementById('balance-message');
       if (selectedTotal === 0) {
-        msgEl.textContent = 'No primary excursions selected yet. Choose options from the cards or dropdowns below to build your 5-port itinerary.';
+        msgEl.textContent = 'No primary excursions selected yet. Choose primary excursions from the cards to build your 5-port itinerary.';
       } else if (selectedTotal < 5) {
-        msgEl.textContent = `${selectedTotal} of 5 port days planned. Keep selecting primary picks across the remaining ports to check your 10-day cruise pace.`;
+        msgEl.textContent = `${selectedTotal} of 5 port days planned. Keep selecting primary picks across the remaining ports.`;
       } else if (activeCount >= 3) {
         msgEl.textContent = 'Heads up: 3+ Active days across 5 back-to-back port days can feel tiring in tropical heat—consider swapping one Active day to Relaxing or Medium.';
       } else if (relaxCount === 5) {
@@ -3347,12 +3340,14 @@
       const costStats = { totalBaseUsd, totalAllInLow, totalAllInHigh, selectedTotal };
       document.getElementById('checklist-output').value = buildSummaryChecklistText(relaxCount, mediumCount, activeCount, costStats);
       renderPrintSheet(relaxCount, mediumCount, activeCount, costStats);
+        updateReadiness(costStats);
+        saveState();
     }
 
     function buildSummaryChecklistText(relaxCount, mediumCount, activeCount, costStats) {
       const lines = [];
       lines.push(`OUR 10-DAY CRUISE EXCURSION PLAN & PREP CHECKLIST (${APP_VERSION})`);
-      lines.push('Sailing: Dec 12–22 (Celebrity Cruises · Roundtrip Fort Lauderdale)');
+      lines.push('Sailing: Dec 12–22, 2026 (Celebrity Cruises · Roundtrip Fort Lauderdale)');
       lines.push('Family: Daniel, Kristen, Lizzie & Lillian');
       lines.push(`Port-Day Energy Mix: ${relaxCount} Relaxing | ${mediumCount} Medium | ${activeCount} Active`);
       lines.push(`Est. Excursion Base Total (${costStats.selectedTotal}/5 ports): ~${formatUsd(costStats.totalBaseUsd)} | Est. All-In w/ Incidentals: ${formatUsd(costStats.totalAllInLow)}–${formatUsd(costStats.totalAllInHigh)}`);
@@ -3385,7 +3380,7 @@
       lines.push('========================================================');
       lines.push('PRE-CRUISE PREPARATION TASKS');
       lines.push('• 60–90+ Days Out: Check all 4 passports; lock in limited-capacity tours early (Sandy Hoofs morning private ride w/ rider weights, Stingray City 9:00 AM slot, or St. Kitts Scenic Railway); plan a Dec 11 Fort Lauderdale arrival.');
-      lines.push('• 45 Days Out (~Oct 28): Complete Celebrity Cruises online/app check-in to claim your Port Everglades arrival window, scan passports, upload security headshots, link your onboard expense card & save Xpress Passes offline.');
+      lines.push('• 45 Days Out (Oct 28, 2026): Complete Celebrity Cruises online/app check-in to claim your Port Everglades arrival window, scan passports, upload security headshots, link your onboard expense card & save Xpress Passes offline.');
       lines.push('• 2–3 Weeks Out: Print Celebrity Electronic Luggage Tags (attach Dec 12 morning after flights); withdraw crisp $1/$5/$10/$20 USD taxi cash; stock Dramamine/Sea-Bands/reef sunscreen & test-fit snorkel masks and shoes.');
       lines.push('• 24–72 Hours Out & Dec 12 Morning: Complete Celebrity App Health Questionnaire (24 hrs out) & Muster 2.0 video; lock a watch to Ship Time; keep passports, Xpress Passes, meds & Day-1 swimwear in carry-on.');
       lines.push('');
@@ -3535,7 +3530,8 @@
       card.querySelectorAll('button[data-remove-shared-id]').forEach(btn => {
         btn.addEventListener('click', () => {
           const cat = SHARED_PACKING_CATEGORIES.find(c => c.id === btn.dataset.catId);
-          if (cat) cat.items = cat.items.filter(i => i.id !== btn.dataset.removeSharedId);
+          if (!confirm('Remove this shared packing item?')) return;
+            if (cat) cat.items = cat.items.filter(i => i.id !== btn.dataset.removeSharedId);
           if (state.editingPackItemId === btn.dataset.removeSharedId) state.editingPackItemId = null;
           renderSharedPacking();
           renderPlanner();
@@ -3587,10 +3583,13 @@
       container.className = 'member-grid' + (visibleMembers.length > 1 ? ' is-multi' : '');
 
       container.innerHTML = visibleMembers.map(member => {
-        const itemsHtml = member.checklist.length === 0
+        const memberItems = state.showUnpackedOnly ? member.checklist.filter(item => !state.memberChecks[item.id]) : member.checklist;
+          const checkedCount = member.checklist.filter(item => state.memberChecks[item.id]).length;
+          const memberPct = member.checklist.length ? Math.round(checkedCount/member.checklist.length*100) : 0;
+          const itemsHtml = memberItems.length === 0
           ? `<p class="pack-empty-state">No personal items yet — add an item below.</p>`
           : `<ul class="editable-pack-list">
-              ${member.checklist.map(item => {
+              ${memberItems.map(item => {
                 const checked = Boolean(state.memberChecks[item.id]);
                 const isEditing = state.editingPackItemId === item.id;
                 if (isEditing) {
@@ -3694,7 +3693,8 @@
 
       container.querySelectorAll('button[data-remove-member-item]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const itemId = btn.dataset.removeMemberItem;
+          if (!confirm('Remove this personal packing item?')) return;
+            const itemId = btn.dataset.removeMemberItem;
           const member = FAMILY_MEMBERS.find(m => m.id === btn.dataset.memberId);
           if (member) member.checklist = member.checklist.filter(i => i.id !== itemId);
           delete state.memberChecks[itemId];
@@ -3793,7 +3793,7 @@
           <h2>Pre-Cruise Preparation Tasks</h2>
           <ul>
             <li><strong>60–90+ Days Out:</strong> Verify all 4 passports, reserve limited-capacity tours early (Sandy Hoofs morning private ride w/ rider weights, Stingray City 9:00 AM slot, or St. Kitts Scenic Railway), and plan a Dec 11 Fort Lauderdale arrival.</li>
-            <li><strong>45 Days Out (~Oct 28):</strong> Check in via the Celebrity Cruises App or website to claim your Port Everglades arrival window, upload security headshots, link your onboard expense card, and save Xpress Passes offline.</li>
+            <li><strong>45 Days Out (Oct 28, 2026):</strong> Check in via the Celebrity Cruises App or website to claim your Port Everglades arrival window, upload security headshots, link your onboard expense card, and save Xpress Passes offline.</li>
             <li><strong>2–3 Weeks Out:</strong> Print Electronic Luggage Tags (attach Dec 12 morning after flights), withdraw small USD bills ($1–$20) for port taxis, stock Dramamine/reef sunscreen, and test-fit snorkel masks &amp; shoes.</li>
             <li><strong>24–72 Hours Out &amp; Dec 12 Morning:</strong> Complete the App Health Questionnaire (24 hrs out) &amp; Muster 2.0 video, lock a watch to Ship Time, and carry passports, Xpress Passes, meds &amp; Day-1 swimwear onboard.</li>
           </ul>
@@ -3826,16 +3826,22 @@
       const btnPr = document.getElementById('view-btn-prep');
       const btnPa = document.getElementById('view-btn-packing');
 
-      viewEx.hidden = state.activeView !== 'excursions';
-      viewPr.hidden = state.activeView !== 'prep';
-      viewPa.hidden = state.activeView !== 'packing';
+      const setVisible = (el, visible) => {
+        if (!el) return;
+        el.hidden = !visible;
+        if (visible) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+      };
+      setVisible(viewEx, state.activeView === 'excursions');
+      setVisible(viewPr, state.activeView === 'prep');
+      setVisible(viewPa, state.activeView === 'packing');
 
-      btnEx.classList.toggle('active', state.activeView === 'excursions');
-      btnEx.setAttribute('aria-pressed', state.activeView === 'excursions' ? 'true' : 'false');
-      btnPr.classList.toggle('active', state.activeView === 'prep');
-      btnPr.setAttribute('aria-pressed', state.activeView === 'prep' ? 'true' : 'false');
-      btnPa.classList.toggle('active', state.activeView === 'packing');
-      btnPa.setAttribute('aria-pressed', state.activeView === 'packing' ? 'true' : 'false');
+      const viewButtons = { excursions: btnEx, prep: btnPr, packing: btnPa };
+      Object.entries(viewButtons).forEach(([viewName, button]) => {
+        const isActive = state.activeView === viewName;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        button.tabIndex = isActive ? 0 : -1;
+      });
 
       // Mobile sub-panes inside Excursions view
       const browsePane = document.getElementById('browse-pane');
@@ -3845,7 +3851,9 @@
       browsePane.classList.toggle('mobile-pane-hidden', state.mobileExcursionPane !== 'browse');
       planPane.classList.toggle('mobile-pane-hidden', state.mobileExcursionPane !== 'plan');
       subBrowse.classList.toggle('active', state.mobileExcursionPane === 'browse');
+        subBrowse.setAttribute('aria-pressed', state.mobileExcursionPane === 'browse' ? 'true' : 'false');
       subPlan.classList.toggle('active', state.mobileExcursionPane === 'plan');
+        subPlan.setAttribute('aria-pressed', state.mobileExcursionPane === 'plan' ? 'true' : 'false');
 
       // Excursion date & attribute filter controls
       document.querySelectorAll('#port-filters .date-filter-btn').forEach(btn => {
@@ -3854,41 +3862,67 @@
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
       document.querySelectorAll('#energy-filters .filter-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.energy === state.energyFilter);
+        const active = btn.dataset.energy === state.energyFilter; btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       document.querySelectorAll('#booking-filters .filter-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.booking === state.bookingFilter);
+        const active = btn.dataset.booking === state.bookingFilter; btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
     function renderAll() {
       syncControls();
-      renderCards();
-      renderSharedPacking();
-      renderMemberPacking();
-      renderPlanner();
+      if (state.activeView === 'excursions') {
+        renderCards();
+        renderPlanner();
+      } else if (state.activeView === 'packing') {
+        renderSharedPacking();
+        renderMemberPacking();
+      }
     }
 
     // Main View Switcher Listeners
-    document.getElementById('view-btn-excursions').addEventListener('click', () => {
-      state.activeView = 'excursions';
-      state.mobileExcursionPane = 'browse';
-      syncControls();
-      const dateCard = document.getElementById('excursion-date-filter-card');
-      if (dateCard) {
-        const rect = dateCard.getBoundingClientRect();
-        if (rect.top < 0 || rect.top > window.innerHeight * 0.65) {
-          dateCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-    });
-    document.getElementById('view-btn-prep').addEventListener('click', () => {
-      state.activeView = 'prep';
-      syncControls();
-    });
-    document.getElementById('view-btn-packing').addEventListener('click', () => {
-      state.activeView = 'packing';
-      syncControls();
+    const mainViewButtons = Array.from(document.querySelectorAll('.view-nav-btn[role="tab"]'));
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    function navOffset() {
+      const navBar = document.querySelector('.view-nav-bar');
+      const h = navBar ? navBar.offsetHeight : 0;
+      document.documentElement.style.setProperty('--nav-offset', h + 'px');
+      return h;
+    }
+    function scrollToMainTop(options = {}) {
+      const main = document.querySelector('main');
+      if (!main) return;
+      // Document-relative position: stable whether or not the sticky bar is currently stuck.
+      const mainTop = main.getBoundingClientRect().top + window.scrollY;
+      const top = Math.max(0, mainTop - navOffset());
+      if (window.scrollY <= top) return; // already at or above the view start; header stays visible
+      window.scrollTo({ top, behavior: (options.instant || prefersReducedMotion()) ? 'auto' : 'smooth' });
+    }
+    function activateMainView(viewName, options = {}) {
+      if (state.activeView === viewName && !options.force) return; // no re-render/jump for the current tab
+      state.activeView = viewName;
+      if (viewName === 'excursions') state.mobileExcursionPane = 'browse';
+      renderAll();
+      const target = document.getElementById(`view-${viewName}`);
+      if (options.focus !== false && target) target.focus({ preventScroll: true });
+      scrollToMainTop(options);
+    }
+    mainViewButtons.forEach((button, index) => {
+      button.addEventListener('click', () => activateMainView(button.id.replace('view-btn-', '')));
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % mainViewButtons.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + mainViewButtons.length) % mainViewButtons.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = mainViewButtons.length - 1;
+        const nextButton = mainViewButtons[nextIndex];
+        nextButton.focus();
+        activateMainView(nextButton.id.replace('view-btn-', ''), { focus: false });
+      });
     });
 
     // Mobile Sub-Toggle inside Excursions View
@@ -3941,13 +3975,17 @@
     });
 
     document.getElementById('reset-member-checks-btn').addEventListener('click', () => {
-      state.memberChecks = {};
+      if (!confirm('Reset all family packing checkmarks?')) return;
+        state.memberChecks = {};
       renderMemberPacking();
       renderPlanner();
     });
 
+    document.getElementById('show-unpacked-btn').addEventListener('click', (e) => { state.showUnpackedOnly=!state.showUnpackedOnly; e.currentTarget.setAttribute('aria-pressed',state.showUnpackedOnly?'true':'false'); e.currentTarget.textContent=state.showUnpackedOnly?'Show All Items':'Show Unpacked Only'; renderMemberPacking(); saveState(); });
+    document.getElementById('reset-all-data-btn').addEventListener('click', () => { if(!confirm('Reset the entire planner, booking details, packing edits, and saved progress?'))return; localStorage.removeItem(STORAGE_KEY); location.reload(); });
     document.getElementById('clear-plan-btn').addEventListener('click', () => {
-      Object.keys(state.plan).forEach(k => {
+      if (!confirm('Reset all primary and backup excursion selections?')) return;
+        Object.keys(state.plan).forEach(k => {
         state.plan[k].primary = '';
         state.plan[k].backup = '';
       });
@@ -3979,18 +4017,30 @@
         }
       }
 
-      const originalLabel = 'Copy Summary Checklist';
+      const originalLabel = 'Copy Itinerary Summary';
       btn.textContent = copied ? 'Copied Checklist ✓' : 'Checklist Selected — Press Ctrl/Cmd+C';
+        showToast(copied ? 'Checklist copied to clipboard.' : 'Checklist selected. Press Ctrl/Cmd+C to copy.');
       setTimeout(() => {
         btn.textContent = originalLabel;
       }, 2200);
     });
 
-    document.getElementById('print-plan-btn').addEventListener('click', () => {
-      window.print();
-    });
+    document.getElementById('print-plan-btn').addEventListener('click', () => { renderPlanner(); window.print(); });
+    window.addEventListener('beforeprint', () => renderPlanner());
 
+    loadState();
+    state.activeView = 'excursions';
+    state.mobileExcursionPane = 'browse';
+    state.editingPackItemId = null;
     renderAll();
+    navOffset();
+    window.addEventListener('resize', navOffset);
+    (function syncUnpackedToggle() {
+      const b = document.getElementById('show-unpacked-btn');
+      if (!b) return;
+      b.setAttribute('aria-pressed', state.showUnpackedOnly ? 'true' : 'false');
+      b.textContent = state.showUnpackedOnly ? 'Show All Items' : 'Show Unpacked Only';
+    })();
   </script>
 </body>
 </html>
