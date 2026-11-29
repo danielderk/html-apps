@@ -1,0 +1,3596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruise Excursion Planner · Celebrity Cruises (Dec 12–22)</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dde5ed;
+      --border-strong: #c4d1de;
+      --ink: #102437;
+      --ink-secondary: #334b61;
+      --muted: #5a7186;
+      --brand: #0c6b82;
+      --brand-hover: #095568;
+      --brand-soft: #e6f4f7;
+      --brand-ink: #ffffff;
+      --accent: #0f4c81;
+
+      --relax-bg: #ecfdf5;
+      --relax-ink: #065f46;
+      --relax-border: #a7f3d0;
+
+      --medium-bg: #eff6ff;
+      --medium-ink: #1e40af;
+      --medium-border: #bfdbfe;
+
+      --active-bg: #fff7ed;
+      --active-ink: #9a3412;
+      --active-border: #fed7aa;
+
+      --highlight-bg: #fef3c7;
+      --highlight-ink: #92400e;
+      --highlight-border: #fcd34d;
+
+      --caution-bg: #f8fafc;
+      --caution-border: #cbd5e1;
+      --buffer-bg: #f0f9ff;
+      --buffer-ink: #075985;
+      --buffer-border: #bae6fd;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(16, 36, 55, 0.06), 0 1px 2px rgba(16, 36, 55, 0.04);
+      --shadow-md: 0 4px 12px rgba(16, 36, 55, 0.07);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header Shell with Cruise Ship Background Photo */
+    .app-header {
+      position: relative;
+      background-color: #0b2942;
+      background-image:
+        linear-gradient(108deg, rgba(8, 28, 46, 0.86) 0%, rgba(10, 49, 72, 0.72) 52%, rgba(12, 86, 109, 0.48) 100%),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Celebrity_Eclipse-1.jpg?width=1600"),
+        linear-gradient(135deg, #0b2942 0%, #0c566d 100%);
+      background-size: cover;
+      background-position: center 44%;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      padding: var(--space-8) var(--space-4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .header-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin: 0 0 var(--space-1) 0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      margin: 0 0 var(--space-2) 0;
+      letter-spacing: -0.02em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-subtitle {
+      margin: 0 0 var(--space-4) 0;
+      color: #f0f7fb;
+      font-size: 0.95rem;
+      max-width: 780px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .traveler-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .traveler-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      background: rgba(11, 35, 56, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    /* Mobile View Switcher */
+    .mobile-tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-2) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .mobile-tab-btn {
+      flex: 1 1 calc(50% - var(--space-2));
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-tab-btn {
+        flex: 1 1 0;
+      }
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .mobile-tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 1060px) {
+      .mobile-tabs-bar {
+        display: none;
+      }
+    }
+
+    /* Main Container & Two-Column Layout */
+    .main-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .main-container {
+        padding: var(--space-6);
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .main-container {
+        grid-template-columns: minmax(0, 1.7fr) minmax(350px, 1fr);
+      }
+      .view-hidden-mobile {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 1059px) {
+      .view-hidden-mobile {
+        display: none !important;
+      }
+    }
+
+    /* Filter Panel */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-5);
+    }
+
+    .filter-group {
+      margin-bottom: var(--space-3);
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .filter-chip {
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: #ffffff;
+    }
+
+    .filter-chip.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .filter-chip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .filter-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .filter-dual-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Excursion Cards List */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .port-section-header {
+      margin: var(--space-3) 0 var(--space-1) 0;
+      padding-bottom: var(--space-2);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .port-section-header:first-child {
+      margin-top: 0;
+    }
+
+    .port-section-title {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .port-section-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .excursion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(135deg, #0b3a53 0%, #0c6b82 55%, #2ba3b8 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .card-media {
+        height: 215px;
+      }
+    }
+
+    .card-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .excursion-card:hover .card-media-img {
+      transform: scale(1.025);
+    }
+
+    .card-media-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      background: rgba(11, 31, 48, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: var(--space-5);
+    }
+
+    .excursion-card.selected-primary {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(12, 107, 130, 0.15), var(--shadow-sm);
+    }
+
+    .excursion-card.selected-backup {
+      border-color: #64748b;
+      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.25), var(--shadow-sm);
+    }
+
+    /* Card Top Timing Bar */
+    .card-schedule-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: var(--space-3);
+      font-size: 0.8125rem;
+    }
+
+    .schedule-port-time {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .schedule-buffer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--buffer-bg);
+      color: var(--buffer-ink);
+      border: 1px solid var(--buffer-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.775rem;
+    }
+
+    /* Badges & Header */
+    .card-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-relaxing {
+      background: var(--relax-bg);
+      color: var(--relax-ink);
+      border-color: var(--relax-border);
+    }
+
+    .badge-medium {
+      background: var(--medium-bg);
+      color: var(--medium-ink);
+      border-color: var(--medium-border);
+    }
+
+    .badge-active {
+      background: var(--active-bg);
+      color: var(--active-ink);
+      border-color: var(--active-border);
+    }
+
+    .badge-booking {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .badge-dont-miss {
+      background: var(--highlight-bg);
+      color: var(--highlight-ink);
+      border-color: var(--highlight-border);
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.35;
+      flex: 1 1 240px;
+    }
+
+    .rating-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .rating-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .rating-star {
+      color: #d97706;
+    }
+
+    .rating-source {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Card Detail Blocks */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .detail-block {
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+
+    .detail-block.risk-block {
+      background: #f8fafc;
+      border-left: 3px solid var(--brand);
+    }
+
+    .detail-block-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin: 0 0 4px 0;
+    }
+
+    .detail-block p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .booking-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .booking-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+      padding: 4px 10px;
+      background: var(--brand-soft);
+      border: 1px solid #bce3ec;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .booking-link:hover {
+      background: #d0ecf2;
+      color: var(--brand-hover);
+    }
+
+    .booking-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .verify-note {
+      display: block;
+      margin-top: var(--space-2);
+      font-size: 0.775rem;
+      color: var(--muted);
+    }
+
+    /* Card Selection Footer */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-secondary);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary-pick {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: #ffffff;
+    }
+
+    .btn-primary-pick:hover {
+      background: var(--brand-soft);
+    }
+
+    .btn-primary-pick.is-selected {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .btn-backup-pick.is-selected {
+      background: #334b61;
+      color: #ffffff;
+      border-color: #334b61;
+    }
+
+    /* Empty Filter State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 var(--space-2) 0;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-4) 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Sticky Weekly Planner Sidebar */
+    .planner-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-5);
+    }
+
+    @media (min-width: 1060px) {
+      .planner-panel {
+        position: sticky;
+        top: var(--space-4);
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+      }
+    }
+
+    .planner-header {
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .planner-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+    }
+
+    .planner-desc {
+      font-size: 0.825rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Live Balance Check */
+    .balance-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .balance-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    .balance-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: var(--space-2);
+    }
+
+    .bar-seg-relax {
+      background: #10b981;
+      transition: width 0.25s ease;
+    }
+
+    .bar-seg-medium {
+      background: #3b82f6;
+      transition: width 0.25s ease;
+    }
+
+    .bar-seg-active {
+      background: #f97316;
+      transition: width 0.25s ease;
+    }
+
+    .balance-counts {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .count-relax { color: var(--relax-ink); }
+    .count-medium { color: var(--medium-ink); }
+    .count-active { color: var(--active-ink); }
+
+    .balance-feedback {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Port Slots in Weekly Plan */
+    .plan-ports-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .plan-port-slot {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      background: #ffffff;
+    }
+
+    .slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .slot-port-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot-port-hours {
+      font-size: 0.725rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .slot-select-group {
+      margin-bottom: var(--space-2);
+    }
+
+    .slot-select-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .slot-label {
+      display: block;
+      font-size: 0.725rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .slot-select {
+      width: 100%;
+      font: inherit;
+      font-size: 0.8125rem;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .slot-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .slot-buffer-hint {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--buffer-ink);
+      font-weight: 600;
+    }
+
+    /* Checklist Export Area */
+    .checklist-section {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-4);
+    }
+
+    .checklist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .btn-action-main {
+      flex: 1 1 auto;
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--brand-ink);
+    }
+
+    .checklist-preview-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: var(--space-1);
+    }
+
+    .checklist-textarea {
+      width: 100%;
+      min-height: 210px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    /* Expandable Detail Toggles & Panels */
+    .expand-toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .btn-expand-toggle {
+      font: inherit;
+      font-size: 0.825rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-expand-toggle:hover {
+      background: #ffffff;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .btn-expand-toggle[aria-expanded="true"] {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-hover);
+    }
+
+    .btn-expand-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .expand-chevron {
+      font-size: 0.7rem;
+      transition: transform 0.18s ease;
+      display: inline-block;
+    }
+
+    .btn-expand-toggle[aria-expanded="true"] .expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    .expandable-panel[hidden] {
+      display: none !important;
+    }
+
+    .checklist-textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Packing List & What Not to Bring Section */
+    .packing-section {
+      margin-top: var(--space-2);
+    }
+
+    @media (min-width: 1060px) {
+      .packing-section {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .packing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .packing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-5);
+    }
+
+    .guide-card-pack {
+      border-top: 4px solid var(--brand);
+    }
+
+    .guide-card-leave {
+      border-top: 4px solid #b45309;
+    }
+
+    .guide-card-header {
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: var(--ink);
+    }
+
+    .guide-card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .guide-category {
+      margin-bottom: var(--space-4);
+    }
+
+    .guide-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-category-title {
+      font-size: 0.775rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    .guide-card-leave .guide-category-title {
+      color: #92400e;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .guide-list li {
+      margin-bottom: 6px;
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Individual Family Member Packing Checklists & What Not to Bring */
+    .member-packing-wrap {
+      margin-bottom: var(--space-6);
+    }
+
+    .member-section-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-5);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .member-section-heading h2 {
+      margin: 0 0 3px 0;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .member-section-heading p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .member-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: stretch;
+    }
+
+    @media (min-width: 840px) {
+      .member-grid {
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      }
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .member-card-head {
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .member-card-title {
+      margin: 0 0 4px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .member-card-sub {
+      margin: 0;
+      font-size: 0.835rem;
+      color: var(--muted);
+    }
+
+    .member-subhead {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    .member-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .member-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.865rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .member-check-item:hover {
+      border-color: var(--brand);
+      background: #ffffff;
+    }
+
+    .member-check-input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .member-check-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .member-check-item.is-checked {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+
+    .member-check-item.is-checked .member-check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .member-dont-panel {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .member-dont-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    .member-dont-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    .member-dont-list li {
+      margin-bottom: 6px;
+    }
+
+    .member-dont-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Editable Packing List Controls */
+    .editable-pack-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editable-pack-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.865rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .editable-pack-row:hover {
+      border-color: var(--brand);
+      background: #ffffff;
+    }
+
+    .editable-pack-row.is-checked {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+
+    .editable-pack-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .editable-pack-text-only {
+      flex: 1 1 auto;
+      min-width: 0;
+      color: var(--ink);
+    }
+
+    .editable-pack-row.is-checked .member-check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .pack-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-pack-mini {
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-pack-mini:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .btn-pack-mini.btn-pack-remove:hover {
+      border-color: #dc2626;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .btn-pack-mini:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .pack-inline-edit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .pack-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .pack-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--brand);
+    }
+
+    .pack-add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pack-category-select {
+      font: inherit;
+      font-size: 0.83rem;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      flex: 1 1 190px;
+    }
+
+    .pack-category-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .pack-empty-state {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 0.825rem;
+    }
+
+    .guide-card-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Pre-Cruise Preparation Tasks Section */
+    .prep-section {
+      margin-top: var(--space-2);
+    }
+
+    @media (min-width: 1060px) {
+      .prep-section {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .prep-section-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-5);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-4);
+    }
+
+    .prep-section-bar h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prep-section-bar p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .prep-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .prep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-5);
+    }
+
+    .prep-timeframe {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid #bce3ec;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: var(--space-2);
+    }
+
+    .prep-card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-3) 0;
+      color: var(--ink);
+    }
+
+    .prep-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .prep-list li {
+      margin-bottom: 8px;
+    }
+
+    .prep-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Dedicated Print / Save-as-PDF Sheet */
+    .print-plan-sheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 0.55in;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #102437 !important;
+        font-size: 10.5pt;
+      }
+
+      .app-header,
+      .mobile-tabs-bar,
+      .main-container {
+        display: none !important;
+      }
+
+      .print-plan-sheet {
+        display: block !important;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #0c6b82;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-header h1 {
+        margin: 0 0 4px 0;
+        font-size: 18pt;
+        color: #0b2942;
+      }
+
+      .print-header p {
+        margin: 0;
+        font-size: 10pt;
+        color: #334b61;
+      }
+
+      .print-balance-strip {
+        background: #f4f7f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-bottom: 14px;
+        font-size: 9.5pt;
+        font-weight: 600;
+      }
+
+      .print-port-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-port-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      .print-port-heading strong {
+        font-size: 11pt;
+        color: #0b2942;
+      }
+
+      .print-port-heading span {
+        font-size: 9pt;
+        color: #475569;
+      }
+
+      .print-pick-line {
+        margin: 4px 0;
+        font-size: 9.5pt;
+      }
+
+      .print-pick-meta {
+        margin: 2px 0 6px 14px;
+        font-size: 8.75pt;
+        color: #334b61;
+      }
+
+      .print-reminders {
+        margin-top: 14px;
+        border-top: 2px solid #0c6b82;
+        padding-top: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-reminders h2 {
+        font-size: 12pt;
+        margin: 0 0 6px 0;
+        color: #0b2942;
+      }
+
+      .print-reminders ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 9pt;
+        line-height: 1.45;
+      }
+
+      .print-reminders li {
+        margin-bottom: 4px;
+      }
+
+      .print-lists-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .print-list-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-list-box h2 {
+        font-size: 11pt;
+        margin: 0 0 6px 0;
+        color: #0b2942;
+      }
+
+      .print-list-box ul {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 8.75pt;
+        line-height: 1.4;
+      }
+
+      .print-list-box li {
+        margin-bottom: 4px;
+      }
+
+      .print-members-heading {
+        font-size: 12.5pt;
+        color: #0b2942;
+        border-top: 2px solid #0c6b82;
+        padding-top: 10px;
+        margin: 16px 0 8px 0;
+      }
+
+      .print-members-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .print-member-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 9px 11px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-member-box h3 {
+        font-size: 10.5pt;
+        margin: 0 0 4px 0;
+        color: #0b2942;
+      }
+
+      .print-member-box h4 {
+        font-size: 8.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin: 6px 0 3px 0;
+        color: #334b61;
+      }
+
+      .print-member-box h4.dont-h4 {
+        color: #92400e;
+      }
+
+      .print-member-box ul {
+        margin: 0;
+        padding-left: 15px;
+        font-size: 8.25pt;
+        line-height: 1.38;
+      }
+
+      .print-member-box li {
+        margin-bottom: 3px;
+      }
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <p class="header-eyebrow">Celebrity Cruises · Dec 12–22 · Roundtrip Fort Lauderdale</p>
+      <h1 class="header-title">Cruise Excursion Planner</h1>
+      <p class="header-subtitle">
+        Handpicked shore days across 5 Caribbean ports—designed for easygoing travel, calm turquoise water, relaxed family vibes, smart independent options, and plenty of buffer time back to the ship.
+      </p>
+      <div class="traveler-pills" aria-label="Traveler profile summary">
+        <span class="traveler-pill">Family of 4 · Two Water-Loving Daughters</span>
+        <span class="traveler-pill">Smooth Rides &amp; Dramamine Tips</span>
+        <span class="traveler-pill">Relaxed Family Vibe (No Party Scenes)</span>
+        <span class="traveler-pill">Unhurried Return-to-Ship Buffers</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs-bar" aria-label="Mobile view switcher">
+    <button type="button" id="tab-browse" class="mobile-tab-btn active" aria-pressed="true">
+      Browse Excursions
+    </button>
+    <button type="button" id="tab-plan" class="mobile-tab-btn" aria-pressed="false">
+      My Weekly Plan
+    </button>
+    <button type="button" id="tab-prep" class="mobile-tab-btn" aria-pressed="false">
+      Pre-Cruise Prep
+    </button>
+    <button type="button" id="tab-packing" class="mobile-tab-btn" aria-pressed="false">
+      Packing Lists
+    </button>
+  </nav>
+
+  <main class="main-container">
+    <!-- Left Column: Filters + Excursion Cards -->
+    <section id="browse-section" aria-label="Excursion Explorer">
+      <div class="filters-card">
+        <div class="filter-group">
+          <span class="filter-label">Filter by Port</span>
+          <div class="filter-row" id="port-filters" role="group" aria-label="Filter by port">
+            <button type="button" class="filter-chip active" data-port="ALL">All Ports</button>
+            <button type="button" class="filter-chip" data-port="tortola">Dec 15 · Tortola</button>
+            <button type="button" class="filter-chip" data-port="antigua">Dec 16 · Antigua</button>
+            <button type="button" class="filter-chip" data-port="barbados">Dec 17 · Barbados</button>
+            <button type="button" class="filter-chip" data-port="stlucia">Dec 18 · St. Lucia</button>
+            <button type="button" class="filter-chip" data-port="stkitts">Dec 19 · St. Kitts &amp; Nevis</button>
+          </div>
+        </div>
+
+        <div class="filter-dual-grid">
+          <div class="filter-group">
+            <span class="filter-label">Energy Level</span>
+            <div class="filter-row" id="energy-filters" role="group" aria-label="Filter by energy level">
+              <button type="button" class="filter-chip active" data-energy="ALL">All</button>
+              <button type="button" class="filter-chip" data-energy="Relaxing">Relaxing</button>
+              <button type="button" class="filter-chip" data-energy="Medium">Medium</button>
+              <button type="button" class="filter-chip" data-energy="Active">Active</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Booking Type</span>
+            <div class="filter-row" id="booking-filters" role="group" aria-label="Filter by booking type">
+              <button type="button" class="filter-chip active" data-booking="ALL">All</button>
+              <button type="button" class="filter-chip" data-booking="Independent/Taxi">Independent/Taxi</button>
+              <button type="button" class="filter-chip" data-booking="Cruise Line/Guided">Cruise Line/Guided</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cards-container" class="cards-stack"></div>
+    </section>
+
+    <!-- Right Column: My Weekly Plan Builder -->
+    <aside id="plan-section" class="planner-panel view-hidden-mobile" aria-label="My Weekly Plan Builder">
+      <div class="planner-header">
+        <h2 class="planner-title">My Weekly Plan</h2>
+        <p class="planner-desc">Select 1 Primary pick and 1 Backup per port to check your energy balance and generate your port-day checklist.</p>
+      </div>
+
+      <div class="balance-box" aria-live="polite">
+        <h3 class="balance-title">Live Pace &amp; Energy Balance (Primary Picks)</h3>
+        <div class="balance-bar" role="presentation">
+          <div id="bar-relax" class="bar-seg-relax" style="width: 0%"></div>
+          <div id="bar-medium" class="bar-seg-medium" style="width: 0%"></div>
+          <div id="bar-active" class="bar-seg-active" style="width: 0%"></div>
+        </div>
+        <div class="balance-counts">
+          <span class="count-relax">Relaxing: <strong id="count-relax">0</strong></span>
+          <span class="count-medium">Medium: <strong id="count-medium">0</strong></span>
+          <span class="count-active">Active: <strong id="count-active">0</strong></span>
+        </div>
+        <p id="balance-message" class="balance-feedback">
+          No primary excursions selected yet. Choose options from the cards or dropdowns below to build your 5-port plan.
+        </p>
+      </div>
+
+      <div id="plan-slots" class="plan-ports-list"></div>
+
+      <div class="checklist-section">
+        <div class="checklist-actions">
+          <button type="button" id="copy-checklist-btn" class="btn btn-action-main">
+            Copy Summary Checklist
+          </button>
+          <button type="button" id="print-plan-btn" class="btn">
+            Print / Save as PDF
+          </button>
+          <button type="button" id="clear-plan-btn" class="btn">
+            Reset Plan
+          </button>
+        </div>
+        <label for="checklist-output" class="checklist-preview-label">
+          Summary Checklist &amp; Dramamine / Buffer Prep
+        </label>
+        <textarea id="checklist-output" class="checklist-textarea" readonly></textarea>
+      </div>
+    </aside>
+
+    <!-- Full-Width Section (Desktop) / Dedicated Tab (Mobile): Pre-Cruise Preparation Tasks -->
+    <section id="prep-section" class="prep-section view-hidden-mobile" aria-label="Pre-Cruise Preparation Tasks">
+      <div class="prep-section-bar">
+        <h2>Pre-Cruise Preparation Tasks</h2>
+        <p>Step-by-step countdown milestones for your Dec 12–22 Celebrity Cruises sailing out of Fort Lauderdale.</p>
+      </div>
+
+      <div class="prep-grid">
+        <article class="prep-card">
+          <span class="prep-timeframe">60–90+ Days Before Sailing</span>
+          <h3 class="prep-card-title">Passports, Flights &amp; Priority Shore Bookings</h3>
+          <ul class="prep-list">
+            <li><strong>Check all four passports:</strong> Verify expiration dates extend well past your Dec 22 return (passports are required for British Virgin Islands ferries like The Baths and speed up Port Everglades customs).</li>
+            <li><strong>Reserve limited-capacity excursions early:</strong> Lock in private or high-demand tours before ship-day slots fill—especially <strong>Sandy Hoofs&rsquo; morning 2-hour private beach ride</strong> in St. Lucia (submit accurate rider weights at booking; 220 lb limit), <strong>Stingray City Antigua&rsquo;s 9:00 AM slot</strong>, or <strong>St. Kitts Scenic Railway</strong>.</li>
+            <li><strong>Plan a Dec 11 arrival in Fort Lauderdale:</strong> Flying or driving in a day early removes winter travel-delay stress before embarkation morning.</li>
+            <li><strong>Review Cruise Planner &amp; travel protection:</strong> Check pre-cruise pricing in Celebrity Cruise Planner for Wi-Fi, specialty dining, or pre-paid gratuities, and confirm family travel insurance.</li>
+          </ul>
+        </article>
+
+        <article class="prep-card">
+          <span class="prep-timeframe">45 Days Out (~Oct 28)</span>
+          <h3 class="prep-card-title">Celebrity Online Check-In &amp; Xpress Pass</h3>
+          <ul class="prep-list">
+            <li><strong>Check in right at 45 days prior:</strong> Open the <strong>Celebrity Cruises App</strong> or Guest Account online when check-in launches 45 days before Dec 12 to claim your preferred <strong>Port Everglades arrival window</strong> (web check-in closes 3 days out; app check-in stays open until sailing morning).</li>
+            <li><strong>Scan passports &amp; upload security headshots:</strong> One adult can check in the whole family on the reservation—uploading clear, hat-free, glasses-free photos at home skips the terminal photo line.</li>
+            <li><strong>Set up your onboard expense account:</strong> Link a no-foreign-transaction-fee credit card to cover cashless onboard SeaPass spending for the group.</li>
+            <li><strong>Save your Xpress Boarding Passes offline:</strong> Add Xpress Passes to Apple Wallet and save phone screenshots so spotty terminal Wi-Fi never slows you down.</li>
+          </ul>
+        </article>
+
+        <article class="prep-card">
+          <span class="prep-timeframe">2–3 Weeks Before Sailing</span>
+          <h3 class="prep-card-title">Luggage Tags, Taxi Cash &amp; Gear Fit-Test</h3>
+          <ul class="prep-list">
+            <li><strong>Print Electronic Luggage Tags:</strong> Download and print your personalized Celebrity luggage tags from <em>View Your Documents</em> in your Guest Account (keep them flat in a travel folder and wait until Dec 12 morning to attach them after any flights).</li>
+            <li><strong>Withdraw small USD bills for port days:</strong> Visit your bank for crisp <strong>$1, $5, $10, and $20 bills</strong> to cover regulated island safari taxis, beach chair/umbrella rentals, and luggage porters.</li>
+            <li><strong>Stock prescriptions &amp; motion-comfort kit:</strong> Refill regular medications and pick up less-drowsy and kids&rsquo; Dramamine, ginger chews, Sea-Bands, and mineral reef-safe sunscreen.</li>
+            <li><strong>Test-fit snorkel masks &amp; excursion shoes:</strong> Have everyone try on snorkel masks, grippy water shoes, and closed-toe horseback sneakers at home so nothing pinches or leaks ashore.</li>
+          </ul>
+        </article>
+
+        <article class="prep-card">
+          <span class="prep-timeframe">24–72 Hours Out &amp; Embarkation Morning (Dec 11–12)</span>
+          <h3 class="prep-card-title">Health Check, Muster 2.0 &amp; Carry-On Prep</h3>
+          <ul class="prep-list">
+            <li><strong>Complete the App Health Questionnaire:</strong> Answer the brief pre-boarding health questions in the Celebrity Cruises App once they unlock 24 hours before sailing.</li>
+            <li><strong>Watch Muster 2.0 on embarkation morning:</strong> Complete the digital safety video and horn-signal check in the Celebrity app before or right as you board, then stop by your assigned muster station to get scanned in minutes.</li>
+            <li><strong>Lock a Ship-Time watch &amp; prep Airplane Mode:</strong> Turn off automatic time-zone switching on your shore-day watch/phone so it stays on Ship Time, and switch phones to Airplane Mode as you sail away to prevent maritime roaming fees.</li>
+            <li><strong>Attach tags &amp; keep essentials in your carry-on:</strong> Fold and attach Celebrity luggage tags before heading to Port Everglades, keeping <strong>passports, Xpress Passes, Dramamine/meds, valuables, and Day-1 swimsuits</strong> in your carry-on (checked bags can take 2–6 hours to reach your cabin).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Full-Width Bottom Section (Desktop) / Dedicated Tab (Mobile): Packing List & What Not to Bring -->
+    <section id="packing-section" class="packing-section view-hidden-mobile" aria-label="Packing List and What Not to Bring">
+      <div class="member-packing-wrap">
+        <div class="member-section-bar">
+          <div class="member-section-heading">
+            <h2>Individual Family Member Packing Checklists</h2>
+            <p>Check off, add, edit, or remove personal items as each person packs, and review tailored &ldquo;What Not to Bring&rdquo; reminders for every suitcase.</p>
+          </div>
+          <div class="member-controls-row">
+            <div class="filter-row" id="member-filters" role="group" aria-label="Filter packing list by family member">
+              <button type="button" class="filter-chip active" data-member="ALL">All Family Members</button>
+              <button type="button" class="filter-chip" data-member="adult1">Adult 1</button>
+              <button type="button" class="filter-chip" data-member="adult2">Adult 2</button>
+              <button type="button" class="filter-chip" data-member="olderDaughter">Older Daughter</button>
+              <button type="button" class="filter-chip" data-member="youngerDaughter">Younger Daughter</button>
+            </div>
+            <button type="button" id="reset-member-checks-btn" class="btn">Reset Checkmarks</button>
+          </div>
+        </div>
+
+        <div id="member-cards-container" class="member-grid"></div>
+      </div>
+
+      <div class="packing-grid">
+        <article id="shared-packing-card" class="guide-card guide-card-pack"></article>
+
+        <article class="guide-card guide-card-leave">
+          <div class="guide-card-header">
+            <h2 class="guide-card-title">What Not to Bring</h2>
+            <p class="guide-card-subtitle">Items banned by Caribbean island laws, confiscated at Celebrity security, or best left at home.</p>
+          </div>
+
+          <div class="guide-category">
+            <h3 class="guide-category-title">Illegal in Your Ports of Call</h3>
+            <ul class="guide-list">
+              <li><strong>Camouflage clothing, hats, swimsuits, or bags:</strong> Strictly illegal for civilians—including kids—in <strong>Antigua, Barbados, St. Lucia, and St. Kitts &amp; Nevis</strong> (reserved for island defense forces; can result in fines or confiscation).</li>
+              <li><strong>CBD gummies/oils, THC vapes, or medical cannabis:</strong> Prohibited by Celebrity Cruises and illegal across all Caribbean ports of call, even with a prescription from home.</li>
+              <li><strong>Drones for port or ship use:</strong> Banned onboard and inside port zones by Celebrity, and subject to strict local customs/aviation permits ashore.</li>
+            </ul>
+          </div>
+
+          <div class="guide-category">
+            <h3 class="guide-category-title">Confiscated at Celebrity Cruises Embarkation</h3>
+            <ul class="guide-list">
+              <li><strong>Surge protectors, multi-plug AC power strips &amp; extension cords:</strong> Confiscated at terminal screening due to shipboard fire-safety rules (pack USB-only hubs instead).</li>
+              <li><strong>Travel clothes irons, garment steamers, kettles &amp; coffee makers:</strong> Heating-element appliances are held by security (hair dryers, flat irons, and curling irons <em>are</em> permitted).</li>
+              <li><strong>Candles, incense &amp; open flames:</strong> Prohibited onboard; bring battery-operated LED tea lights if you want a cabin nightlight.</li>
+              <li><strong>Unpermitted liquor/beer, blades over 4&Prime; &amp; toy weapons:</strong> Hard liquor, beer, self-defense sprays, dive knives, and realistic toy guns are confiscated at boarding.</li>
+            </ul>
+          </div>
+
+          <div class="guide-category">
+            <h3 class="guide-category-title">Best Left Off Your Shore Daypack</h3>
+            <ul class="guide-list">
+              <li><strong>Oxybenzone / octinoxate chemical sunscreens:</strong> Harmful to shallow coral reefs and marine parks; swap for mineral sunscreen before packing.</li>
+              <li><strong>Flip-flops-only on horseback day (St. Lucia):</strong> Sandy Hoofs cannot allow riders to mount in sandals, Crocs, or open-toe shoes.</li>
+              <li><strong>Flashy jewelry, $50/$100 bills &amp; Bluetooth speakers:</strong> Leave valuables in the cabin safe, stick to small bills for taxis, and keep quiet family beaches peaceful.</li>
+              <li><strong>Swimwear without a cover-up in town:</strong> Walking through streets or markets in just a bathing suit is frowned upon (and fined in several islands) away from the sand.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section id="print-plan-sheet" class="print-plan-sheet" aria-hidden="true"></section>
+
+  <script>
+    const PORTS = [
+      {
+        id: 'tortola',
+        date: 'Dec 15',
+        name: 'Tortola, B.V.I.',
+        shipHours: '8:00 AM – 6:00 PM',
+        pierNote: 'Cyril B. Romney Tortola Pier Park (Road Town)'
+      },
+      {
+        id: 'antigua',
+        date: 'Dec 16',
+        name: 'St. Johns, Antigua',
+        shipHours: '7:00 AM – 4:00 PM',
+        pierNote: 'Heritage Quay / Redcliffe Quay (Early 4:00 PM Departure)'
+      },
+      {
+        id: 'barbados',
+        date: 'Dec 17',
+        name: 'Bridgetown, Barbados',
+        shipHours: '9:30 AM – 5:00 PM',
+        pierNote: 'Deep Water Harbour Cruise Terminal'
+      },
+      {
+        id: 'stlucia',
+        date: 'Dec 18',
+        name: 'Castries, St. Lucia',
+        shipHours: '8:00 AM – 6:00 PM',
+        pierNote: 'Pointe Seraphine / La Place Carenage'
+      },
+      {
+        id: 'stkitts',
+        date: 'Dec 19',
+        name: 'Basseterre, St. Kitts & Nevis',
+        shipHours: '8:00 AM – 5:00 PM',
+        pierNote: 'Port Zante Cruise Terminal'
+      }
+    ];
+
+    const EXCURSIONS = [
+      // PORT 1: TORTOLA (DEC 15)
+      {
+        id: 'tortola-smugglers',
+        portId: 'tortola',
+        title: "Smuggler's Cove Secluded Beach & Reef Snorkel",
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_BVI.JPG?width=800',
+        imageCaption: 'British Virgin Islands Shallow Reef Snorkel',
+        dontMiss: true,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.5/5',
+        ratingSource: 'Traveler & BVI Beach Guide avg',
+        backBy: '4:15 PM',
+        familyFit: 'A peaceful, tucked-away West End cove with a totally laid-back vibe—wonderful for snorkeling right off the beach over shallow coral reefs with views of Jost Van Dyke. Easy on the budget too, with shared safari taxis around $15 per person each way.',
+        bookingInstructions: 'Take an official BVI safari/van taxi at Road Town Pier Park (~$15 pp each way for 4) or pre-book round-trip transfer via Yo Yo Mr. Taxi. Crucial: Pre-arrange a fixed pickup time (e.g., 3:30 PM) with your driver, as there is no taxi rank at the cove. Verify cash fare, chair rental availability, and cancellation terms if pre-booking.',
+        links: [
+          { label: 'Smuggler’s Cove Taxi & Guide', url: 'https://www.vislandguide.com/beach/smugglers-cove' },
+          { label: 'Yo Yo Mr. Taxi Round-Trip Transfer', url: 'https://yoyomrtaxi.com/smugglers-cove-beach-transfer.html' }
+        ],
+        risksAndMotion: 'Transit: ~30 min (8.6 miles) each way along the flatter south-coast road, ending on a bumpy 1.3 km unpaved dirt lane. Motion sickness: Mild-to-moderate road sway—take Dramamine 45 min before disembarking. Water/Amenities: Sheltered, typically glass-calm bay; no lifeguards or permanent public restrooms (portable toilets & 2 small snack bars only—pack water, reef shoes, and your own snorkel masks).'
+      },
+      {
+        id: 'tortola-longbay',
+        portId: 'tortola',
+        title: 'Long Bay Beach (West End) Shoreline Walk & Calm Swim',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg?width=800',
+        imageCaption: 'Quiet White-Sand Bay · Tortola, B.V.I.',
+        dontMiss: false,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.6/5',
+        ratingSource: 'Google Reviews (445+ ratings)',
+        backBy: '4:15 PM',
+        familyFit: 'A mile-long ribbon of soft white sand on Tortola’s quieter West End—far removed from crowded beach bars, with plenty of room for beachcombing, easy family swimming, and an unhurried seaside lunch.',
+        bookingInstructions: 'Hail a regulated taxi at Tortola Pier Park (~$14–$15 pp each way for groups of 3+) or browse Tortola beach transfers on Viator. Confirm return pickup time with your driver before they leave and verify current resort day-access or restaurant rules in advance.',
+        links: [
+          { label: 'Tortola Cruise Port & Taxi Guide', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' },
+          { label: 'Browse Tortola Transfers on Viator', url: 'https://www.viator.com/Tortola/d50314' }
+        ],
+        risksAndMotion: 'Transit: ~25–30 min each way along coastal Route 1 (less steep than crossing the central mountain ridge). Motion sickness: Low-to-moderate car motion; Dramamine 30–45 min pre-ride keeps everyone comfortable. Water notes: Watch for occasional winter north-swell shorebreak and scattered coral pebbles at the waterline.'
+      },
+      {
+        id: 'tortola-canebrewers',
+        portId: 'tortola',
+        title: 'Brewers Bay & Cane Garden Bay North-Shore Beach Day',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cane_Garden_Bay,_Tortola.JPG?width=800',
+        imageCaption: 'Cane Garden Bay · Tortola North Shore',
+        dontMiss: false,
+        energy: 'Medium',
+        bookingType: 'Independent/Taxi',
+        rating: '4.7/5',
+        ratingSource: 'Google & TripExpert #2 BVI Spot',
+        backBy: '4:15 PM',
+        familyFit: 'A classic palm-lined bay with gentle, welcoming water. Head to neighboring Brewers Bay for uncrowded snorkeling away from multi-ship crowds, or settle along the quiet family end of Cane Garden Bay ($10–$16 pp safari taxi).',
+        bookingInstructions: 'Board a regulated open-air safari taxi right inside Tortola Pier Park ($10–$16 pp each way, cash USD) or book a guided beach break via Celebrity Cruise Planner / Viator. Verify live ship count, chair rental rates, and return taxi timing.',
+        links: [
+          { label: 'Tortola Port & Safari Taxi Info', url: 'https://www.smartcruiser.com/cruise-ports/tortola/' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~20–30 min each way OVER steep, narrow, hairpin mountain roads with dramatic switchbacks. Motion sickness ALERT: High road-curve trigger—take Dramamine 45–60 min before leaving the ship and sit near the front of the safari bus. Water notes: Calm in gentle trade winds, though winter north swells can occasionally stir surf.'
+      },
+      {
+        id: 'tortola-baths',
+        portId: 'tortola',
+        title: 'The Baths at Virgin Gorda Boulder Trail & Grotto Swim',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Baths_-_Virgin_Gorda.jpg?width=800',
+        imageCaption: 'The Baths Granite Sea Caves · Virgin Gorda',
+        dontMiss: true,
+        energy: 'Active',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.5/5',
+        ratingSource: 'Viator Verified Reviews (117+)',
+        backBy: '4:30 PM',
+        familyFit: 'An unforgettable bucket-list adventure for the whole family: wading, climbing wooden ladders, and swimming through sunlit granite sea caves out to Devil’s Bay. Pure natural wonder without a party scene in sight.',
+        bookingInstructions: 'Book directly through Celebrity Cruises Shore Excursions (Cruise Planner) for guaranteed ship-wait protection on the inter-island ferry, or compare small-group Virgin Gorda tours on Viator. Verify minimum age, footwear rules, and cancellation cutoffs.',
+        links: [
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'The Baths Tours on Viator', url: 'https://www.viator.com/British-Virgin-Islands-attractions/The-Baths/d809-a1914' }
+        ],
+        risksAndMotion: 'Transit: 30–40 min ferry across Sir Francis Drake Channel + 10 min open-air bus to trailhead. Motion sickness ALERT: Channel crossing can have moderate boat chop—dose Dramamine 60 min prior and choose mid-ship lower-deck outdoor seating. Water/Trail notes: Uneven boulders, tight cave squeezes, and seasonal swell flags—wear grippy water shoes.'
+      },
+
+      // PORT 2: ST. JOHNS, ANTIGUA (DEC 16)
+      {
+        id: 'antigua-valleychurch',
+        portId: 'antigua',
+        title: 'Valley Church Beach Calm Turquoise Bay',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Eden_Beach,_Hawksbill_Bay,_Antigua.jpg?width=800',
+        imageCaption: 'Calm West-Coast Turquoise Waters · Antigua',
+        dontMiss: true,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.6/5',
+        ratingSource: 'Google & Traveler Reviews',
+        backBy: '2:15 PM',
+        familyFit: 'A sheltered west-coast cove in Lignum Vitae Bay loved for its calm, milky-turquoise water—heavenly for floating, swimming together, and enjoying a casual lunch at The Nest with no loud club scene.',
+        bookingInstructions: 'Take a government-regulated taxi at Heritage Quay (~$25–$40 per family van each way; split or private) or pre-book via Antigua Sea Port Taxi / Viator beach shuttle. Confirm exact pickup for 1:30 PM due to early 4:00 PM ship departure.',
+        links: [
+          { label: 'Valley Church Beach Guide', url: 'https://bestantigua.com/attractions/valley-church-beach' },
+          { label: 'Antigua Sea Port Taxi Service', url: 'https://antiguataxiandtours.com/antigua-sea-port-taxi-service-ride-with-antigua-taxi-and-tours/' }
+        ],
+        risksAndMotion: 'Transit: ~25–30 min each way along rolling coastal roads. Motion sickness: Mild road curves; take Dramamine 30–45 min ahead if sensitive to stop-and-go town traffic through St. John’s. Water notes: Very calm leeward bay, visibility is milky-blue rather than reef-clear; gentle drop-off near shore.'
+      },
+      {
+        id: 'antigua-dickenson',
+        portId: 'antigua',
+        title: 'Dickenson Bay (Dickinson Bay) Easy Short-Hop Beach Morning',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dickinson_bay_beach_antigua.jpg?width=800',
+        imageCaption: 'Dickenson Bay Shoreline · Antigua',
+        dontMiss: false,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.5/5',
+        ratingSource: 'Viator & Tripadvisor (197 reviews)',
+        backBy: '2:30 PM',
+        familyFit: 'The quickest, easiest beach hop for Antigua’s early 7:00 AM–4:00 PM port day: powdery white sand, gentle turquoise water, and peaceful stretches away from jet-ski zones if you stroll slightly north.',
+        bookingInstructions: 'Grab a quick regulated port taxi outside Heritage Quay (~$12–$16 per van one-way, 10 min) or reserve a guided beach transfer with chairs on GetYourGuide / Viator. Verify lounger pricing and cancellation policy.',
+        links: [
+          { label: 'Dickenson Bay on GetYourGuide', url: 'https://www.getyourguide.com/dickenson-bay-l160752/' },
+          { label: 'Dickenson Bay Transfer on Viator', url: 'https://www.viator.com/tours/Antigua/Shoreline-excursions/d22046-207704P4' }
+        ],
+        risksAndMotion: 'Transit: Only ~10–15 min each way on mostly flat roads—an easy, low-stress ride for anyone prone to motion sickness (minimal or no Dramamine needed). Water notes: Calm sheltered water; stay inside swim buoys away from watersport boats.'
+      },
+      {
+        id: 'antigua-stingray',
+        portId: 'antigua',
+        title: 'Stingray City Antigua Shallow Sandbar & Reef Snorkel',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Southern_stingray_with_fish.jpg?width=800',
+        imageCaption: 'Southern Stingray Shallow Sandbar Encounter',
+        dontMiss: true,
+        energy: 'Medium',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.8/5',
+        ratingSource: 'Viator & GetYourGuide (280+ reviews)',
+        backBy: '2:15 PM',
+        familyFit: 'A memorable open-water wildlife experience (no cages or pens) out on a shallow offshore sandbar (~4.5 ft) where everyone can float, snorkel, and feed gentle Southern stingrays with life vests provided. Book the 9:00 AM slot for an early return.',
+        bookingInstructions: 'Book the morning 9:00 AM departure via GetYourGuide, Viator (round-trip port pickup included), or Celebrity Cruises Shore Excursions. Verify child height/swimming comfort rules, live 9:00 AM slot availability, and 24-hour cancellation terms.',
+        links: [
+          { label: 'Stingray City w/ Transfer (GetYourGuide)', url: 'https://www.getyourguide.com/stingray-city-antigua-l227961/' },
+          { label: 'Stingray City Tour on Viator', url: 'https://www.viator.com/tours/St-Johns/3-Hour-tour-Stingray-City/d22047-8220P11' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~30–40 min van across island to Seatons + short 8–10 min calm reef-protected skiff ride. Motion sickness: Mild road hills + brief flat-lagoon boat ride; take Dramamine 45 min before pickup. Water notes: ~4.5 ft sandbar depth (younger kids float comfortably with complimentary vests; shuffle feet as guides show you).'
+      },
+      {
+        id: 'antigua-dockyard',
+        portId: 'antigua',
+        title: "Nelson's Dockyard (UNESCO) & Shirley Heights Scenic History",
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelson%27s_Dockyard.jpg?width=800',
+        imageCaption: 'Nelson’s Dockyard · English Harbour, Antigua',
+        dontMiss: false,
+        energy: 'Active',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.8/5',
+        ratingSource: 'Viator #1 Antigua Landmark',
+        backBy: '2:15 PM',
+        familyFit: 'A fascinating step back in time for curious explorers: wander 18th-century stone sail lofts, cannons at Fort Berkeley, the Admiral’s museum, and sweeping harbor views at Shirley Heights during peaceful daytime hours.',
+        bookingInstructions: 'Book a morning half-day heritage tour via Celebrity Cruises or a private/small-group morning tour on Viator so you return well before the 4:00 PM sailing. Verify National Park admission inclusion and cancellation terms.',
+        links: [
+          { label: 'Antigua Heritage Tours on Viator', url: 'https://www.viator.com/Antigua/d22046' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~40 min each way across Antigua with winding hill climbs up to Shirley Heights lookout. Motion sickness: Moderate winding roads—take Dramamine 45 min prior to tour departure. Walking notes: Warm cobblestones and optional short nature walk to Fort Berkeley; pack sun hats and water.'
+      },
+
+      // PORT 3: BRIDGETOWN, BARBADOS (DEC 17)
+      {
+        id: 'barbados-carlisle-beach',
+        portId: 'barbados',
+        title: 'Carlisle Bay (Pebbles & Brownes Beach) Calm DIY Beach Day',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Carlisle_Bay,_Barbados.jpg?width=800',
+        imageCaption: 'Carlisle Bay Crescent Beach · Barbados',
+        dontMiss: true,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.7/5',
+        ratingSource: 'Google (349) & Tripadvisor (2,783)',
+        backBy: '3:30 PM',
+        familyFit: 'A protected marine-park crescent with silky sand and gentle turquoise water. Skip louder beach clubs by heading to peaceful Pebbles Beach or quiet stretches of Brownes Beach—and it’s only a $5 USD per person taxi ride.',
+        bookingInstructions: 'Follow the green dots out of Bridgetown Cruise Terminal to the official taxi stand ($5 USD pp each way, ~10 min—bring exact $1/$5 bills) or pre-book the Carlisle Bay Shuttle & Lounger pass on GetYourGuide. Confirm USD vs. BBD currency and umbrella availability.',
+        links: [
+          { label: 'Carlisle Bay Shuttle & Lounger (GetYourGuide)', url: 'https://www.getyourguide.com/carlisle-bay-l169790/' },
+          { label: 'Carlisle Bay Guide & Tours (Viator)', url: 'https://www.viator.com/Barbados-attractions/Carlisle-Bay/d30-a13289' }
+        ],
+        risksAndMotion: 'Transit: Minimal—just 10 min flat coastal taxi ride from the ship (virtually zero motion-sickness risk!). Water notes: Sheltered southwest bay; natural tree shade is scarce, so rent an umbrella early and watch for anchored snorkel boats if swimming far offshore.'
+      },
+      {
+        id: 'barbados-carlisle-snorkel',
+        portId: 'barbados',
+        title: 'Carlisle Bay Sea Turtle & Shallow Shipwreck Snorkel (90-Min)',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_1.jpg?width=800',
+        imageCaption: 'Hawksbill Sea Turtle & Reef Snorkel · Barbados',
+        dontMiss: true,
+        energy: 'Medium',
+        bookingType: 'Independent/Taxi',
+        rating: '4.8/5',
+        ratingSource: 'Viator Verified Reviews (1,071)',
+        backBy: '3:30 PM',
+        familyFit: 'A fun, compact 90-minute reef and shipwreck snorkel right inside calm Carlisle Bay—spot shallow sunken shipwrecks like the tugboat Berwyn, tropical fish, and wild sea turtles without an all-day party catamaran.',
+        bookingInstructions: 'Book a short 1.5-to-2-hour morning/midday Turtle & Shipwreck boat tour on Viator or GetYourGuide (pair with a 10-min $5/pp port taxi to Carlisle Bay). Verify swim/vest rules, exact beach meeting point, and 24-hour free cancellation.',
+        links: [
+          { label: 'Carlisle Bay Snorkel Tours (Viator)', url: 'https://www.viator.com/Barbados-attractions/Carlisle-Bay/d30-a13289' },
+          { label: 'Carlisle Bay Boat Cruises (GetYourGuide)', url: 'https://www.getyourguide.com/bridgetown-l345/bridgetown-carlisle-bay-turtle-and-shipwreck-boat-cruise-t137693/' }
+        ],
+        risksAndMotion: 'Transit: 10 min flat taxi + 90 min sheltered harbor boat. Motion sickness: Gentle harbor swell while anchored over wrecks—take Dramamine 45–60 min before boarding so stationary boat rocking stays comfortable. Water notes: Wear bright swim rashguards; wildlife sightings vary naturally.'
+      },
+      {
+        id: 'barbados-harrisons',
+        portId: 'barbados',
+        title: "Harrison's Cave Underground Eco-Tram & Aviary Walk",
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Harrisons_Cave_(6975342587).jpg?width=800',
+        imageCaption: 'Harrison’s Cave Limestone Caverns · Barbados',
+        dontMiss: false,
+        energy: 'Medium',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.5/5',
+        ratingSource: 'Viator Verified Reviews (180)',
+        backBy: '3:15 PM',
+        familyFit: 'A refreshing break from sun and salt water: ride an electric tram deep through glowing limestone caverns, underground waterfalls, and emerald pools, then stroll a shaded gully trail and colorful walk-in bird aviary.',
+        bookingInstructions: 'Book via Viator (with port/Bridgetown pickup) or Celebrity Cruises Shore Excursions to coordinate timed tram entry with the 9:30 AM arrival. Verify child ticket pricing, helmet/tram seating rules, and cancellation terms.',
+        links: [
+          { label: 'Harrison’s Cave Tour on Viator', url: 'https://www.viator.com/tours/Barbados/Harrisons-Cave/d30-322796P7' },
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~30–35 min each way inland into central St. Thomas uplands along curving country lanes. Motion sickness: Moderate inland hills + slow winding underground tram—take Dramamine 45 min before departure. Cave notes: Dripping water from stalactites; wear non-slip sandals/sneakers.'
+      },
+      {
+        id: 'barbados-wildlife',
+        portId: 'barbados',
+        title: 'Barbados Wildlife Reserve (Green Monkeys) & Coastal Swim',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/African_Green_Monkey_from_Barbados_(4449731947).jpg?width=800',
+        imageCaption: 'Barbados Green Monkey · Wildlife Reserve',
+        dontMiss: false,
+        energy: 'Active',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.7/5',
+        ratingSource: 'GetYourGuide & Viator (283 reviews)',
+        backBy: '3:15 PM',
+        familyFit: 'A delight for animal-loving kids and parents alike: stroll shaded mahogany forest paths alongside free-roaming green monkeys, red-footed tortoises, and peacocks, paired with a calm beach swim afterward.',
+        bookingInstructions: 'Because of the shorter 9:30 AM–5:00 PM port window and northern island drive, book a guided half-day tour via GetYourGuide, Viator, or Celebrity Cruises rather than DIY buses. Confirm return arrival by 3:15 PM and check cancellation policies.',
+        links: [
+          { label: 'Wildlife Reserve & Bay Tours (GetYourGuide)', url: 'https://www.getyourguide.com/en-gb/carlisle-bay-l169790/' },
+          { label: 'Barbados Attraction Tours (Viator)', url: 'https://www.viator.com/tours/Barbados/Barbados-Harrisons-Cave-and-Wild-Life-Reserve/d30-46563P13' }
+        ],
+        risksAndMotion: 'Transit: ~40–45 min each way up to St. Peter Parish. Motion sickness: Moderate island road motion—take Dramamine 45 min prior. Safety notes: Keep snacks/loose items tucked away around wild green monkeys and allow buffer for afternoon Bridgetown port traffic.'
+      },
+
+      // PORT 4: CASTRIES, ST. LUCIA (DEC 18)
+      {
+        id: 'stlucia-sandyhoofs',
+        portId: 'stlucia',
+        title: 'Sandy Hoofs Private Beach Horseback Ride & Ocean Wade',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_man_on_a_horse_at_beach.jpg?width=800',
+        imageCaption: 'Shoreline Beach Horseback Riding Experience',
+        dontMiss: true,
+        energy: 'Medium',
+        bookingType: 'Independent/Taxi',
+        rating: '4.9/5',
+        ratingSource: '1,024 Verified Google/Viator/TA Reviews',
+        backBy: '4:00 PM',
+        familyFit: 'A true trip highlight! Enjoy a 100% private 2-hour ride just for your family of four—with gentle, beginner-friendly horses matched to each rider—across breezy hillside trails and two quiet beaches, plus an optional wade into the sea on horseback.',
+        bookingInstructions: 'Book the morning 2-hour Private Beach Horseback Ride directly at SandyHoofsStLucia.com (add their optional port taxi transfer) or via GetYourGuide/Viator. IMPORTANT: Verify live availability early, submit all rider weights at booking (strict 220 lb / 100 kg max limit enforced via private weigh-in; minimum age 6), and pack required closed-toe shoes.',
+        links: [
+          { label: 'Sandy Hoofs Official Booking', url: 'https://www.sandyhoofsstlucia.com/horseback-beach-ride-experience' },
+          { label: 'Sandy Hoofs on GetYourGuide', url: 'https://www.getyourguide.com/gros-islet-l145396/st-lucia-horseback-riding-adventure-t549419/' }
+        ],
+        risksAndMotion: 'Transit: ~30–35 min taxi each way north from Castries to Beausejour (Gros Islet) near the cricket stadium—avoids the extreme 90-min hairpin Soufrière mountain roads! Motion sickness: Mild-to-moderate northern highway curves; take Dramamine 45 min pre-taxi. Ocean/Trail notes: Atlantic coast swim depends on daily surf & seasonal sargassum seaweed; closed-toe shoes mandatory.'
+      },
+      {
+        id: 'stlucia-pigeon',
+        portId: 'stlucia',
+        title: 'Pigeon Island National Park, Fort Rodney Lookout & Twin Coves',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cannons_at_Fort_Rodney,_Pigeon_Island,_Santa_Lucia_(December_2008).jpg?width=800',
+        imageCaption: 'Fort Rodney Lookout · Pigeon Island, St. Lucia',
+        dontMiss: true,
+        energy: 'Active',
+        bookingType: 'Independent/Taxi',
+        rating: '4.8/5',
+        ratingSource: 'Viator Landmark & Shuttle (4.9/5)',
+        backBy: '4:00 PM',
+        familyFit: 'A scenic 44-acre coastal park blending 18th-century stone fort ruins, a rewarding climb up Fort Rodney for sweeping views, and two calm leeward coves for an easy swim and shaded picnic.',
+        bookingInstructions: 'Pre-book a round-trip Pigeon Island Cruise Shuttle on Viator or hire a fixed-fare official port taxi (~25–30 min each way; pay ~$8–$10 USD adult park entry at gate). Verify return pickup for ~3:00 PM to beat afternoon Castries-Gros Islet corridor traffic.',
+        links: [
+          { label: 'Pigeon Island Round-Trip Shuttle (Viator)', url: 'https://www.viator.com/tours/St-Lucia/Beach-Shuttle-To-Pigeon-Island/d38-24065P11' },
+          { label: 'Celebrity Castries Excursions', url: 'https://www.celebritycruises.com/ports/castries/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~25–30 min road transfer north along the Castries–Gros Islet highway (far gentler than southern Piton roads). Motion sickness: Low-to-moderate road motion; take Dramamine 30–45 min before departure if traffic stop-and-go triggers nausea. Trail/Water notes: Steep stone/dirt incline to Signal Peak—wear sneakers for the climb, then swap to swim gear for the calm western coves.'
+      },
+      {
+        id: 'stlucia-reduit',
+        portId: 'stlucia',
+        title: 'Reduit Beach (Rodney Bay) Calm Full-Service Swim Day',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rodney_Bay_Anchorage,_St._lucia_0205.jpg?width=800',
+        imageCaption: 'Calm Waters of Rodney Bay · St. Lucia',
+        dontMiss: false,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.2/5',
+        ratingSource: 'Viator & Tripadvisor (278 reviews)',
+        backBy: '4:15 PM',
+        familyFit: 'St. Lucia’s longest, calmest swimming bay near Castries, with easy beachfront lunch spots (like Spinnakers) and an optional offshore floating water course if the girls want extra fun. Stroll toward the northern end for a quieter family stretch.',
+        bookingInstructions: 'Use a regulated port taxi at Pointe Seraphine/La Place Carenage (agree on round-trip fare & 3:15 PM pickup) or book a Rodney Bay beach transfer on Viator. Verify chair/umbrella bundle prices (~$25–$30) and Splash Island age/life-vest rules if adding.',
+        links: [
+          { label: 'Reduit Beach Transfers & Info (Viator)', url: 'https://www.viator.com/St-Lucia-attractions/Reduit-Beach/d38-a13520' },
+          { label: 'Celebrity Castries Excursions', url: 'https://www.celebritycruises.com/ports/castries/shore-excursions' }
+        ],
+        risksAndMotion: 'Transit: ~20–25 min north of Castries by road. Motion sickness: Mild northern corridor drive; take Dramamine 30 min ahead if sensitive. Beach notes: Polite "no thank you" needed for local chair/craft vendors; northern shoreline is noticeably calmer and less crowded.'
+      },
+      {
+        id: 'stlucia-pitons-guided',
+        portId: 'stlucia',
+        title: 'Sulphur Springs Volcano, Toraille Waterfall & Piton Views',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sulphur_Springs,_St_Lucia_(2015).jpg?width=800',
+        imageCaption: 'Sulphur Springs Geothermal Valley · St. Lucia',
+        dontMiss: false,
+        energy: 'Medium',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.8/5',
+        ratingSource: 'Viator #1 Attraction (8,500+ reviews)',
+        backBy: '4:00 PM',
+        familyFit: 'Postcard Piton views, warm geothermal mineral pools, and a refreshing waterfall dip—wonderful island sightseeing, best booked via Celebrity or a top-rated land-and-sea tour so return timing is completely stress-free.',
+        bookingInstructions: 'Book via Celebrity Cruises Shore Excursions (catamaran or land+sea option reduces road hairpins) or highly rated port-pickup tours on Viator. Verify minimum age for mud baths, dark-swimsuit advice, and ship-return guarantee.',
+        links: [
+          { label: 'Celebrity Castries Excursions', url: 'https://www.celebritycruises.com/ports/castries/shore-excursions' },
+          { label: 'St. Lucia Top Attractions on Viator', url: 'https://www.viator.com/en-MY/St-Lucia/d38' }
+        ],
+        risksAndMotion: 'Transit WARNING: 75–90 min each way by van on notoriously steep, twisting West Coast mountain switchbacks (or 60 min coastal catamaran). Motion sickness HIGH ALERT: Mandatory Dramamine 60 min before departure + ginger chews/wristbands; choose a catamaran-one-way combo if available to halve mountain driving.'
+      },
+
+      // PORT 5: BASSETERRE, ST. KITTS & NEVIS (DEC 19)
+      {
+        id: 'stkitts-southfriars',
+        portId: 'stkitts',
+        title: 'South Friars Bay Calm Reef Snorkel & Golden-Sand Lounge',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Frigate_Bay_St._Kitts.JPG?width=800',
+        imageCaption: 'Sheltered Caribbean Shoreline · St. Kitts',
+        dontMiss: true,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.6/5',
+        ratingSource: 'St. Kitts Curated Beach Rating',
+        backBy: '3:30 PM',
+        familyFit: 'An easy 20-minute ride from Port Zante to a sheltered Caribbean bay with mellow waves, comfortable family-friendly loungers at Carambola Beach Club (reserve ahead—polished and relaxed, never rowdy), and fun reef snorkeling right off shore.',
+        bookingInstructions: 'Walk out of Port Zante to the official taxi dispatch (~$28–$32 total per van each way for up to 4, or pre-book via Extra Mile Taxi). Reserve loungers early if choosing Carambola, and confirm a 3:00 PM return taxi pickup.',
+        links: [
+          { label: 'Extra Mile St. Kitts Port Taxi Rates', url: 'https://extramiletaxi.com/taxi/' },
+          { label: 'St. Kitts Shore Tours on Viator', url: 'https://www.viator.com/St-Kitts-and-Nevis/d37' }
+        ],
+        risksAndMotion: 'Transit: Only ~20 min each way over smooth Frigate Bay hills—ask driver for a quick 5-min photo stop at Timothy Hill two-ocean overlook! Motion sickness: Low-to-moderate gentle hills; take Dramamine 30–45 min prior if sensitive. Water notes: Calm leeward bay; wear water shoes near rocky reef edges (sea urchins on rocks).'
+      },
+      {
+        id: 'stkitts-cockleshell',
+        portId: 'stkitts',
+        title: 'Cockleshell Beach & Timothy Hill Two-Ocean Overlook',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timothy_Hills_~_St._Kitts.jpg?width=800',
+        imageCaption: 'Timothy Hill Two-Ocean Overlook · St. Kitts',
+        dontMiss: false,
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: '4.4/5',
+        ratingSource: 'GetYourGuide & Viator Excursion avg',
+        backBy: '3:15 PM',
+        familyFit: 'A wide two-mile crescent at St. Kitts’ southern tip with postcard views straight across The Narrows to Nevis Peak. Settle near Spice Mill or quieter mid-beach loungers away from louder bar speakers for calm, clear-water swimming.',
+        bookingInstructions: 'Take a regulated Port Zante taxi (~$40 per van one-way for 1–4 riders; $80 round-trip) or book a Cockleshell + Timothy Hill transfer on GetYourGuide / Viator. Lock in a 2:35 PM return pickup to allow plenty of cushion on the single-lane peninsula road.',
+        links: [
+          { label: 'Cockleshell Tours on GetYourGuide', url: 'https://www.getyourguide.com/cockleshell-beach-l175788/' },
+          { label: 'Cockleshell Beach Excursion (Viator)', url: 'https://www.viator.com/en-SG/St-Kitts-tours/Transfers-and-Ground-Transport/d930-g15' }
+        ],
+        risksAndMotion: 'Transit: ~30 min each way along the winding Southeast Peninsula road (loops up and down coastal hills). Motion sickness: Moderate road curves—take Dramamine 45 min before leaving the pier. Buffer caution: Only one main road connects the peninsula to Basseterre, so never cut the return buffer close.'
+      },
+      {
+        id: 'stkitts-brimstone',
+        portId: 'stkitts',
+        title: 'Brimstone Hill Fortress (UNESCO) & Romney Manor Gardens',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Kitts_-_Brimstone_Hill_Fortress_01.JPG?width=800',
+        imageCaption: 'Brimstone Hill Fortress Citadel · St. Kitts',
+        dontMiss: true,
+        energy: 'Active',
+        bookingType: 'Independent/Taxi',
+        rating: '4.5/5',
+        ratingSource: 'Tripadvisor Award & Viator Reviews',
+        backBy: '3:15 PM',
+        familyFit: 'Perched 800 ft above the Caribbean, this dramatic hilltop fortress offers old cannons, stone ramparts, and five-island views—paired with Romney Manor’s giant 400-year-old Saman tree, lush botanical gardens, and colorful Caribelle Batik demonstrations.',
+        bookingInstructions: 'Hire a regulated private taxi tour at Port Zante (~$55–$80 for 1–4 guests with waiting time; +$10–$15 pp site entries) or book a small-group heritage tour on Viator. Verify museum/park admission fees and cancellation policy.',
+        links: [
+          { label: 'Brimstone Hill Tours on Viator', url: 'https://www.viator.com/St-Kitts-attractions/Brimstone-Hill-Fortress-National-Park/d930-a25941' },
+          { label: 'Extra Mile Taxi & Private Tours', url: 'https://extramiletaxi.com/tours/' }
+        ],
+        risksAndMotion: 'Transit: ~30 min coastal drive + steep, narrow switchback road climbing up to the fortress citadel. Motion sickness: Moderate-to-steep final hill climb—take Dramamine 45 min prior. Activity notes: Steep stone steps and sunny ramparts at Fort George Citadel—wear supportive sneakers and carry water.'
+      },
+      {
+        id: 'stkitts-railway',
+        portId: 'stkitts',
+        title: 'St. Kitts Scenic Railway ("Sugar Train" Coastline Loop)',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Kitts_Scenic_Railway_(49931767708).jpg?width=800',
+        imageCaption: 'St. Kitts Scenic Railway ("Sugar Train")',
+        dontMiss: false,
+        energy: 'Medium',
+        bookingType: 'Cruise Line/Guided',
+        rating: '4.0/5',
+        ratingSource: 'Cruise Line Verified Reviews (287)',
+        backBy: '3:30 PM',
+        familyFit: 'An easygoing 3-hour narrow-gauge double-decker train and scenic van loop across historic steel cane bridges, coastal cliffs, and villages with live choir singing and fruit punch—minimal walking for tired legs on your final port day.',
+        bookingInstructions: 'Must be booked directly through Celebrity Cruises Shore Excursions (cruise lines hold virtually all rail allocations on ship days). Verify morning departure slot, child fare, and cancellation cutoff in Celebrity Cruise Planner.',
+        links: [
+          { label: 'Celebrity Shore Excursions', url: 'https://www.celebritycruises.com/shore-excursions' },
+          { label: 'St. Kitts Excursions Hub (Viator)', url: 'https://www.viator.com/St-Kitts-and-Nevis/d37' }
+        ],
+        risksAndMotion: 'Transit: ~3 hrs total (18 miles by slow narrow-gauge train + 12 miles by sightseeing bus). Motion sickness: Gentle side-to-side narrow-gauge rail sway—sit on the lower air-conditioned deck or face forward on the breezy upper deck, and take Dramamine 45 min before departure.'
+      }
+    ];
+
+    const FAMILY_MEMBERS = [
+      {
+        id: 'adult1',
+        name: 'Adult 1',
+        subtitle: 'Personal Wardrobe, Travel Wallet & Stateroom Kit',
+        checklist: [
+          { id: 'a1-docs', text: 'Passport, driver’s license, SeaPass boarding pass & printed excursion confirmations (keep passports dry for BVI ferries)' },
+          { id: 'a1-cash', text: 'Port-taxi cash envelope with small USD bills ($1, $5, $10, $20) + 1–2 no-foreign-fee credit cards' },
+          { id: 'a1-meds', text: 'Family motion-comfort pouch: less-drowsy Dramamine, kids’ Dramamine, ginger chews, Sea-Bands & blister bandages' },
+          { id: 'a1-shoes', text: 'Closed-toe sneakers (required for Sandy Hoofs horseback riding & fort climbs) + grippy water shoes + dinner shoes' },
+          { id: 'a1-swim', text: '2–3 swimsuits, UV rashguard, wide-brim sun hat, polarized sunglasses & dry cover-up/shirt for return taxis' },
+          { id: 'a1-dinner', text: 'Celebrity dining outfits: 2 Evening Chic looks (cocktail dress/jumpsuit or nice dark jeans & collared shirt) + Smart Casual resort wear' },
+          { id: 'a1-tech', text: 'Cruise-compliant USB-only multi-port wall hub, European 2-pin outlet adapter & waterproof phone pouch' }
+        ],
+        whatNotToBring: [
+          'Surge-protected power strips, multi-plug AC outlet blocks, or extension cords — confiscated at Celebrity security as fire hazards.',
+          'Travel clothes iron, handheld garment steamer, or electric kettle — Celebrity has no ironing rooms and holds heating appliances at boarding (pack wrinkle spray instead).',
+          'Camouflage shirts, shorts, hats, or utility daypacks (in any color) — illegal for civilians in Antigua, Barbados, St. Lucia, and St. Kitts & Nevis.',
+          '$50 or $100 bills for island taxis and beach chairs — drivers rarely carry change for large bills.',
+          'CBD gummies/oils, THC vapes, or extra liquor/beer beyond Celebrity’s embarkation wine allowance — banned onboard and illegal in every port.'
+        ]
+      },
+      {
+        id: 'adult2',
+        name: 'Adult 2',
+        subtitle: 'Personal Wardrobe, Shore Daypack & Reef Gear',
+        checklist: [
+          { id: 'a2-docs', text: 'Passport, photo ID & wristwatch locked to Ship Time (with backup alarm set 45 min before each Back-to-Ship buffer)' },
+          { id: 'a2-bag', text: 'Lightweight roll-top dry bag, insulated refillable water bottles & packable beach tote for shore days' },
+          { id: 'a2-sun', text: 'Mineral / reef-safe sunscreen (zinc or titanium), SPF lip balm, aloe after-sun gel & travel bug spray' },
+          { id: 'a2-shoes', text: 'Closed-toe athletic shoes (mandatory for St. Lucia beach horseback ride & Signal Peak/Brimstone climbs) + grippy reef shoes' },
+          { id: 'a2-swim', text: '2–3 swimsuits, breathable UV swim shirt, dry change of clothes/cover-up & personal snorkel mask' },
+          { id: 'a2-dinner', text: '2 Evening Chic dinner outfits + Smart Casual slacks/jeans/sundresses & a light sweater for cool ship air-conditioning' },
+          { id: 'a2-cabin', text: 'Magnetic wall hooks for wet swimwear, pool-chair towel clips & waterproof phone lanyard' }
+        ],
+        whatNotToBring: [
+          'Camouflage swim trunks/suits, caps, or cooler bags — strictly prohibited by law across 4 of your 5 ports (fines or confiscation apply).',
+          'Drones, pocket/dive knives with blades over 4 inches, or pepper spray — banned onboard and inside port zones by Celebrity.',
+          'Shorts, flip-flops, tank tops, or baseball caps for Main Dining Room or Theatre evenings — Smart Casual / Evening Chic is enforced after 6:00 PM (Oceanview Café buffet stays casual).',
+          'Chemical oxybenzone/octinoxate spray sunscreens or Bluetooth beach speakers — bad for shallow coral reefs and peaceful family coves.',
+          'Flip-flops or slides as your only excursion shoes on St. Lucia day — Sandy Hoofs requires closed-toe shoes to mount.'
+        ]
+      },
+      {
+        id: 'olderDaughter',
+        name: 'Older Daughter',
+        subtitle: 'Beach, Snorkel, Horseback & Evening Wardrobe',
+        checklist: [
+          { id: 'od-passport', text: 'Passport (stored with parents) & SeaPass lanyard/holder for onboard ship access' },
+          { id: 'od-snorkel', text: 'Well-fitted personal snorkel mask & dry-top snorkel (tested before the trip for Smuggler’s Cove, Carlisle Bay & Stingray City)' },
+          { id: 'od-shoes', text: 'Closed-toe sneakers + socks (required for Sandy Hoofs beach horseback riding) + grippy water shoes for The Baths boulders' },
+          { id: 'od-swim', text: '3–4 swimsuits, UV rashguard, sun hat & easy pull-on beach cover-up or dry shorts/top for town & taxis' },
+          { id: 'od-comfort', text: 'Long leggings or riding-friendly shorts (prevents saddle rub on horseback day), hair ties & personal refillable water bottle' },
+          { id: 'od-motion', text: 'Motion-comfort essentials if prone to road/boat queasiness: Sea-Bands wristbands, ginger chews & pre-port Dramamine dose' },
+          { id: 'od-dinner', text: 'Smart Casual & Evening Chic dinner outfits (sundresses, skirt/top, or nice jeans without rips + sandals/flats & light cardigan)' }
+        ],
+        whatNotToBring: [
+          'Trendy camo-print tops, cargo shorts, bikinis, or backpacks (even pink, blue, or grey camo!) — island police enforce civilian camo bans on teens and kids too.',
+          'Mini garment steamer, plug-in fairy-light splitters, or candles/incense — confiscated at security (hair straighteners and curling irons are fine).',
+          'Crocs, slides, or flip-flops for horseback riding in St. Lucia — riders cannot mount without closed-toe shoes.',
+          'Ripped/distressed shorts or pool flip-flops to Main Dining Room dinners, or walking into ship buffets/elevators or island towns in swimwear without a cover-up.',
+          'Delicate or sentimental rings, bracelets, or necklaces in the ocean — leave jewelry safely in the cabin before reef snorkeling.'
+        ]
+      },
+      {
+        id: 'youngerDaughter',
+        name: 'Younger Daughter',
+        subtitle: 'Swim, Wildlife, Horseback & Cozy Cabin Kit',
+        checklist: [
+          { id: 'yd-passport', text: 'Passport (kept with parents) & comfortable SeaPass card lanyard' },
+          { id: 'yd-snorkel', text: 'Youth-sized well-fitted snorkel mask & snorkel + cozy hooded towel or quick-dry cover-up for breezy boat rides' },
+          { id: 'yd-shoes', text: 'Closed-toe sneakers + socks (mandatory for Sandy Hoofs gentle horseback ride) + snug grippy water shoes for caves & reefs' },
+          { id: 'yd-swim', text: '3–4 bright swimsuits (easy to spot in the water!), long-sleeve UV rashguard & chin-strap sun hat' },
+          { id: 'yd-ride', text: 'Comfy stretch leggings/capris for horseback riding day + spare dry outfit in the family daypack' },
+          { id: 'yd-motion', text: 'Kids’ chewable Dramamine (if she’s one of the queasy travelers), kid-sized Sea-Bands & favorite dry snacks for port mornings' },
+          { id: 'yd-dinner', text: 'Comfy dinner sundresses or nice outfits + light sweater for chilly dining rooms/theatre, plus small books/cards & battery LED nightlight' }
+        ],
+        whatNotToBring: [
+          'Camo-patterned rashguards, bucket hats, shorts, or school backpacks — illegal even for young children in Antigua, Barbados, St. Lucia, and St. Kitts & Nevis.',
+          'Realistic toy water blasters, toy swords, hoverboards, scooters, or wheeled Heelys — prohibited by Celebrity Cruises safety policies.',
+          'Open-toe water sandals for horseback riding (St. Lucia) or slippery flip-flops on wet granite boulders at The Baths (Tortola).',
+          'Wet swimsuits without a cover-up and shoes when heading inside ship restaurants/elevators or browsing port shops.',
+          'Bulky inflatable pool rafts or untested full-face novelty masks — stick to a compact, comfortable youth two-lens snorkel mask.'
+        ]
+      }
+    ];
+
+    const SHARED_PACKING_CATEGORIES = [
+      {
+        id: 'cat-port-bag',
+        title: 'Port-Day Bag & Taxi Essentials',
+        items: [
+          { id: 'sp-1', text: 'SeaPass cards, photo IDs & passports: Carry passports when taking inter-island ferries in the British Virgin Islands (such as The Baths), and keep photo copies handy.' },
+          { id: 'sp-2', text: 'Small USD cash bills ($1, $5, $10, $20): Regulated port safari taxis, beach chair rentals, and tip jars rarely carry change for large bills.' },
+          { id: 'sp-3', text: 'Waterproof phone pouches & lightweight dry bag: Keeps phones, cash, and SeaPass cards dry on boat rides, sea caves, and Stingray City’s sandbar.' },
+          { id: 'sp-4', text: 'Dedicated Ship-Time watch & refillable water bottles: Lock a watch or phone to Ship Time and fill insulated bottles onboard before disembarking.' }
+        ]
+      },
+      {
+        id: 'cat-motion',
+        title: 'Motion-Sickness & Comfort Kit',
+        items: [
+          { id: 'sp-5', text: 'Less-drowsy & kids’ Dramamine: Pack enough for 5 port days so you can dose 45–60 minutes before hilly taxi rides or ferry crossings.' },
+          { id: 'sp-6', text: 'Ginger chews, peppermint mints & Sea-Bands: Easy mid-ride relief to keep in the top pocket of your daypack.' },
+          { id: 'sp-7', text: 'Aloe gel, blister bandages & bug spray: Helpful after sunny fort climbs, rainforest garden walks, or cave trams.' }
+        ]
+      },
+      {
+        id: 'cat-footwear',
+        title: 'Excursion Footwear, Swim & Sun Gear',
+        items: [
+          { id: 'sp-8', text: 'Closed-toe sneakers: Mandatory for Sandy Hoofs beach horseback riding in St. Lucia, and great for climbing Fort Rodney or Brimstone Hill.' },
+          { id: 'sp-9', text: 'Grippy water shoes: Protects feet on slick granite boulders at The Baths and rocky reef edges in Tortola and St. Kitts.' },
+          { id: 'sp-10', text: 'Mineral / reef-safe sunscreen & UV rashguards: Zinc or titanium formulas protect shallow coral reefs and sea turtles while keeping shoulders burn-free.' },
+          { id: 'sp-11', text: 'Snorkel masks, sun hats & dry cover-ups: Well-fitted masks from home beat leaky rentals, and dry cover-ups are needed for return taxis and beach cafés.' }
+        ]
+      },
+      {
+        id: 'cat-cabin',
+        title: 'Cabin & Shipboard Helpers',
+        items: [
+          { id: 'sp-12', text: 'USB-only multi-port charger & European 2-pin adapter: Cruise-compliant way to charge multiple phones/cameras using both US and Euro stateroom outlets.' },
+          { id: 'sp-13', text: 'Wrinkle-release spray, magnetic wall hooks & towel clips: Handy alternatives onboard for hanging wet swimwear and securing breezy pool-deck towels.' }
+        ]
+      }
+    ];
+
+    let nextCustomPackId = 1;
+
+    // Application State (starts empty per user planner spec)
+    const state = {
+      portFilter: 'ALL',
+      energyFilter: 'ALL',
+      bookingFilter: 'ALL',
+      memberFilter: 'ALL',
+      mobileTab: 'browse',
+      expanded: {},
+      memberChecks: {},
+      editingPackItemId: null,
+      plan: {
+        tortola: { primary: '', backup: '' },
+        antigua: { primary: '', backup: '' },
+        barbados: { primary: '', backup: '' },
+        stlucia: { primary: '', backup: '' },
+        stkitts: { primary: '', backup: '' }
+      }
+    };
+
+    function getExpandedState(excId) {
+      if (!state.expanded[excId]) {
+        state.expanded[excId] = { considerations: false, booking: false };
+      }
+      return state.expanded[excId];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getPortById(portId) {
+      return PORTS.find(p => p.id === portId);
+    }
+
+    function getExcursionById(excId) {
+      return EXCURSIONS.find(e => e.id === excId);
+    }
+
+    function getEnergyBadgeClass(energy) {
+      if (energy === 'Relaxing') return 'badge-relaxing';
+      if (energy === 'Medium') return 'badge-medium';
+      return 'badge-active';
+    }
+
+    // Toggle Primary / Backup from Excursion Card
+    function togglePlanChoice(portId, excId, role) {
+      const slot = state.plan[portId];
+      if (!slot) return;
+
+      if (role === 'primary') {
+        if (slot.primary === excId) {
+          slot.primary = '';
+        } else {
+          slot.primary = excId;
+          if (slot.backup === excId) slot.backup = '';
+        }
+      } else if (role === 'backup') {
+        if (slot.backup === excId) {
+          slot.backup = '';
+        } else {
+          slot.backup = excId;
+          if (slot.primary === excId) slot.primary = '';
+        }
+      }
+
+      renderAll();
+    }
+
+    // Render Excursion Cards
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      const filtered = EXCURSIONS.filter(item => {
+        if (state.portFilter !== 'ALL' && item.portId !== state.portFilter) return false;
+        if (state.energyFilter !== 'ALL' && item.energy !== state.energyFilter) return false;
+        if (state.bookingFilter !== 'ALL' && item.bookingType !== state.bookingFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>No excursions match these exact filters</h3>
+            <p>Try switching Energy Level or Booking Type back to "All" to view more vetted family options.</p>
+            <button type="button" class="btn" id="reset-filters-btn">Show All Excursions</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('reset-filters-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.portFilter = 'ALL';
+            state.energyFilter = 'ALL';
+            state.bookingFilter = 'ALL';
+            syncFilterChips();
+            renderCards();
+          });
+        }
+        return;
+      }
+
+      let html = '';
+      PORTS.forEach(port => {
+        const portItems = filtered.filter(i => i.portId === port.id);
+        if (portItems.length === 0) return;
+
+        html += `
+          <div class="port-section-header">
+            <h2 class="port-section-title">${escapeHtml(port.date)}: ${escapeHtml(port.name)}</h2>
+            <span class="port-section-meta">Ship in Port: ${escapeHtml(port.shipHours)}</span>
+          </div>
+        `;
+
+        portItems.forEach(item => {
+          const isPrimary = state.plan[port.id].primary === item.id;
+          const isBackup = state.plan[port.id].backup === item.id;
+          const cardStateClass = isPrimary ? 'selected-primary' : (isBackup ? 'selected-backup' : '');
+          const exp = getExpandedState(item.id);
+
+          const linksHtml = item.links.map(l => `
+            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="booking-link">
+              ${escapeHtml(l.label)} &#8599;
+            </a>
+          `).join('');
+
+          html += `
+            <article class="excursion-card ${cardStateClass}">
+              <div class="card-media">
+                <img
+                  src="${escapeHtml(item.image)}"
+                  alt="${escapeHtml(item.title)}"
+                  class="card-media-img"
+                  loading="lazy"
+                >
+                <span class="card-media-caption">${escapeHtml(item.imageCaption)}</span>
+              </div>
+
+              <div class="card-body">
+                <div class="card-schedule-strip">
+                  <span class="schedule-port-time">
+                    ${escapeHtml(port.date)} &middot; ${escapeHtml(port.name)} &middot; Ship: ${escapeHtml(port.shipHours)}
+                  </span>
+                  <span class="schedule-buffer-pill">
+                    Back to Ship By: ${escapeHtml(item.backBy)}
+                  </span>
+                </div>
+
+                <div class="card-badges-row">
+                  <span class="badge ${getEnergyBadgeClass(item.energy)}">${escapeHtml(item.energy)}</span>
+                  <span class="badge badge-booking">${escapeHtml(item.bookingType)}</span>
+                  ${item.dontMiss ? '<span class="badge badge-dont-miss">&#9733; Don&rsquo;t Miss</span>' : ''}
+                </div>
+
+                <div class="card-title-row">
+                  <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                  <div class="rating-box" aria-label="Overall review rating ${escapeHtml(item.rating)}">
+                    <span class="rating-score"><span class="rating-star" aria-hidden="true">&#9733;</span> ${escapeHtml(item.rating)}</span>
+                    <span class="rating-source">${escapeHtml(item.ratingSource)}</span>
+                  </div>
+                </div>
+
+                <div class="detail-grid">
+                  <div class="detail-block">
+                    <h4 class="detail-block-title">Family Fit</h4>
+                    <p>${escapeHtml(item.familyFit)}</p>
+                  </div>
+
+                  <div class="expand-toggles-row">
+                    <button
+                      type="button"
+                      class="btn-expand-toggle"
+                      data-expand="considerations"
+                      data-id="${escapeHtml(item.id)}"
+                      aria-expanded="${exp.considerations ? 'true' : 'false'}"
+                      aria-controls="considerations-${escapeHtml(item.id)}"
+                    >
+                      Considerations <span class="expand-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-expand-toggle"
+                      data-expand="booking"
+                      data-id="${escapeHtml(item.id)}"
+                      aria-expanded="${exp.booking ? 'true' : 'false'}"
+                      aria-controls="booking-${escapeHtml(item.id)}"
+                    >
+                      Booking <span class="expand-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                  </div>
+
+                  <div
+                    id="considerations-${escapeHtml(item.id)}"
+                    class="detail-block risk-block expandable-panel"
+                    ${exp.considerations ? '' : 'hidden'}
+                  >
+                    <h4 class="detail-block-title">Travel Time and Other Considerations</h4>
+                    <p>${escapeHtml(item.risksAndMotion)}</p>
+                  </div>
+
+                  <div
+                    id="booking-${escapeHtml(item.id)}"
+                    class="detail-block expandable-panel"
+                    ${exp.booking ? '' : 'hidden'}
+                  >
+                    <h4 class="detail-block-title">Booking Method &amp; Instructions</h4>
+                    <p>${escapeHtml(item.bookingInstructions)}</p>
+                    <div class="booking-links">${linksHtml}</div>
+                    <span class="verify-note">
+                      Reminder: Always verify live availability, current operator age/height/weight rules, and cancellation terms before paying.
+                    </span>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary-pick ${isPrimary ? 'is-selected' : ''}"
+                    data-action="primary"
+                    data-port="${escapeHtml(port.id)}"
+                    data-id="${escapeHtml(item.id)}"
+                    aria-pressed="${isPrimary ? 'true' : 'false'}"
+                  >
+                    ${isPrimary ? '&#10003; Primary Pick for ' + escapeHtml(port.date) : 'Select as Primary'}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-backup-pick ${isBackup ? 'is-selected' : ''}"
+                    data-action="backup"
+                    data-port="${escapeHtml(port.id)}"
+                    data-id="${escapeHtml(item.id)}"
+                    aria-pressed="${isBackup ? 'true' : 'false'}"
+                  >
+                    ${isBackup ? '&#10003; Backup Pick for ' + escapeHtml(port.date) : 'Set as Backup'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        });
+      });
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('img.card-media-img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+        });
+      });
+
+      container.querySelectorAll('button[data-expand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const excId = btn.dataset.id;
+          const section = btn.dataset.expand;
+          const exp = getExpandedState(excId);
+          exp[section] = !exp[section];
+          const panelId = `${section}-${excId}`;
+          const panel = document.getElementById(panelId);
+          btn.setAttribute('aria-expanded', exp[section] ? 'true' : 'false');
+          if (panel) {
+            panel.hidden = !exp[section];
+          }
+        });
+      });
+
+      container.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          togglePlanChoice(btn.dataset.port, btn.dataset.id, btn.dataset.action);
+        });
+      });
+    }
+
+    // Render Weekly Plan Slots & Live Balance Check
+    function renderPlanner() {
+      const slotsContainer = document.getElementById('plan-slots');
+      let relaxCount = 0;
+      let mediumCount = 0;
+      let activeCount = 0;
+      let selectedTotal = 0;
+
+      let slotsHtml = '';
+
+      PORTS.forEach(port => {
+        const portOptions = EXCURSIONS.filter(e => e.portId === port.id);
+        const currentPrimaryId = state.plan[port.id].primary;
+        const currentBackupId = state.plan[port.id].backup;
+        const primaryObj = getExcursionById(currentPrimaryId);
+
+        if (primaryObj) {
+          selectedTotal++;
+          if (primaryObj.energy === 'Relaxing') relaxCount++;
+          else if (primaryObj.energy === 'Medium') mediumCount++;
+          else if (primaryObj.energy === 'Active') activeCount++;
+        }
+
+        const primaryOptionsHtml = [
+          `<option value="">— Choose Primary Pick —</option>`,
+          ...portOptions.map(opt => `
+            <option value="${escapeHtml(opt.id)}" ${opt.id === currentPrimaryId ? 'selected' : ''}>
+              [${escapeHtml(opt.energy)}] ${escapeHtml(opt.title)}
+            </option>
+          `)
+        ].join('');
+
+        const backupOptionsHtml = [
+          `<option value="">— Optional Backup Pick —</option>`,
+          ...portOptions
+            .filter(opt => opt.id !== currentPrimaryId)
+            .map(opt => `
+              <option value="${escapeHtml(opt.id)}" ${opt.id === currentBackupId ? 'selected' : ''}>
+                [${escapeHtml(opt.energy)}] ${escapeHtml(opt.title)}
+              </option>
+            `)
+        ].join('');
+
+        slotsHtml += `
+          <div class="plan-port-slot">
+            <div class="slot-header">
+              <span class="slot-port-name">${escapeHtml(port.date)} &middot; ${escapeHtml(port.name)}</span>
+              <span class="slot-port-hours">${escapeHtml(port.shipHours)}</span>
+            </div>
+            <div class="slot-select-group">
+              <label class="slot-label" for="primary-${escapeHtml(port.id)}">Primary Excursion</label>
+              <select class="slot-select" id="primary-${escapeHtml(port.id)}" data-role="primary" data-port="${escapeHtml(port.id)}">
+                ${primaryOptionsHtml}
+              </select>
+            </div>
+            <div class="slot-select-group">
+              <label class="slot-label" for="backup-${escapeHtml(port.id)}">Backup Plan (Weather / Sold-Out)</label>
+              <select class="slot-select" id="backup-${escapeHtml(port.id)}" data-role="backup" data-port="${escapeHtml(port.id)}">
+                ${backupOptionsHtml}
+              </select>
+            </div>
+            ${primaryObj ? `<div class="slot-buffer-hint">Target Back to Ship By: ${escapeHtml(primaryObj.backBy)}</div>` : ''}
+          </div>
+        `;
+      });
+
+      slotsContainer.innerHTML = slotsHtml;
+
+      slotsContainer.querySelectorAll('select.slot-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const portId = e.target.dataset.port;
+          const role = e.target.dataset.role;
+          const val = e.target.value;
+          state.plan[portId][role] = val;
+          if (role === 'primary' && val && state.plan[portId].backup === val) {
+            state.plan[portId].backup = '';
+          }
+          renderAll();
+        });
+      });
+
+      // Update Live Balance Bar & Message
+      document.getElementById('count-relax').textContent = String(relaxCount);
+      document.getElementById('count-medium').textContent = String(mediumCount);
+      document.getElementById('count-active').textContent = String(activeCount);
+
+      const denom = selectedTotal > 0 ? selectedTotal : 1;
+      document.getElementById('bar-relax').style.width = (selectedTotal ? (relaxCount / denom) * 100 : 0) + '%';
+      document.getElementById('bar-medium').style.width = (selectedTotal ? (mediumCount / denom) * 100 : 0) + '%';
+      document.getElementById('bar-active').style.width = (selectedTotal ? (activeCount / denom) * 100 : 0) + '%';
+
+      const msgEl = document.getElementById('balance-message');
+      if (selectedTotal === 0) {
+        msgEl.textContent = 'No primary excursions selected yet. Choose options from the cards or dropdowns below to build your 5-port plan.';
+      } else if (selectedTotal < 5) {
+        msgEl.textContent = `${selectedTotal} of 5 port days planned. Keep selecting primary picks across the remaining ports to check your full-week pace.`;
+      } else {
+        // All 5 ports selected
+        if (activeCount >= 3) {
+          msgEl.textContent = 'Heads up: 3+ Active days across 5 back-to-back port days can feel tiring in tropical heat—consider swapping one Active day to Relaxing or Medium.';
+        } else if (relaxCount === 5) {
+          msgEl.textContent = 'All 5 days are Relaxing beach days. Consider adding Sandy Hoofs horseback riding (Medium) or Stingray City/Pigeon Island for variety!';
+        } else if (relaxCount >= 1 && mediumCount >= 1 && activeCount >= 1) {
+          msgEl.textContent = 'Balanced Pace Achieved! Great mix of Relaxing, Medium, and Active days across your 5 consecutive port calls.';
+        } else {
+          msgEl.textContent = 'Solid 5-day pace! Review consecutive days to ensure any Active day is cushioned by a Relaxing or Medium beach day.';
+        }
+      }
+
+      // Update Checklist Textarea & Print/PDF Sheet
+      document.getElementById('checklist-output').value = buildSummaryChecklistText(relaxCount, mediumCount, activeCount);
+      renderPrintSheet(relaxCount, mediumCount, activeCount);
+    }
+
+    function buildSummaryChecklistText(relaxCount, mediumCount, activeCount) {
+      const lines = [];
+      lines.push('CELEBRITY CRUISES EXCURSION PLAN & PREP CHECKLIST');
+      lines.push('Sailing: Dec 12–22 (Roundtrip Fort Lauderdale)');
+      lines.push('Travelers: Family of 4');
+      lines.push(`Weekly Energy Mix: ${relaxCount} Relaxing | ${mediumCount} Medium | ${activeCount} Active`);
+      lines.push('========================================================');
+      lines.push('');
+
+      PORTS.forEach(port => {
+        const prim = getExcursionById(state.plan[port.id].primary);
+        const back = getExcursionById(state.plan[port.id].backup);
+
+        lines.push(`${port.date.toUpperCase()} — ${port.name.toUpperCase()} (Ship: ${port.shipHours})`);
+        if (prim) {
+          lines.push(`  [ ] PRIMARY: ${prim.title}`);
+          lines.push(`      • Energy: ${prim.energy} | Type: ${prim.bookingType} | Rating: ${prim.rating}`);
+          lines.push(`      • Back to Ship By: ${prim.backBy}`);
+          lines.push(`      • Travel Time & Considerations: ${prim.risksAndMotion}`);
+        } else {
+          lines.push('  [ ] PRIMARY: (Not yet selected)');
+        }
+
+        if (back) {
+          lines.push(`  [ ] BACKUP:  ${back.title} (${back.energy}, Back by ${back.backBy})`);
+        } else {
+          lines.push('  [ ] BACKUP:  (None selected)');
+        }
+        lines.push('');
+      });
+
+      lines.push('========================================================');
+      lines.push('PRE-CRUISE PREPARATION TASKS');
+      lines.push('• 60–90+ Days Out: Check all 4 passports; lock in limited-capacity tours early (Sandy Hoofs morning private ride w/ rider weights, Stingray City 9:00 AM slot, or St. Kitts Scenic Railway); plan a Dec 11 Fort Lauderdale arrival.');
+      lines.push('• 45 Days Out (~Oct 28): Complete Celebrity Cruises online/app check-in to claim your Port Everglades arrival window, scan passports, upload security headshots, link your onboard expense card & save Xpress Passes offline.');
+      lines.push('• 2–3 Weeks Out: Print Celebrity Electronic Luggage Tags (attach Dec 12 morning after flights); withdraw crisp $1/$5/$10/$20 USD taxi cash; stock Dramamine/Sea-Bands/reef sunscreen & test-fit snorkel masks and shoes.');
+      lines.push('• 24–72 Hours Out & Dec 12 Morning: Complete Celebrity App Health Questionnaire (24 hrs out) & Muster 2.0 video; lock a watch to Ship Time; keep passports, Xpress Passes, meds & Day-1 swimwear in carry-on.');
+      lines.push('');
+      lines.push('========================================================');
+      lines.push('DRAMAMINE & PORT-BUFFER PREP REMINDERS');
+      lines.push('[ ] Dramamine Timing: Give less-drowsy/kids Dramamine 45–60 min BEFORE disembarking on winding mountain-road or boat/ferry days (especially Tortola ridges, St. Lucia, Stingray City skiff, or Carlisle Bay boat).');
+      lines.push('[ ] Ship-Time Watch Check: Keep phones/watches locked to Ship Time and set a phone alarm 45 min prior to each port’s "Back to Ship By" target (note Antigua early 4:00 PM departure on Dec 16!).');
+      lines.push('[ ] Final Booking Audit: Re-verify live availability, operator age/height/weight rules, and 24-hr cancellation terms before sailing.');
+      lines.push('');
+      lines.push('========================================================');
+      lines.push('PACKING LIST');
+      SHARED_PACKING_CATEGORIES.forEach(cat => {
+        if (cat.items.length === 0) return;
+        lines.push(`  ${cat.title}:`);
+        cat.items.forEach(item => {
+          lines.push(`    • ${item.text}`);
+        });
+      });
+      lines.push('');
+      lines.push('WHAT NOT TO BRING');
+      lines.push('• NO camouflage clothing, hats, swimwear, or bags (illegal for civilians/kids in Antigua, Barbados, St. Lucia & St. Kitts)');
+      lines.push('• NO CBD gummies/oils, THC vapes, or medical cannabis (prohibited onboard & illegal in all ports)');
+      lines.push('• NO surge protectors, multi-plug AC power strips, outlet splitters, or extension cords');
+      lines.push('• NO clothes irons, garment steamers, travel kettles, coffee makers, candles, or incense');
+      lines.push('• NO drones for ship/port use, unpermitted liquor/beer, blades over 4", or toy weapons');
+      lines.push('• NO oxybenzone/octinoxate chemical sunscreens, sandals-only on horseback day, flashy jewelry, or $50/$100 taxi bills');
+      lines.push('');
+      lines.push('========================================================');
+      lines.push('INDIVIDUAL FAMILY MEMBER PACKING CHECKLISTS & WHAT NOT TO BRING');
+      FAMILY_MEMBERS.forEach(member => {
+        lines.push('');
+        lines.push(`${member.name.toUpperCase()} — ${member.subtitle}`);
+        lines.push('  Packing Checklist:');
+        if (member.checklist.length === 0) {
+          lines.push('    (No items listed)');
+        } else {
+          member.checklist.forEach(item => {
+            const mark = state.memberChecks[item.id] ? '[x]' : '[ ]';
+            lines.push(`    ${mark} ${item.text}`);
+          });
+        }
+        lines.push(`  What Not to Bring (${member.name}):`);
+        member.whatNotToBring.forEach(dont => {
+          lines.push(`    • ${dont}`);
+        });
+      });
+
+      return lines.join('\n');
+    }
+
+    function renderSharedPacking() {
+      const card = document.getElementById('shared-packing-card');
+      if (!card) return;
+
+      const categoriesHtml = SHARED_PACKING_CATEGORIES.map(cat => {
+        const itemsHtml = cat.items.length === 0
+          ? `<p class="pack-empty-state">No items in this category yet — add one below.</p>`
+          : `<ul class="editable-pack-list">
+              ${cat.items.map(item => {
+                const isEditing = state.editingPackItemId === item.id;
+                if (isEditing) {
+                  return `
+                    <li class="editable-pack-row">
+                      <form class="pack-inline-edit" data-save-shared-id="${escapeHtml(item.id)}" data-cat-id="${escapeHtml(cat.id)}">
+                        <input
+                          type="text"
+                          class="pack-input"
+                          value="${escapeHtml(item.text)}"
+                          aria-label="Edit packing item"
+                        >
+                        <button type="submit" class="btn-pack-mini">Save</button>
+                        <button type="button" class="btn-pack-mini" data-cancel-edit="true">Cancel</button>
+                      </form>
+                    </li>
+                  `;
+                }
+                return `
+                  <li class="editable-pack-row">
+                    <span class="editable-pack-text-only">${escapeHtml(item.text)}</span>
+                    <span class="pack-row-actions">
+                      <button type="button" class="btn-pack-mini" data-edit-pack-id="${escapeHtml(item.id)}">Edit</button>
+                      <button type="button" class="btn-pack-mini btn-pack-remove" data-remove-shared-id="${escapeHtml(item.id)}" data-cat-id="${escapeHtml(cat.id)}">Remove</button>
+                    </span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>`;
+
+        return `
+          <div class="guide-category">
+            <h3 class="guide-category-title">${escapeHtml(cat.title)}</h3>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+
+      const categoryOptionsHtml = SHARED_PACKING_CATEGORIES.map(cat => `
+        <option value="${escapeHtml(cat.id)}">${escapeHtml(cat.title)}</option>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="guide-card-header-flex">
+          <div>
+            <h2 class="guide-card-title">Packing List</h2>
+            <p class="guide-card-subtitle">Smart essentials tailored for your 5 Caribbean ports, beach days, and ship life—add, edit, or remove items below.</p>
+          </div>
+        </div>
+        ${categoriesHtml}
+        <form id="shared-pack-add-form" class="pack-add-form">
+          <select id="shared-pack-cat-select" class="pack-category-select" aria-label="Choose packing category">
+            ${categoryOptionsHtml}
+          </select>
+          <input
+            type="text"
+            id="shared-pack-new-input"
+            class="pack-input"
+            placeholder="Add an item to the shared packing list..."
+            aria-label="New shared packing item"
+          >
+          <button type="submit" class="btn">Add Item</button>
+        </form>
+      `;
+
+      card.querySelectorAll('button[data-edit-pack-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.editingPackItemId = btn.dataset.editPackId;
+          renderSharedPacking();
+          renderMemberPacking();
+          const input = card.querySelector(`form[data-save-shared-id="${btn.dataset.editPackId}"] input`);
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        });
+      });
+
+      card.querySelectorAll('button[data-cancel-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.editingPackItemId = null;
+          renderSharedPacking();
+        });
+      });
+
+      card.querySelectorAll('form[data-save-shared-id]').forEach(form => {
+        const input = form.querySelector('input');
+        if (input) {
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              state.editingPackItemId = null;
+              renderSharedPacking();
+            }
+          });
+        }
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const itemId = form.dataset.saveSharedId;
+          const catId = form.dataset.catId;
+          const val = input ? input.value.trim() : '';
+          if (val) {
+            const cat = SHARED_PACKING_CATEGORIES.find(c => c.id === catId);
+            const item = cat ? cat.items.find(i => i.id === itemId) : null;
+            if (item) item.text = val;
+          }
+          state.editingPackItemId = null;
+          renderSharedPacking();
+          renderPlanner();
+        });
+      });
+
+      card.querySelectorAll('button[data-remove-shared-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.dataset.removeSharedId;
+          const catId = btn.dataset.catId;
+          const cat = SHARED_PACKING_CATEGORIES.find(c => c.id === catId);
+          if (cat) {
+            cat.items = cat.items.filter(i => i.id !== itemId);
+          }
+          if (state.editingPackItemId === itemId) {
+            state.editingPackItemId = null;
+          }
+          renderSharedPacking();
+          renderPlanner();
+        });
+      });
+
+      const addForm = document.getElementById('shared-pack-add-form');
+      if (addForm) {
+        addForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const catSelect = document.getElementById('shared-pack-cat-select');
+          const input = document.getElementById('shared-pack-new-input');
+          const text = input ? input.value.trim() : '';
+          if (!text) return;
+          const cat = SHARED_PACKING_CATEGORIES.find(c => c.id === catSelect.value) || SHARED_PACKING_CATEGORIES[0];
+          cat.items.push({ id: 'sp-custom-' + (nextCustomPackId++), text });
+          input.value = '';
+          renderSharedPacking();
+          renderPlanner();
+        });
+      }
+    }
+
+    function renderMemberPacking() {
+      const container = document.getElementById('member-cards-container');
+      if (!container) return;
+
+      const visibleMembers = FAMILY_MEMBERS.filter(m =>
+        state.memberFilter === 'ALL' || m.id === state.memberFilter
+      );
+
+      container.innerHTML = visibleMembers.map(member => {
+        const itemsHtml = member.checklist.length === 0
+          ? `<p class="pack-empty-state">No personal items yet — add an item below.</p>`
+          : `<ul class="editable-pack-list">
+              ${member.checklist.map(item => {
+                const checked = Boolean(state.memberChecks[item.id]);
+                const isEditing = state.editingPackItemId === item.id;
+                if (isEditing) {
+                  return `
+                    <li class="editable-pack-row">
+                      <form class="pack-inline-edit" data-save-member-item="${escapeHtml(item.id)}" data-member-id="${escapeHtml(member.id)}">
+                        <input
+                          type="text"
+                          class="pack-input"
+                          value="${escapeHtml(item.text)}"
+                          aria-label="Edit packing item for ${escapeHtml(member.name)}"
+                        >
+                        <button type="submit" class="btn-pack-mini">Save</button>
+                        <button type="button" class="btn-pack-mini" data-cancel-member-edit="true">Cancel</button>
+                      </form>
+                    </li>
+                  `;
+                }
+                return `
+                  <li class="editable-pack-row ${checked ? 'is-checked' : ''}">
+                    <label class="editable-pack-label">
+                      <input
+                        type="checkbox"
+                        class="member-check-input"
+                        data-check-id="${escapeHtml(item.id)}"
+                        ${checked ? 'checked' : ''}
+                      >
+                      <span class="member-check-text">${escapeHtml(item.text)}</span>
+                    </label>
+                    <span class="pack-row-actions">
+                      <button type="button" class="btn-pack-mini" data-edit-member-item="${escapeHtml(item.id)}">Edit</button>
+                      <button type="button" class="btn-pack-mini btn-pack-remove" data-remove-member-item="${escapeHtml(item.id)}" data-member-id="${escapeHtml(member.id)}">Remove</button>
+                    </span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>`;
+
+        const dontsHtml = member.whatNotToBring.map(d => `
+          <li>${escapeHtml(d)}</li>
+        `).join('');
+
+        return `
+          <article class="member-card">
+            <div class="member-card-head">
+              <h3 class="member-card-title">${escapeHtml(member.name)}</h3>
+              <p class="member-card-sub">${escapeHtml(member.subtitle)}</p>
+            </div>
+
+            <div>
+              <h4 class="member-subhead">Packing Checklist</h4>
+              ${itemsHtml}
+              <form class="pack-add-form" data-add-member-form="${escapeHtml(member.id)}">
+                <input
+                  type="text"
+                  class="pack-input"
+                  placeholder="Add an item for ${escapeHtml(member.name)}..."
+                  aria-label="Add packing item for ${escapeHtml(member.name)}"
+                >
+                <button type="submit" class="btn">Add Item</button>
+              </form>
+            </div>
+
+            <div class="member-dont-panel">
+              <h4 class="member-dont-title">What Not to Bring &middot; ${escapeHtml(member.name)}</h4>
+              <ul class="member-dont-list">
+                ${dontsHtml}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input.member-check-input').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const checkId = e.target.dataset.checkId;
+          state.memberChecks[checkId] = e.target.checked;
+          const row = e.target.closest('.editable-pack-row');
+          if (row) {
+            row.classList.toggle('is-checked', e.target.checked);
+          }
+          renderPlanner();
+        });
+      });
+
+      container.querySelectorAll('button[data-edit-member-item]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.editingPackItemId = btn.dataset.editMemberItem;
+          renderSharedPacking();
+          renderMemberPacking();
+          const input = container.querySelector(`form[data-save-member-item="${btn.dataset.editMemberItem}"] input`);
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        });
+      });
+
+      container.querySelectorAll('button[data-cancel-member-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.editingPackItemId = null;
+          renderMemberPacking();
+        });
+      });
+
+      container.querySelectorAll('form[data-save-member-item]').forEach(form => {
+        const input = form.querySelector('input');
+        if (input) {
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              state.editingPackItemId = null;
+              renderMemberPacking();
+            }
+          });
+        }
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const itemId = form.dataset.saveMemberItem;
+          const memberId = form.dataset.memberId;
+          const val = input ? input.value.trim() : '';
+          if (val) {
+            const member = FAMILY_MEMBERS.find(m => m.id === memberId);
+            const item = member ? member.checklist.find(i => i.id === itemId) : null;
+            if (item) item.text = val;
+          }
+          state.editingPackItemId = null;
+          renderMemberPacking();
+          renderPlanner();
+        });
+      });
+
+      container.querySelectorAll('button[data-remove-member-item]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.dataset.removeMemberItem;
+          const memberId = btn.dataset.memberId;
+          const member = FAMILY_MEMBERS.find(m => m.id === memberId);
+          if (member) {
+            member.checklist = member.checklist.filter(i => i.id !== itemId);
+          }
+          delete state.memberChecks[itemId];
+          if (state.editingPackItemId === itemId) {
+            state.editingPackItemId = null;
+          }
+          renderMemberPacking();
+          renderPlanner();
+        });
+      });
+
+      container.querySelectorAll('form[data-add-member-form]').forEach(form => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const memberId = form.dataset.addMemberForm;
+          const input = form.querySelector('input');
+          const text = input ? input.value.trim() : '';
+          if (!text) return;
+          const member = FAMILY_MEMBERS.find(m => m.id === memberId);
+          if (member) {
+            member.checklist.push({ id: 'mem-custom-' + (nextCustomPackId++), text });
+          }
+          input.value = '';
+          renderMemberPacking();
+          renderPlanner();
+        });
+      });
+    }
+
+    function renderPrintSheet(relaxCount, mediumCount, activeCount) {
+      const sheet = document.getElementById('print-plan-sheet');
+      if (!sheet) return;
+
+      const portsHtml = PORTS.map(port => {
+        const prim = getExcursionById(state.plan[port.id].primary);
+        const back = getExcursionById(state.plan[port.id].backup);
+
+        return `
+          <div class="print-port-card">
+            <div class="print-port-heading">
+              <strong>${escapeHtml(port.date)} &middot; ${escapeHtml(port.name)}</strong>
+              <span>Ship in Port: ${escapeHtml(port.shipHours)}</span>
+            </div>
+            ${prim ? `
+              <p class="print-pick-line">
+                <strong>&#9744; Primary Pick:</strong> ${escapeHtml(prim.title)}
+                (${escapeHtml(prim.energy)} &middot; ${escapeHtml(prim.bookingType)} &middot; &#9733; ${escapeHtml(prim.rating)} &middot; <strong>Back to Ship By: ${escapeHtml(prim.backBy)}</strong>)
+              </p>
+              <p class="print-pick-meta"><strong>Travel Time &amp; Considerations:</strong> ${escapeHtml(prim.risksAndMotion)}</p>
+              <p class="print-pick-meta"><strong>Booking Notes:</strong> ${escapeHtml(prim.bookingInstructions)}</p>
+            ` : `
+              <p class="print-pick-line"><strong>&#9744; Primary Pick:</strong> <em>Not yet selected</em></p>
+            `}
+            ${back ? `
+              <p class="print-pick-line">
+                <strong>&#9744; Backup Pick:</strong> ${escapeHtml(back.title)}
+                (${escapeHtml(back.energy)} &middot; Back to Ship By: ${escapeHtml(back.backBy)})
+              </p>
+            ` : `
+              <p class="print-pick-line"><strong>&#9744; Backup Pick:</strong> <em>None selected</em></p>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      const membersPrintHtml = FAMILY_MEMBERS.map(member => {
+        const checksHtml = member.checklist.length === 0
+          ? `<li><em>No items listed</em></li>`
+          : member.checklist.map(item => {
+              const box = state.memberChecks[item.id] ? '&#9745;' : '&#9744;';
+              return `<li>${box} ${escapeHtml(item.text)}</li>`;
+            }).join('');
+        const dontsHtml = member.whatNotToBring.map(d => `<li>${escapeHtml(d)}</li>`).join('');
+        return `
+          <div class="print-member-box">
+            <h3>${escapeHtml(member.name)} &mdash; ${escapeHtml(member.subtitle)}</h3>
+            <h4>Packing Checklist</h4>
+            <ul style="list-style:none;padding-left:2px;">${checksHtml}</ul>
+            <h4 class="dont-h4">What Not to Bring (${escapeHtml(member.name)})</h4>
+            <ul>${dontsHtml}</ul>
+          </div>
+        `;
+      }).join('');
+
+      const sharedPrintHtml = SHARED_PACKING_CATEGORIES.map(cat =>
+        cat.items.map(item => `<li><strong>${escapeHtml(cat.title)}:</strong> ${escapeHtml(item.text)}</li>`).join('')
+      ).join('');
+
+      sheet.innerHTML = `
+        <div class="print-header">
+          <h1>Cruise Excursion Plan &amp; Prep Checklist</h1>
+          <p>Celebrity Cruises &middot; Dec 12–22 (Roundtrip Fort Lauderdale) &middot; Family Shore-Day Itinerary</p>
+        </div>
+        <div class="print-balance-strip">
+          Weekly Energy Mix (Primary Picks): ${relaxCount} Relaxing &nbsp;|&nbsp; ${mediumCount} Medium &nbsp;|&nbsp; ${activeCount} Active
+        </div>
+        ${portsHtml}
+        <div class="print-reminders">
+          <h2>Pre-Cruise Preparation Tasks</h2>
+          <ul>
+            <li><strong>60–90+ Days Out:</strong> Verify all 4 passports, reserve limited-capacity tours early (Sandy Hoofs morning private ride w/ rider weights, Stingray City 9:00 AM slot, or St. Kitts Scenic Railway), and plan a Dec 11 Fort Lauderdale arrival.</li>
+            <li><strong>45 Days Out (~Oct 28):</strong> Check in via the Celebrity Cruises App or website to claim your Port Everglades arrival window, upload security headshots, link your onboard expense card, and save Xpress Passes offline.</li>
+            <li><strong>2–3 Weeks Out:</strong> Print Electronic Luggage Tags (attach Dec 12 morning after flights), withdraw small USD bills ($1–$20) for port taxis, stock Dramamine/reef sunscreen, and test-fit snorkel masks &amp; shoes.</li>
+            <li><strong>24–72 Hours Out &amp; Dec 12 Morning:</strong> Complete the App Health Questionnaire (24 hrs out) &amp; Muster 2.0 video, lock a watch to Ship Time, and carry passports, Xpress Passes, meds &amp; Day-1 swimwear onboard.</li>
+          </ul>
+        </div>
+        <div class="print-reminders">
+          <h2>Dramamine &amp; Port-Buffer Reminders</h2>
+          <ul>
+            <li>&#9744; <strong>Dramamine Timing:</strong> Give less-drowsy/kids Dramamine 45–60 min before disembarking on winding mountain-road or boat/ferry days.</li>
+            <li>&#9744; <strong>Ship-Time Alarm:</strong> Keep watches/phones locked to Ship Time and set an alarm 45 min before each port&rsquo;s &ldquo;Back to Ship By&rdquo; target (especially Antigua&rsquo;s early 4:00 PM departure on Dec 16).</li>
+            <li>&#9744; <strong>Final Booking Check:</strong> Re-verify live availability, current operator rules (such as Sandy Hoofs&rsquo; 220 lb rider limit), and 24-hour cancellation policies prior to sailing.</li>
+          </ul>
+        </div>
+        <h2 class="print-members-heading">Individual Family Member Packing Checklists &amp; What Not to Bring</h2>
+        <div class="print-members-grid">
+          ${membersPrintHtml}
+        </div>
+        <div class="print-lists-grid">
+          <div class="print-list-box">
+            <h2>Packing List</h2>
+            <ul>
+              ${sharedPrintHtml || '<li><em>No shared items listed</em></li>'}
+            </ul>
+          </div>
+          <div class="print-list-box">
+            <h2>What Not to Bring</h2>
+            <ul>
+              <li><strong>Illegal in Ports:</strong> Camouflage clothing/hats/bags (illegal in Antigua, Barbados, St. Lucia &amp; St. Kitts), CBD/THC products &amp; unauthorized drones.</li>
+              <li><strong>Confiscated Onboard:</strong> Surge protectors, multi-plug AC power strips, extension cords, clothes irons, garment steamers, kettles, candles &amp; blades over 4&Prime;.</li>
+              <li><strong>Leave Behind Ashore:</strong> Chemical oxybenzone sunscreens, flip-flops-only on horseback day, flashy jewelry, $50/$100 bills for taxis &amp; swimwear without a cover-up in town.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncFilterChips() {
+      document.querySelectorAll('#port-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.port === state.portFilter);
+      });
+      document.querySelectorAll('#energy-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.energy === state.energyFilter);
+      });
+      document.querySelectorAll('#booking-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.booking === state.bookingFilter);
+      });
+      document.querySelectorAll('#member-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.member === state.memberFilter);
+      });
+    }
+
+    function syncMobileTabs() {
+      const browseSec = document.getElementById('browse-section');
+      const planSec = document.getElementById('plan-section');
+      const prepSec = document.getElementById('prep-section');
+      const packingSec = document.getElementById('packing-section');
+      const tabBrowse = document.getElementById('tab-browse');
+      const tabPlan = document.getElementById('tab-plan');
+      const tabPrep = document.getElementById('tab-prep');
+      const tabPacking = document.getElementById('tab-packing');
+
+      browseSec.classList.toggle('view-hidden-mobile', state.mobileTab !== 'browse');
+      planSec.classList.toggle('view-hidden-mobile', state.mobileTab !== 'plan');
+      prepSec.classList.toggle('view-hidden-mobile', state.mobileTab !== 'prep');
+      packingSec.classList.toggle('view-hidden-mobile', state.mobileTab !== 'packing');
+
+      tabBrowse.classList.toggle('active', state.mobileTab === 'browse');
+      tabBrowse.setAttribute('aria-pressed', state.mobileTab === 'browse' ? 'true' : 'false');
+
+      tabPlan.classList.toggle('active', state.mobileTab === 'plan');
+      tabPlan.setAttribute('aria-pressed', state.mobileTab === 'plan' ? 'true' : 'false');
+
+      tabPrep.classList.toggle('active', state.mobileTab === 'prep');
+      tabPrep.setAttribute('aria-pressed', state.mobileTab === 'prep' ? 'true' : 'false');
+
+      tabPacking.classList.toggle('active', state.mobileTab === 'packing');
+      tabPacking.setAttribute('aria-pressed', state.mobileTab === 'packing' ? 'true' : 'false');
+    }
+
+    function renderAll() {
+      renderCards();
+      renderSharedPacking();
+      renderMemberPacking();
+      renderPlanner();
+    }
+
+    // Wire Up Event Listeners
+    document.querySelectorAll('#port-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.portFilter = btn.dataset.port;
+        syncFilterChips();
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll('#energy-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.energyFilter = btn.dataset.energy;
+        syncFilterChips();
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll('#booking-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bookingFilter = btn.dataset.booking;
+        syncFilterChips();
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll('#member-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.memberFilter = btn.dataset.member;
+        syncFilterChips();
+        renderMemberPacking();
+      });
+    });
+
+    document.getElementById('reset-member-checks-btn').addEventListener('click', () => {
+      state.memberChecks = {};
+      renderMemberPacking();
+      renderPlanner();
+    });
+
+    document.getElementById('tab-browse').addEventListener('click', () => {
+      state.mobileTab = 'browse';
+      syncMobileTabs();
+    });
+
+    document.getElementById('tab-plan').addEventListener('click', () => {
+      state.mobileTab = 'plan';
+      syncMobileTabs();
+    });
+
+    document.getElementById('tab-prep').addEventListener('click', () => {
+      state.mobileTab = 'prep';
+      syncMobileTabs();
+    });
+
+    document.getElementById('tab-packing').addEventListener('click', () => {
+      state.mobileTab = 'packing';
+      syncMobileTabs();
+    });
+
+    document.getElementById('clear-plan-btn').addEventListener('click', () => {
+      Object.keys(state.plan).forEach(k => {
+        state.plan[k].primary = '';
+        state.plan[k].backup = '';
+      });
+      renderAll();
+    });
+
+    document.getElementById('copy-checklist-btn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const textarea = document.getElementById('checklist-output');
+      const text = textarea.value;
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          textarea.focus();
+          textarea.select();
+          copied = document.execCommand('copy');
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      const originalLabel = 'Copy Summary Checklist';
+      btn.textContent = copied ? 'Copied Checklist ✓' : 'Checklist Selected — Press Ctrl/Cmd+C';
+      setTimeout(() => {
+        btn.textContent = originalLabel;
+      }, 2200);
+    });
+
+    document.getElementById('print-plan-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Initial Render
+    renderAll();
+  </script>
+</body>
+</html>

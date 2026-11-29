@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI PM Learning Plan v3.9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --slate: #132238;
+      --slate-light: #1A2E40;
+      --gold: #F59E0B;
+      --gold-hover: #D97706;
+      --gold-text: #B45309;
+      --gold-soft: #FEF3C7;
+      --light-bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --dark-text: #0F172A;
+      --light-text: #475569;
+      --subtle-text: #64748B;
+      --green: #16A34A;
+      --green-bg: #F0FDF4;
+      --green-border: #BBF7D0;
+      --purple-role: #6B21A8;
+      --purple-bg: #FAF5FF;
+      --child-line: #60A5FA;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(19, 34, 56, 0.06), 0 1px 3px rgba(19, 34, 56, 0.04);
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: var(--font);
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .sheet {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* STONESIDE MASTER HEADER */
+    .brand-header {
+      background-color: var(--slate);
+      color: var(--white);
+      border-bottom: 4px solid var(--gold);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-dark {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow-light {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-text);
+      margin-bottom: 4px;
+    }
+
+    .brand-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .version-pill {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-stat {
+      font-size: 12px;
+      color: #E2E8F0;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .meta-stat strong {
+      color: var(--gold);
+      font-family: var(--mono);
+    }
+
+    /* QUICK NAV */
+    .section-nav {
+      background: var(--light-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-light);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      border-color: var(--gold);
+      color: var(--slate);
+      background: var(--gold-soft);
+      outline: none;
+    }
+
+    .reset-btn {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle-text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover,
+    .reset-btn:focus-visible {
+      color: var(--slate);
+      border-color: var(--slate);
+      background: var(--white);
+      outline: none;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-light);
+      white-space: nowrap;
+    }
+
+    .progress-label strong {
+      font-family: var(--mono);
+      color: var(--gold-text);
+    }
+
+    .progress-track {
+      width: 120px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .progress-fill.complete {
+      background: var(--green);
+    }
+
+    /* MAIN CONTENT BODY */
+    .content-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* EXECUTIVE BANNER */
+    .exec-banner {
+      background: var(--slate);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-left: 5px solid var(--gold);
+    }
+
+    .exec-banner h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .exec-banner p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #E2E8F0;
+      line-height: 1.65;
+    }
+
+    .exec-banner p:last-child {
+      margin-bottom: 0;
+    }
+
+    .exec-callout {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--child-line);
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .exec-callout strong {
+      color: var(--gold);
+    }
+
+    /* SECTION HEADERS */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--slate-light);
+    }
+
+    .pace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pace-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subtle-text);
+      font-family: var(--mono);
+    }
+
+    .buffer-toggle-btn {
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-light);
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .buffer-toggle-btn:hover,
+    .buffer-toggle-btn:focus-visible {
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .buffer-toggle-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border-color: var(--gold);
+    }
+
+    /* COURSERA COURSE PLAN CARDS */
+    .course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .task-row:hover {
+      border-color: #CBD5E1;
+    }
+
+    .task-row.completed {
+      background-color: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .task-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border: 2px solid var(--subtle-text);
+      border-radius: 5px;
+      background: var(--white);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .task-checkbox:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .task-checkbox:checked {
+      background-color: var(--green);
+      border-color: var(--green);
+    }
+
+    .task-checkbox:checked::after {
+      content: "";
+      width: 6px;
+      height: 10px;
+      border: solid var(--white);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: var(--slate);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .admin-badge {
+      background: var(--purple-bg);
+      color: var(--purple-role);
+      border: 1px solid #E9D5FF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .prune-badge {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .date-badge {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .date-badge[contenteditable]:hover {
+      border-color: var(--gold);
+      cursor: text;
+    }
+
+    .date-badge[contenteditable]:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    .sprint-capstone {
+      margin: 10px 0 12px;
+      padding: 10px 14px;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--child-line);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: var(--light-text);
+      line-height: 1.5;
+    }
+
+    .sprint-capstone strong {
+      color: var(--slate);
+    }
+
+    .sprint-capstone code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--slate-light);
+    }
+
+    .ibm-subdetails {
+      margin: 0 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--light-bg);
+      overflow: hidden;
+    }
+
+    .ibm-subsummary {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-light);
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .ibm-subsummary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ibm-subsummary-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle-text);
+    }
+
+    .ibm-sublist {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+
+    .ibm-subitem {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--dark-text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ibm-subitem:hover {
+      border-color: #CBD5E1;
+    }
+
+    .ibm-subitem.completed {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #14532D;
+    }
+
+    .ibm-subitem .task-checkbox {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .ibm-subitem .task-checkbox:checked::after {
+      width: 5px;
+      height: 8px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .sub-course-meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-text);
+      margin-top: 2px;
+    }
+
+    .sub-course-meta.fast {
+      color: var(--purple-role);
+    }
+
+    .task-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-light);
+    }
+
+    .task-row.completed .task-title {
+      color: #166534;
+    }
+
+    .provider-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--subtle-text);
+      margin-bottom: 6px;
+    }
+
+    .task-desc {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--light-text);
+    }
+
+    .course-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-text);
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .course-link:hover,
+    .course-link:focus-visible {
+      color: var(--slate);
+      border-bottom-color: var(--slate);
+      outline: none;
+    }
+
+    /* OPTIONAL REFERENCE BOX */
+    .ref-box {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--light-text);
+    }
+
+    .ref-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .ref-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .ref-item strong {
+      display: block;
+      color: var(--dark-text);
+      margin-bottom: 4px;
+    }
+
+    /* 4-PHASE ROADMAP */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 16px;
+    }
+
+    .phase-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--slate);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-card.highlight-gold {
+      border-top-color: var(--gold);
+    }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .phase-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-light);
+    }
+
+    .phase-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mini-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--light-bg);
+      font-size: 13.5px;
+      color: var(--dark-text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-task:hover {
+      border-color: #CBD5E1;
+    }
+
+    .mini-task.completed {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #14532D;
+    }
+
+    .mini-task input[type="checkbox"] {
+      margin-top: 2px;
+    }
+
+    /* ECONOMICS & GUARDRAILS */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-light);
+    }
+
+    .ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .ledger-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      color: var(--light-text);
+    }
+
+    .ledger-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    .ledger-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--dark-text);
+      white-space: nowrap;
+    }
+
+    .guardrail-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--light-text);
+    }
+
+    .guardrail-list strong {
+      color: var(--dark-text);
+    }
+
+    /* QUALIFYING QUESTIONS CALIBRATION */
+    .qual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .qual-item {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qual-item label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-light);
+      line-height: 1.4;
+    }
+
+    .qual-helper {
+      font-size: 12px;
+      color: var(--subtle-text);
+      margin: 0;
+    }
+
+    .qual-input {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--dark-text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qual-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .qual-textarea {
+      resize: vertical;
+      min-height: 60px;
+      line-height: 1.45;
+      overflow-y: hidden;
+    }
+
+    /* COMP & PTO NEGOTIATION CARD */
+    .comp-card {
+      background: var(--slate);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comp-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .comp-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .comp-tier {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .comp-range {
+      display: block;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .comp-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .pto-script-box {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--child-line);
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      color: #E2E8F0;
+    }
+
+    .pto-script-box strong {
+      color: var(--gold);
+    }
+
+    /* PORTFOLIO ARTIFACT CARDS */
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .artifact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--slate);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .artifact-card:hover {
+      border-color: #CBD5E1;
+    }
+
+    .artifact-card.completed {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      border-top-color: var(--green);
+    }
+
+    .artifact-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .artifact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .artifact-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold-text);
+    }
+
+    .artifact-due {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--subtle-text);
+    }
+
+    .artifact-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-light);
+      line-height: 1.3;
+    }
+
+    .artifact-card.completed .artifact-title {
+      color: #166534;
+    }
+
+    .artifact-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--light-text);
+      line-height: 1.55;
+    }
+
+    .ats-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .ats-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      color: var(--slate-light);
+    }
+
+    /* AUDIT & RISK TABLES */
+    .risk-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .risk-card-head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .risk-card-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-light);
+    }
+
+    .risk-table-wrap {
+      overflow-x: auto;
+    }
+
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .risk-table th {
+      background: var(--light-bg);
+      color: var(--slate-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .risk-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--light-text);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .risk-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .risk-table tbody tr:hover {
+      background: var(--light-bg);
+    }
+
+    .risk-table td strong {
+      color: var(--dark-text);
+    }
+
+    .sev-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sev-high {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .sev-med {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid #FDE68A;
+    }
+
+    .sev-fit {
+      background: var(--green-bg);
+      color: #15803D;
+      border: 1px solid var(--green-border);
+    }
+
+    .matrix-tip-bar {
+      padding: 12px 18px;
+      background: var(--light-bg);
+      border-top: 1px solid var(--border);
+      border-left: 4px solid var(--child-line);
+      font-size: 13px;
+      color: var(--light-text);
+      line-height: 1.55;
+    }
+
+    .matrix-tip-bar strong {
+      color: var(--slate);
+    }
+
+    /* FOOTER */
+    .sheet-footer {
+      background: var(--light-bg);
+      border-top: 2px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--subtle-text);
+    }
+
+    .footer-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--dark-text);
+      font-weight: 600;
+    }
+
+    .action-tag {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 8px 32px;
+      }
+      .brand-header,
+      .section-nav,
+      .content-body,
+      .sheet-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .header-meta {
+        align-items: flex-start;
+      }
+      .meta-stat {
+        text-align: left;
+      }
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.4in;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 12px;
+      }
+      .sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .avoid-break,
+      .task-row,
+      .artifact-card,
+      .phase-card,
+      .info-card,
+      .comp-card,
+      .risk-card,
+      .qual-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .qual-textarea {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+    code { font-family: var(--mono); font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<main class="sheet">
+  <header class="brand-header">
+    <div class="brand-lockup">
+      <div class="brand-icon-wrap">
+        <svg viewBox="0 0 100 100" width="34" height="34" role="img" aria-label="Plan icon">
+          <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="rgba(245, 158, 11, 0.08)" stroke="#F59E0B" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M31 65 L50 48 L69 65" fill="none" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 48 V24" fill="none" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M38 35 L50 23 L62 35" fill="none" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="65" r="5.5" fill="#60A5FA"/><circle cx="69" cy="65" r="5.5" fill="#60A5FA"/><circle cx="50" cy="48" r="5.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow-dark">THD Hybrid AI PM Curriculum</span>
+        <h1>AI Product Leadership Learning Plan</h1>
+        <p class="header-sub">Daniel Derk • Sr. Business Analyst / Product Manager, Measure Apps</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="version-pill">Version 3.9 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
+    </div>
+  </header>
+  <nav class="section-nav no-print" aria-label="Document Sections">
+    <div class="nav-links"><a href="#course-plan">1. Sprints</a><a href="#artifacts">2. Capstones</a><a href="#roadmap">3. Roadmap</a><a href="#readiness">4. Readiness</a><a href="#qualifying">5. Notes</a></div>
+    <div class="nav-controls">
+      <div class="progress-cluster" aria-live="polite">
+        <span class="progress-label" id="milestoneProgressLabel"><strong>0</strong> Milestones</span>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuenow="0" id="milestoneProgressBar"><div class="progress-fill" id="milestoneProgressFill"></div></div>
+      </div>
+      <button type="button" id="exportBtn" class="reset-btn" title="Download a JSON backup of checkmarks, dates and notes">Export</button>
+      <button type="button" id="importBtn" class="reset-btn" title="Restore from a JSON backup">Import</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" id="resetChecklistBtn" class="reset-btn">Clear Checkmarks</button>
+    </div>
+  </nav>
+  <div class="content-body">
+    <section class="exec-banner avoid-break">
+      <span class="eyebrow-dark">Executive Objective</span>
+      <h2>Master Technical AI/API Evals and Be Ready for the Jan 2027 Internal Window</h2>
+      <p>Built on your verified production baseline (<strong>93.8% MEASPRO backlog ownership</strong> across 2,841/3,028 Jira issues, <strong>125,000-row / 28-rule validator</strong>, <strong>-46.7% ServiceNow queue drop</strong>, <strong>32.4s / 96.6% Digital Blueprint AI POC</strong>, and <strong>7,674-asset myApron HRKB audit</strong>). Fast-track past basic PM theory to master <em>RAG Evals</em>, <em>OpenAPI/batch contracts</em>, <em>XP/TDD gates</em>, and <em>"mindful friction"</em> AI UX.</p>
+      <div class="exec-callout"><strong>Core AI Leadership Mission Statement:</strong> &ldquo;I am building practical AI expertise so I can lead responsible AI adoption, evaluate platforms confidently, and translate AI capabilities into better decisions, stronger execution, and measurable impact.&rdquo;</div>
+      <div class="exec-callout"><strong>Bandwidth Guardrail:</strong> Protect an <strong>8-hour/week</strong> ceiling (3 weeknights + Saturday morning).</div>
+    </section>
+
+    <section id="course-plan" class="section-block">
+      <div class="section-head">
+        <div><span class="eyebrow-light">Technical Modules + Paired Capstones</span><h2>1. AI PM Learning Sprints (Starting Nov 29, 2026)</h2></div>
+        <div class="pace-controls">
+          <span class="pace-note">Pace: ~8 hrs / wk</span>
+          <button type="button" id="holidayBufferBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Shift December–February sprints to absorb the holidays. Your custom dates are kept.">Holiday Buffer (Jan 4): Off</button>
+        </div>
+      </div>
+      <div class="course-list">
+
+        <div class="task-row avoid-break" data-task-id="course-1" data-next="Sprint 1: TruEra/LlamaIndex RAG Triad Evals (2h free) + skim GenAI for Everyone ROI framing (~2h).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-1" aria-label="Mark Sprint 1 completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span><span class="admin-badge">~6 Hours Total</span><span class="prune-badge">4h Intro Pruned</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c1" data-default-date="Nov 29 – Dec 6, 2026" data-buffer-date="Nov 29 – Dec 6, 2026" title="Click to customize target dates">Nov 29 – Dec 6, 2026</span>
+            </div>
+            <h3 class="task-title">Building &amp; Evaluating Advanced RAG + Advanced RAG Patterns (+ 2h GenAI ROI Skim)</h3>
+            <div class="provider-line">DeepLearning.AI / TruEra &amp; LlamaIndex (2h Free) + Coursera (2h) + Andrew Ng (2h Skim)</div>
+            <p class="task-desc"><strong>Replaces Generic Intro Week:</strong> Spend 2h skimming Andrew Ng's executive ROI framing, then go straight into the <strong>RAG Triad (Context Relevance, Groundedness, Answer Relevance)</strong>, Corrective/Self-RAG validation, A/B architecture testing, and latency-vs.-cost trade-offs.</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 1:</strong> Run your 10-ticket <code>Project Measure Support Agent</code> benchmark—grading <code>precision</code>, <code>context recall</code>, <code>faithfulness</code>, <code>router tool-selection accuracy</code>, <code>p95 latency</code>, and <code>handle-time compression %</code>.</div>
+            <div class="badge-row">
+              <a class="course-link" href="https://www.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener">TruEra/LlamaIndex RAG Evals (2h) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-patterns" target="_blank" rel="noopener">Advanced RAG Patterns (2h) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/learn/generative-ai-for-everyone" target="_blank" rel="noopener">GenAI for Everyone (Modules 2–3 Skim) &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-2a" data-next="Sprint 2A: Clear IBM Courses 1–4 graded quizzes (~5h).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-2a" aria-label="Mark Sprint 2A completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 2A • Quiz Bypass</span><span class="admin-badge">~5 Hours (Test-Out Only)</span><span class="prune-badge">~63h PM Basics Skipped</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2a" data-default-date="Dec 7 – Dec 13, 2026" data-buffer-date="Dec 7 – Dec 14, 2026" title="Click to customize target dates">Dec 7 – Dec 13, 2026</span>
+            </div>
+            <h3 class="task-title">IBM AI PM Certificate — Courses 1–4 Quiz Bypass</h3>
+            <div class="provider-line">IBM AI PM Certificate (Part 1 Bypass)</div>
+            <p class="task-desc"><strong>Light week (~5h of 8h):</strong> Take only the graded quizzes for Courses 1–4—your 7+ years of Dual-Track Agile covers the lecture content. Use any spare time to preview Sprint 2B. TDD/BDD now has its own sprint (2C) after the certificate is locked.</p>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Sprint 2A (<span data-count-for="course-2a">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="ibm-1" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>1. PM: An Introduction</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-2" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>2. PM: Foundations &amp; Stakeholder Collaboration</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-3" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>3. PM: Initial Product Strategy and Plan</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-4" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>4. PM: Developing and Delivering a New Product</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span></label>
+              </div>
+            </details>
+            <a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener">Open on Coursera: IBM AI PM Certificate (Courses 1–4) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-2b" data-next="Sprint 2B: IBM AI PM Certificate Courses 5–10 (credential #1).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-2b" aria-label="Mark Sprint 2B completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 2B • Credential #1 Lock</span><span class="admin-badge">~18–20 Hours (Courses 5–10)</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2b" data-default-date="Dec 14 – Dec 31, 2026" data-buffer-date="Dec 15, 2026 – Jan 4, 2027" title="Click to customize target dates">Dec 14 – Dec 31, 2026</span>
+            </div>
+            <h3 class="task-title">IBM AI Product Manager Certificate — Courses 5–10 (Foundation Models, Strategy &amp; Lifecycle)</h3>
+            <div class="provider-line">IBM Professional Certificate (Headline Credential Before the Jan 2027 Window)</div>
+            <p class="task-desc"><strong>Primary December Priority:</strong> Skim Course 7's intro prompting; go deep on <em>Course 5 ML classification/anomaly framing</em>, <em>Course 8 foundation model cost/latency trade-offs</em>, and <em>Course 9 AI product lifecycle &amp; competitive analysis</em>.</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 4 (part 1):</strong> Draft the 1-page <code>Enterprise AI/ML Platform &amp; ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean.</div>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Courses 5–10 (<span data-count-for="course-2b">0/6</span> Completed)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="ibm-5" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>5. AI Foundations: How Artificial Intelligence Works</strong><span class="sub-course-meta">Deep Dive • ML vs. LLM Problem Framing</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-6" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>6. Generative AI Essentials: Fundamentals to Real-World</strong><span class="sub-course-meta">Fast Pass • Enterprise Decision Support</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-7" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>7. Prompt Engineering for Generative AI</strong><span class="sub-course-meta fast">2x Skim Basics • Focus on watsonx Labs</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-8" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>8. Generative AI: Foundation Models and Platforms</strong><span class="sub-course-meta">Deep Dive • Latency, Token Cost &amp; IBM Cloud</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-9" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>9. Product Management: Building AI-Powered Products</strong><span class="sub-course-meta">Deep Dive • AI Lifecycle &amp; Competitive Landscape</span></span></label>
+                <label class="ibm-subitem" data-sub-id="ibm-10" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>10. Generative AI: Supercharge Your PM Career</strong><span class="sub-course-meta">Deep Dive • Capstone &amp; Certificate Issuance</span></span></label>
+              </div>
+            </details>
+            <a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener">Open on Coursera: IBM AI Product Manager Professional Certificate &rarr;</a>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-2c" data-next="Sprint 2C: IBM Intro to TDD &amp; BDD, Modules 1, 2 &amp; 4 (~9–10h).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-2c" aria-label="Mark Sprint 2C completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 2C • XP / TDD &amp; BDD</span><span class="admin-badge">~9–10 Hours (Modules 1, 2 &amp; 4)</span><span class="prune-badge">Modules 3, 5 &amp; 6 Skipped</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2c" data-default-date="Jan 1 – Jan 10, 2027" data-buffer-date="Jan 5 – Jan 17, 2027" title="Click to customize target dates">Jan 1 – Jan 10, 2027</span>
+            </div>
+            <h3 class="task-title">IBM Introduction to Test &amp; Behavior Driven Development (TDD/BDD)</h3>
+            <div class="provider-line">IBM DevOps &amp; Software Engineering (~19h full course; ~9–10h for the selected modules)</div>
+            <p class="task-desc"><strong>Own sprint, within the cap (~6–7h/wk):</strong> Red-Green-Refactor, test fixtures and mocks, Given-When-Then specs, and CI/CD regression gates—so you can speak to THD's <strong>XP</strong> practices in January interviews.</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 2 (part 1):</strong> Convert 5 rules from your 28-rule validator and the <code>MEASPRO-3149</code> test automation backlog into <code>Given-When-Then</code> acceptance criteria + <code>CI/CD release gate</code> thresholds.</div>
+            <a class="course-link" href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener">Open on Coursera: IBM Intro to TDD &amp; BDD (Modules 1, 2 &amp; 4) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-thd" data-next="THD Insider Track: EA Paved Road pages, Claude at THD hub, and Balanced Team AI-PDLC (~3 daytime hours).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-thd" aria-label="Mark THD Insider Track completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">THD Insider Track • Daytime</span><span class="admin-badge">~3 Workday Hours Total</span><span class="prune-badge">myApron AI Hub Basics Skipped</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-cthd" data-default-date="Dec 1 – Dec 31, 2026 (Daytime)" data-buffer-date="Dec 1, 2026 – Jan 4, 2027 (Daytime)" title="Click to customize target dates">Dec 1 – Dec 31, 2026 (Daytime)</span>
+            </div>
+            <h3 class="task-title">THD Enterprise Architecture "Paved Road", Claude Evals/Tokenomics &amp; AI-PDLC</h3>
+            <div class="provider-line">THD SharePoint: Enterprise Architecture (45m) + AI Doers / Anthropic Skilljar (2h) + Balanced Team (20m)</div>
+            <p class="task-desc"><strong>Insider Complement to the Coursera Core:</strong> (1) EA's <strong>3-Tier Agentic Bridge</strong> (<em>Tier 1 Gemini Enterprise / Agentspace</em> read-only unless <code>PSRB</code>-approved &rarr; <em>Tier 2/3 Google ADK</em> on <code>Magic Forge</code> GKE + approved vendor <code>MCP</code>), Vertex AI <code>BPML</code> CI/CD, and GA model / Legal gates; (2) Anthropic's <em>AI Fluency: Framework and Foundations</em> + THD's internal <em>Tokenomics</em> session; (3) THD's 5D <code>AI-PDLC</code> alongside Dual-Track Agile.</p>
+            <div class="sprint-capstone"><strong>Visibility Play:</strong> Book a <strong>10-minute demo slot at Wednesday 1:00 PM ET Claude Office Hours</strong> (<code>#claude-community</code>) in Dec/early Jan to showcase a validation/triage workflow to Orange AI leadership.</div>
+            <div class="badge-row">
+              <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Tools-%26-Services.aspx?web=1" target="_blank" rel="noopener">EA: AI Tools &amp; Services (45m) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Agents-%26-Generative-AI.aspx?web=1" target="_blank" rel="noopener">EA: AI Agents &amp; GenAI &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://portal.homedepot.com/sites/ai_doers/SitePages/Claude-at-The-Home-Depot.aspx?web=1" target="_blank" rel="noopener">Claude at THD Hub (2h) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://portal.homedepot.com/sites/balancedteam/SitePages/AI-Toolkit.aspx?web=1" target="_blank" rel="noopener">Balanced Team AI-PDLC (20m) &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-3" data-next="Sprint 3: Duke Managing ML Projects (Course 2) + Human Factors in AI (Course 3).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-3" aria-label="Mark Sprint 3 completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 3 • Prod ML &amp; AI UX</span><span class="admin-badge">~24 Hours (Duke Courses 2 &amp; 3)</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c3" data-default-date="Jan 11 – Jan 31, 2027" data-buffer-date="Jan 18 – Feb 7, 2027" title="Click to customize target dates">Jan 11 – Jan 31, 2027</span>
+            </div>
+            <h3 class="task-title">Duke AI PM: Managing ML Projects (Course 2) + Human Factors in AI (Course 3)</h3>
+            <div class="provider-line">Duke University Pratt School of Engineering (Skip Course 1 ML Math Intro)</div>
+            <p class="task-desc"><strong>Prod ML + "Mindful Friction" UX:</strong> Course 2 covers <strong>CRISP-DM, offline vs. online evaluation, data pipelines, and drift monitoring</strong>. Course 3 covers <strong>communicating model uncertainty, AI capability boundaries, and human-in-the-loop UX</strong>.</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 2 (part 2):</strong> Author the <code>Mindful Friction UX &amp; Drift Monitoring Spec</code> for Digital Blueprint &amp; Measure Support (deterministic math boundaries + 1-click HITL dispatch verification).</div>
+            <div class="badge-row">
+              <a class="course-link" href="https://www.coursera.org/learn/managing-machine-learning-projects" target="_blank" rel="noopener">Duke Course 2: Managing ML Projects &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/specializations/ai-product-management-duke" target="_blank" rel="noopener">Duke Specialization (Course 3) &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-4" data-next="Sprint 4: Apigee API Design (Modules 1, 2 &amp; 4) + GCP data modules + Create GenAI Apps on GCP.">
+          <input type="checkbox" class="task-checkbox" id="chk-course-4" aria-label="Mark Sprint 4 completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 4 • REST APIs &amp; GCP Pipelines</span><span class="admin-badge">~18 Hours (Selective Modules)</span><span class="prune-badge">Skip Generic Cloud Intro</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c4" data-default-date="Feb 1 – Feb 21, 2027" data-buffer-date="Feb 8 – Feb 28, 2027" title="Click to customize target dates">Feb 1 – Feb 21, 2027</span>
+            </div>
+            <h3 class="task-title">API Design (Apigee OpenAPI) + GCP Data Transformation &amp; Create GenAI Apps on GCP</h3>
+            <div class="provider-line">Google Cloud (REST API Contracts, BigQuery Pipelines &amp; Production Vertex RAG)</div>
+            <p class="task-desc"><strong>APIs, Pipelines &amp; Production RAG:</strong> Modules 1, 2 &amp; 4 of <em>API Design with Apigee</em> (5h), <em>Exploring Data Transformation</em> &amp; <em>Innovating with GCP AI</em> from Digital Leader (6h), and a RAG build in <em>Create GenAI Apps on GCP</em> (7h).</p>
+            <div class="sprint-capstone"><strong>Paired Capstone 3:</strong> 1-page <code>OpenAPI Contract, Hybrid Metadata &amp; 30-Min PCF Batch Pipeline Spec</code> mapping <code>AIS iPad &rarr; BOS.json &rarr; Nathan DB &rarr; Salesforce/CAAT &rarr; EDI</code> with idempotency &amp; dead-letter retries.</div>
+            <div class="badge-row">
+              <a class="course-link" href="https://www.coursera.org/learn/api-design-apigee-gcp" target="_blank" rel="noopener">GCP API Design &amp; OpenAPI (Modules 1, 2, 4) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/learn/create-generative-ai-apps-on-google-cloud" target="_blank" rel="noopener">Create GenAI Apps on GCP (7h) &rarr;</a><span>&bull;</span>
+              <a class="course-link" href="https://www.coursera.org/professional-certificates/google-cloud-digital-leader-training" target="_blank" rel="noopener">GCP Data &amp; AI Modules &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-row avoid-break" data-task-id="course-5" data-next="Sprint 5: ChatGPT &amp; Zapier Modules 2 &amp; 3 (webhooks and agent actions).">
+          <input type="checkbox" class="task-checkbox" id="chk-course-5" aria-label="Mark Sprint 5 completed">
+          <div class="task-body">
+            <div class="task-top">
+              <div class="badge-row"><span class="step-badge">Sprint 5 • Webhook Orchestration</span><span class="admin-badge">~4 Hours (Modules 2 &amp; 3 Only)</span><span class="prune-badge">~5h Agent Overlap Cut</span></div>
+              <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c5" data-default-date="Feb 22 – Mar 7, 2027" data-buffer-date="Mar 1 – Mar 14, 2027" title="Click to customize target dates">Feb 22 – Mar 7, 2027</span>
+            </div>
+            <h3 class="task-title">ChatGPT &amp; Zapier: Agentic AI (Modules 2 &amp; 3)</h3>
+            <div class="provider-line">Vanderbilt University (Modules 1 &amp; 4 Already Covered in DeepLearning.AI Agentic AI)</div>
+            <p class="task-desc"><strong>External Webhook Literacy:</strong> Take Module 2 (<em>Custom GPTs</em>) and Module 3 (<em>Building an Agent with Zapier</em>) to learn webhook/action triggers. Any hands-on practice build happens off THD systems.</p>
+            <a class="course-link" href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener">Open on Coursera: ChatGPT &amp; Zapier (Modules 2 &amp; 3) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-box avoid-break">
+        <h3>Technical Reference &amp; Summer 2027 "Credential #2" Shelf</h3>
+        <div>Production engineering references for hybrid search and multi-agent MCP architectures:</div>
+        <div class="ref-grid">
+          <div class="ref-item"><strong>Retrieval Augmented Generation (DeepLearning.AI on Coursera)</strong><span>Cherry-pick Module 2 (<em>BM25 + Semantic Hybrid Search &amp; Reciprocal Rank Fusion</em>) &amp; Module 5 (<em>Production RAG Logging</em>).</span><br><a class="course-link" href="https://www.coursera.org/learn/retrieval-augmented-generation-rag" target="_blank" rel="noopener">Coursera Link &rarr;</a></div>
+          <div class="ref-item"><strong>IBM RAG &amp; Agentic AI Professional Certificate</strong><span>Advanced series (Vector DBs, LangGraph, CrewAI, MCP). Optional Summer 2027 "Credential #2".</span><br><a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai" target="_blank" rel="noopener">Coursera Link &rarr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artifacts" class="section-block">
+      <div class="section-head">
+        <div><span class="eyebrow-light">Portfolio-Ready Specs &amp; ATS Keyword Mapping</span><h2>2. Capstone Artifacts</h2></div>
+        <span class="pace-note">4 Checkable Work Samples</span>
+      </div>
+      <div class="artifact-grid">
+        <label class="artifact-card avoid-break" data-task-id="art-1" data-next="Capstone 1: finish the 10-ticket Support Agent &amp; RAG Triad scorecard.">
+          <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 1 completed">
+          <div class="artifact-content">
+            <div class="artifact-meta"><span class="artifact-tag">Capstone 1 • Pillars 1 &amp; 2</span><span class="artifact-due">Sprint 1 • <span data-end-of="date-c1">Dec 6</span></span></div>
+            <h3 class="artifact-title">10-Ticket Support Agent &amp; RAG Triad Eval Scorecard</h3>
+            <p class="artifact-desc">Benchmarks 5 manual vs. 5 AI-assisted <code>measure_mobile_support</code> escalations across 23+ SOPs—scoring context recall, faithfulness, router accuracy, p95 latency, cost/query, and cycle-time compression %.</p>
+            <div class="ats-tags"><span class="ats-chip">RAG Evals</span><span class="ats-chip">Faithfulness</span><span class="ats-chip">Router Accuracy</span><span class="ats-chip">p95 Latency</span></div>
+          </div>
+        </label>
+        <label class="artifact-card avoid-break" data-task-id="art-2" data-next="Capstone 2: AI-PDLC, BDD gates &amp; Mindful Friction UX spec.">
+          <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 2 completed">
+          <div class="artifact-content">
+            <div class="artifact-meta"><span class="artifact-tag">Capstone 2 • Shared Core &amp; UX</span><span class="artifact-due">Sprints 2C &amp; 3 • <span data-end-of="date-c3">Jan 31</span></span></div>
+            <h3 class="artifact-title">AI-PDLC, XP/BDD Gates &amp; "Mindful Friction" UX Spec</h3>
+            <p class="artifact-desc">Pairs Dual-Track Agile with THD's 5D <code>AI-PDLC</code>—translating your 28-rule validator and 29-job Blueprint POC (96.6% approval) into Given-When-Then specs, CI/CD gates (<code>MEASPRO-3149</code>), and HITL UX.</p>
+            <div class="ats-tags"><span class="ats-chip">5D AI-PDLC</span><span class="ats-chip">XP / TDD / BDD</span><span class="ats-chip">Mindful Friction</span><span class="ats-chip">HITL UX</span></div>
+          </div>
+        </label>
+        <label class="artifact-card avoid-break" data-task-id="art-3" data-next="Capstone 3: OpenAPI contract, hybrid metadata &amp; batch sync spec.">
+          <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 3 completed">
+          <div class="artifact-content">
+            <div class="artifact-meta"><span class="artifact-tag">Capstone 3 • Pillars 2 &amp; 3</span><span class="artifact-due">Sprint 4 • <span data-end-of="date-c4">Feb 21</span></span></div>
+            <h3 class="artifact-title">OpenAPI Contract, Hybrid Metadata &amp; Batch Sync Spec</h3>
+            <p class="artifact-desc">1-page spec documenting <code>AIS iPad &rarr; BOS.json (30-min PCF batch) &rarr; Nathan DB &rarr; Salesforce/CAAT &rarr; EDI</code>, OpenAPI payload schemas, idempotency, dead-letter retries, and SQL + SOP hybrid metadata filters.</p>
+            <div class="ats-tags"><span class="ats-chip">REST / OpenAPI</span><span class="ats-chip">Hybrid Retrieval</span><span class="ats-chip">Idempotency</span><span class="ats-chip">Metadata Schema</span></div>
+          </div>
+        </label>
+        <label class="artifact-card avoid-break" data-task-id="art-4" data-next="Capstone 4: 3-Tier ADK / Magic Forge, BPML &amp; Tokenomics ROI brief.">
+          <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 4 completed">
+          <div class="artifact-content">
+            <div class="artifact-meta"><span class="artifact-tag">Capstone 4 • Pillar 4 &amp; Strategy</span><span class="artifact-due">Sprint 2B &amp; THD • <span data-end-of="date-c2b">Dec 31</span></span></div>
+            <h3 class="artifact-title">3-Tier ADK / Magic Forge, BPML &amp; Tokenomics ROI Brief</h3>
+            <p class="artifact-desc">Maps THD's Paved Road (<em>Tier 1 Agentspace</em> &rarr; <em>Tier 2/3 Google ADK on Magic Forge</em>, Vertex AI <code>BPML</code> CI/CD, <code>PSRB</code>/Legal gates &amp; output-token economics) with platform ROI comparisons.</p>
+            <div class="ats-tags"><span class="ats-chip">Magic Forge / ADK</span><span class="ats-chip">Vertex BPML</span><span class="ats-chip">PSRB &amp; Tokenomics</span><span class="ats-chip">Model Drift</span></div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section-block">
+      <div class="section-head">
+        <div><span class="eyebrow-light">Sequenced Execution Timeline</span><h2>3. Learning &amp; Internal Mobility Roadmap</h2></div>
+        <span class="pace-note">Nov 2026 – Summer 2027</span>
+      </div>
+      <div class="roadmap-grid">
+        <div class="phase-card highlight-gold avoid-break">
+          <div class="phase-head"><h3>Phase 1: Evals, IBM Lock &amp; Résumé V4</h3><span class="date-badge sync-date" data-default-date="Nov 29 – Dec 31, 2026" data-buffer-date="Nov 29, 2026 – Jan 4, 2027">Nov 29 – Dec 31, 2026</span></div>
+          <div class="phase-checklist">
+            <label class="mini-task" data-task-id="rm-1a"><input type="checkbox" class="task-checkbox"><span><strong>Finish Sprints 1, 2A, 2B + THD Track:</strong> RAG Triad Evals (<span data-end-of="date-c1">Dec 6</span>), IBM 1–4 quiz bypass (<span data-end-of="date-c2a">Dec 13</span>), full <em>IBM AI PM Certificate</em> (<span data-end-of="date-c2b">Dec 31</span>), and ~3h THD EA/Claude portals.</span></label>
+            <label class="mini-task" data-task-id="rm-1b"><input type="checkbox" class="task-checkbox"><span><strong>Lock Metrics + Book Claude Office Hours Demo:</strong> Close your 10-ticket benchmark and book a <strong>10-min demo slot (Wed 1:00 PM ET)</strong> with Orange AI leadership ahead of Jan postings.</span></label>
+            <label class="mini-task" data-task-id="rm-1d"><input type="checkbox" class="task-checkbox"><span><strong>Résumé V4 (Internal):</strong> Open the summary with <em>&ldquo;Product leader with 17+ years at The Home Depot&hellip;&rdquo;</em>; keep full bullets for Measure Apps, myApron HRKB &amp; Web Communications Project Supervisor (2012–2014); compress 2009–2012 into one <em>&ldquo;Earlier THD Roles&rdquo;</em> line: <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010)</em>, with an optional phrase on the six-day approval-time cut from metadata governance. Drop ExpandaSpace (2008–2009); fold in Capstone 1 metrics. <strong>External version:</strong> start at Aug 2012 and use <em>&ldquo;15+ years at The Home Depot.&rdquo;</em></span></label>
+          </div>
+        </div>
+        <div class="phase-card avoid-break">
+          <div class="phase-head"><h3>Phase 2: Internal Applications &amp; Capstones 2–4</h3><span class="date-badge sync-date" data-default-date="Jan 1 – Mar 7, 2027" data-buffer-date="Jan 5 – Mar 14, 2027">Jan 1 – Mar 7, 2027</span></div>
+          <div class="phase-checklist">
+            <label class="mini-task" data-task-id="rm-2a"><input type="checkbox" class="task-checkbox"><span><strong>Apply Internally Across Top THD Pillars (Week 1 Jan):</strong> Lead with <em>Pillar 1 (Domain)</em> &amp; <em>Pillar 2 (Sr. Tech PM — AI Retrieval, Remote)</em>, plus <em>Pillar 3 (Platforms)</em>.</span></label>
+            <label class="mini-task" data-task-id="rm-2b"><input type="checkbox" class="task-checkbox"><span><strong>Complete Sprints 2C, 3, 4 &amp; 5 + Capstones 2–4:</strong> TDD/BDD (<span data-end-of="date-c2c">Jan 10</span>), Duke Courses 2–3 (<span data-end-of="date-c3">Jan 31</span>), GCP Apigee + GenAI Apps (<span data-end-of="date-c4">Feb 21</span>), and Zapier Modules 2–3 (<span data-end-of="date-c5">Mar 7</span>).</span></label>
+          </div>
+        </div>
+        <div class="phase-card avoid-break">
+          <div class="phase-head"><h3>Phase 3: Credential #2 Decision</h3><span class="date-badge">Jun 1 – Aug 31, 2027</span></div>
+          <div class="phase-checklist">
+            <label class="mini-task" data-task-id="rm-4c"><input type="checkbox" class="task-checkbox"><span><strong>Evaluate Credential #2:</strong> After landing a PM/Sr. PM role (or by June), decide on <em>IBM RAG &amp; Agentic AI (MCP/LangGraph)</em>.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="readiness" class="section-block">
+      <div class="section-head">
+        <div><span class="eyebrow-light">Internal Leveling &amp; Fit</span><h2>4. THD 4-Pillar Readiness Screen</h2></div>
+        <span class="pace-note">17+ Yrs THD Tenure (Since May 2009)</span>
+      </div>
+      <div class="risk-card avoid-break">
+        <div class="risk-table-wrap">
+          <table class="risk-table">
+            <thead><tr><th>Target Pillar &amp; Score</th><th>Live THD Benchmark</th><th>Verified Proof + Paired Capstone</th><th>Qualification Screen</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pillar 1: Domain AI PM</strong><br><span class="sev-pill sev-fit">9.2/10 &bull; Primary</span></td><td><strong>PM / Sr. PM</strong><br>(Online CX, Pro, Field Apps)</td><td>93.8% <code>MEASPRO</code> + 96.6% Blueprint POC + <strong>Capstones 1 &amp; 2</strong>.</td><td>1–3 yrs (PM) / 3–6 yrs (Sr. PM)</td></tr>
+              <tr><td><strong>Pillar 2: AI Search &amp; RAG</strong><br><span class="sev-pill sev-fit">8.5/10 &bull; Remote</span></td><td><strong>Sr. Technical PM — AI Retrieval</strong><br>(Remote • Job #24218499)</td><td>7,674 <code>myApron</code> HRKB audit + 23-source RAG + <strong>Capstones 1 &amp; 3</strong>.</td><td><strong>Bachelor's or equivalent</strong> + 3–6 yrs</td></tr>
+              <tr><td><strong>Pillar 3: Orchestration</strong><br><span class="sev-pill sev-fit">8.5/10 &bull; High Fit</span></td><td><strong>PM – Platforms &amp; Orchestration</strong><br>(Onsite ATL • Job #24228748)</td><td>-46.7% SNOW drop (440+ assigned) + <code>BOS.json</code> batch + <strong>Capstones 2 &amp; 3</strong>.</td><td>Enterprise Agile / MVP &amp; Integration</td></tr>
+              <tr><td><strong>Pillar 4: Core AI/ML</strong><br><span class="sev-pill sev-med">6.5/10 &bull; Stretch</span></td><td><strong>Sr. PM – Enterprise AI/ML</strong><br>(Onsite ATL • Req198666)</td><td>125K-row / 28-rule QA pipeline + SQL/Tableau + <strong>Capstone 4</strong>.</td><td>Strict Bachelor's + 3 yrs AI/ML PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-tip-bar"><strong>Tenure Note:</strong> THD start date <strong>May 11, 2009 (17+ years)</strong>. <strong>Internal résumé:</strong> claim 17+ years—full detail for Measure Apps (Jul 2019–Present), myApron HR Knowledge Base (Aug 2014–Jul 2019) &amp; Web Comms Project Supervisor (2012–2014), plus one &ldquo;Earlier THD Roles&rdquo; line for Web Communications Specialist (2010–2012) and Resolution Expeditor roles (2009–2010). <strong>External résumé:</strong> start at Aug 2012 and use &ldquo;15+ years at The Home Depot.&rdquo; Retire the older 12+ / 14+ figures.</div>
+      </div>
+    
+      <div class="risk-card avoid-break" id="role-history" style="margin-top:16px;">
+        <div class="risk-card-head"><h3>THD Role History &amp; Résumé Treatment</h3><span class="pace-note">Start Date: May 11, 2009</span></div>
+        <div class="risk-table-wrap">
+          <table class="risk-table">
+            <thead><tr><th>Role</th><th>Dates</th><th>Proof Points to Reuse</th><th>Internal Résumé</th><th>External Résumé</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Senior Business Analyst / Product Manager, Services Field Applications</strong><br><em>Measure Apps</em></td><td>Jul 2019 – Present</td><td>93.8% <code>MEASPRO</code> ownership, 125K-row / 28-rule validator, -46.7% SNOW queue, 96.6% Blueprint POC.</td><td><span class="sev-pill sev-fit">Full Detail</span></td><td><span class="sev-pill sev-fit">Full Detail</span></td></tr>
+              <tr><td><strong>Senior Business Analyst, Knowledge Base</strong><br><em>HR Technology &amp; Analytics | myApron HR</em></td><td>Aug 2014 – Jul 2019</td><td>7,674-asset HRKB audit (74.1% bloat retired); Workday link migration with 171-line validation script; HR metrics dashboards.</td><td><span class="sev-pill sev-fit">Full Detail</span></td><td><span class="sev-pill sev-fit">Full Detail</span></td></tr>
+              <tr><td><strong>Web Communications Project Supervisor</strong></td><td>Aug 2012 – Aug 2014</td><td>Conceived the WebCom ticket/content request system (requirements → build → test → deploy, on time and under budget); THDGo international rollout; Collaboration@THD, myApron Mobile; myApron Content Simplification; SEO initiative.</td><td><span class="sev-pill sev-fit">Full Detail</span></td><td><span class="sev-pill sev-fit">Full Detail (Start Here)</span></td></tr>
+              <tr><td><strong>Web Communications Specialist</strong></td><td>Jul 2010 – Aug 2012</td><td>Metadata &amp; governance standards cut approval wait time by <strong>six days</strong> without added risk; trained content owners; acting Senior Manager coverage; TCS offshore tasking.</td><td><span class="sev-pill sev-med">One Line</span></td><td><span class="sev-pill sev-high">Omit</span></td></tr>
+              <tr><td><strong>Social Media Resolution Expeditor</strong></td><td>Nov 2009 – Jul 2010</td><td>Customer Care SME on social media tools; built search methodology for customer concerns; reported digital trends to leadership.</td><td><span class="sev-pill sev-med">One Line</span></td><td><span class="sev-pill sev-high">Omit</span></td></tr>
+              <tr><td><strong>Resolution Expeditor</strong></td><td>May 2009 – Nov 2009</td><td>THD start (May 11, 2009); customer resolution advocacy.</td><td><span class="sev-pill sev-med">One Line</span></td><td><span class="sev-pill sev-high">Omit</span></td></tr>
+              <tr><td><strong>Owner, ExpandaSpace, LLC</strong><br><em>(Pre-THD)</em></td><td>2008 – 2009</td><td>Five-year business plan, $2MM letter of intent, 10-member core team.</td><td><span class="sev-pill sev-high">Omit</span></td><td><span class="sev-pill sev-high">Omit</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-tip-bar"><strong>Earlier THD Roles line (internal):</strong> <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010). Built myApron metadata and governance standards that cut approval wait time by six days.</em></div>
+      </div>
+    </section>
+
+    <section id="qualifying" class="section-block">
+      <div class="section-head">
+        <div><span class="eyebrow-light">Pre-Kickoff Calibration</span><h2>5. Sprint 1 Readiness Notes</h2></div>
+        <span class="pace-note">Saved in this browser • Export to back up</span>
+      </div>
+      <div class="qual-grid">
+        <div class="qual-item"><label for="q-ibm">1. Current IBM Certificate Progress</label><p class="qual-helper">Which of the 10 IBM courses have you started or tested out of?</p><textarea id="q-ibm" rows="2" class="qual-input qual-textarea" placeholder="e.g., Ready to quiz-bypass Courses 1–4 on Dec 7..."></textarea></div>
+        <div class="qual-item"><label for="q-hours">2. Protected Weekly Study Cadence</label><p class="qual-helper">Which 3 weeknights + weekend block are locked for your 8 hrs/wk cap?</p><textarea id="q-hours" rows="2" class="qual-input qual-textarea" placeholder="e.g., Tue/Wed/Thu 8–9 PM + Sat 7–11 AM"></textarea></div>
+        <div class="qual-item"><label for="q-priority">3. Q1 2027 Target Pillar Priority</label><p class="qual-helper">Pillar 2 Remote Sr. Tech PM (#24218499) vs. Pillar 1 Domain Sr. PM?</p><textarea id="q-priority" rows="2" class="qual-input qual-textarea" placeholder="e.g., Pillar 2 #1, Pillar 1 #2"></textarea></div>
+        <div class="qual-item"><label for="q-metrics">4. Sole Open Metric (10-Ticket Benchmark)</label><p class="qual-helper">Target date to finish 5 manual vs. 5 Support Agent timed runs + AIS scale count?</p><textarea id="q-metrics" rows="2" class="qual-input qual-textarea" placeholder="e.g., Log 10 escalations by Dec 6 + confirm active AIS iPad count"></textarea></div>
+      </div>
+    </section>
+
+  </div>
+  <footer class="sheet-footer">
+    <div class="footer-action"><span class="action-tag">Next Action</span><span id="nextAction">—</span></div>
+    <div>AI PM Learning Plan v3.9</div>
+  </footer>
+</main>
+<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10"]};</script>
+<script>
+(function () {
+  const CFG = window.PLAN_CFG;
+  const K_CHECKS = CFG.prefix + '_checks_v22', K_QUAL = CFG.prefix + '_qual_v22', K_DATES = CFG.prefix + '_dates_v22';
+  function getJ(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
+  function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  let checkState = getJ(K_CHECKS, null);
+  if (!checkState) {
+    checkState = {};
+    const legacy = getJ('stoneside_career_plan_checks_v22', {});
+    Object.keys(legacy).forEach(function (k) { if (CFG.legacyIds.indexOf(k) > -1) checkState[k] = legacy[k]; });
+    setJ(K_CHECKS, checkState);
+  }
+  if (checkState['tdd-bdd'] && checkState['course-2c'] === undefined) { checkState['course-2c'] = true; }
+  delete checkState['tdd-bdd'];
+  const tasks = document.querySelectorAll('[data-task-id]');
+  const subs = document.querySelectorAll('[data-sub-id]');
+  function box(c) { return c.querySelector(':scope > input[type="checkbox"]'); }
+  function paint(c, on) { const b = box(c); if (b) b.checked = on; c.classList.toggle('completed', on); }
+  function counts() {
+    document.querySelectorAll('[data-count-for]').forEach(function (el) {
+      const p = el.getAttribute('data-count-for');
+      const s = document.querySelectorAll('[data-parent-task="' + p + '"]');
+      let d = 0; s.forEach(function (x) { if (checkState[x.getAttribute('data-sub-id')]) d++; });
+      el.textContent = d + '/' + s.length;
+    });
+  }
+  function nextAction() {
+    const el = document.getElementById('nextAction'); if (!el) return;
+    let next = null;
+    tasks.forEach(function (c) { if (!next && !checkState[c.getAttribute('data-task-id')] && c.hasAttribute('data-next')) next = c; });
+    el.textContent = next ? next.getAttribute('data-next') : 'All milestones complete. Nice work.';
+  }
+  function progress() {
+    const total = tasks.length; let done = 0;
+    tasks.forEach(function (c) { if (checkState[c.getAttribute('data-task-id')]) done++; });
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('milestoneProgressLabel').innerHTML = '<strong>' + done + '</strong> of ' + total + ' Milestones';
+    const f = document.getElementById('milestoneProgressFill');
+    f.style.width = pct + '%'; f.classList.toggle('complete', done === total && total > 0);
+    const bar = document.getElementById('milestoneProgressBar');
+    bar.setAttribute('aria-valuemax', total); bar.setAttribute('aria-valuenow', done);
+    nextAction();
+  }
+  function save() { setJ(K_CHECKS, checkState); counts(); progress(); }
+  function renderChecks() { tasks.forEach(function (c) { paint(c, !!checkState[c.getAttribute('data-task-id')]); }); subs.forEach(function (s) { paint(s, !!checkState[s.getAttribute('data-sub-id')]); }); counts(); progress(); }
+
+  tasks.forEach(function (c) {
+    const id = c.getAttribute('data-task-id'), b = box(c); if (!b) return;
+    b.addEventListener('change', function () {
+      checkState[id] = b.checked; paint(c, b.checked);
+      document.querySelectorAll('[data-parent-task="' + id + '"]').forEach(function (s) { checkState[s.getAttribute('data-sub-id')] = b.checked; paint(s, b.checked); });
+      save();
+    });
+  });
+  subs.forEach(function (s) {
+    const id = s.getAttribute('data-sub-id'), pid = s.getAttribute('data-parent-task'), b = box(s); if (!b) return;
+    b.addEventListener('change', function () {
+      checkState[id] = b.checked; paint(s, b.checked);
+      let all = true;
+      document.querySelectorAll('[data-parent-task="' + pid + '"]').forEach(function (x) { if (!checkState[x.getAttribute('data-sub-id')]) all = false; });
+      checkState[pid] = all;
+      const parent = document.querySelector('[data-task-id="' + pid + '"]'); if (parent) paint(parent, all);
+      save();
+    });
+  });
+  document.getElementById('resetChecklistBtn').addEventListener('click', function () {
+    if (!confirm('Clear all checkmarks? Notes and dates are kept. Tip: Export first if you want a backup.')) return;
+    Object.keys(checkState).forEach(function (k) { delete checkState[k]; });
+    setJ(K_CHECKS, checkState); renderChecks();
+  });
+
+  const dateState = getJ(K_DATES, null) || getJ('stoneside_career_plan_dates_v22', { bufferOn: false, custom: {} });
+  if (!dateState.custom) dateState.custom = {};
+  const badges = document.querySelectorAll('[data-date-id]');
+  const bufBtn = document.getElementById('holidayBufferBtn');
+  function endOf(t) { return t.split(/[–—-]/).pop().replace(/\(.*?\)/g, '').replace(/,\s*\d{4}/, '').trim(); }
+  function renderDates() {
+    const attr = dateState.bufferOn ? 'data-buffer-date' : 'data-default-date';
+    badges.forEach(function (b) { const id = b.getAttribute('data-date-id'); b.textContent = dateState.custom[id] || b.getAttribute(attr); });
+    document.querySelectorAll('.sync-date').forEach(function (s) { s.textContent = s.getAttribute(attr); });
+    document.querySelectorAll('[data-end-of]').forEach(function (s) {
+      const src = document.querySelector('[data-date-id="' + s.getAttribute('data-end-of') + '"]');
+      if (src) s.textContent = endOf(src.textContent);
+    });
+    if (bufBtn) {
+      bufBtn.setAttribute('aria-pressed', dateState.bufferOn ? 'true' : 'false');
+      bufBtn.textContent = 'Holiday Buffer (Jan 4): ' + (dateState.bufferOn ? 'On' : 'Off');
+      bufBtn.classList.toggle('active', !!dateState.bufferOn);
+    }
+  }
+  if (bufBtn) bufBtn.addEventListener('click', function () { dateState.bufferOn = !dateState.bufferOn; renderDates(); setJ(K_DATES, dateState); });
+  badges.forEach(function (b) {
+    const id = b.getAttribute('data-date-id');
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.blur(); } });
+    b.addEventListener('blur', function () {
+      const v = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      const base = b.getAttribute(dateState.bufferOn ? 'data-buffer-date' : 'data-default-date');
+      if (!v || v === base) delete dateState.custom[id]; else dateState.custom[id] = v;
+      renderDates(); setJ(K_DATES, dateState);
+    });
+  });
+
+  let qual = getJ(K_QUAL, null);
+  if (!qual) { qual = {}; const lq = getJ('stoneside_career_plan_qual_v22', {}); CFG.qualIds.forEach(function (i) { if (lq[i]) qual[i] = lq[i]; }); }
+  function fit(el) { el.style.height = 'auto'; el.style.height = Math.max(60, el.scrollHeight) + 'px'; }
+  function renderQual() { CFG.qualIds.forEach(function (id) { const el = document.getElementById(id); if (el) { el.value = qual[id] || ''; fit(el); } }); }
+  CFG.qualIds.forEach(function (id) {
+    const el = document.getElementById(id); if (!el) return;
+    el.addEventListener('input', function () { qual[id] = el.value; fit(el); setJ(K_QUAL, qual); });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    const data = { file: CFG.prefix, exported: new Date().toISOString(), checks: checkState, dates: dateState, notes: qual };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = CFG.prefix + '_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  const imp = document.getElementById('importFile');
+  document.getElementById('importBtn').addEventListener('click', function () { imp.click(); });
+  imp.addEventListener('change', function () {
+    const f = imp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = function () {
+      try {
+        const d = JSON.parse(r.result);
+        if (d.file && d.file !== CFG.prefix && !confirm('This backup came from a different plan file. Import anyway?')) return;
+        if (!confirm('Replace current progress, dates and notes with this backup?')) return;
+        Object.keys(checkState).forEach(function (k) { delete checkState[k]; }); Object.assign(checkState, d.checks || {});
+        dateState.bufferOn = !!(d.dates && d.dates.bufferOn); dateState.custom = (d.dates && d.dates.custom) || {};
+        qual = d.notes || {};
+        setJ(K_CHECKS, checkState); setJ(K_DATES, dateState); setJ(K_QUAL, qual);
+        renderChecks(); renderDates(); renderQual();
+      } catch (e) { alert('That file is not a valid plan backup.'); }
+      imp.value = '';
+    };
+    r.readAsText(f);
+  });
+  renderChecks(); renderDates(); renderQual();
+})();
+</script>
+
+</body>
+</html>
