@@ -73,6 +73,7 @@
       display: flex;
       align-items: center;
       gap: var(--space-2);
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -138,6 +139,17 @@
     .btn-remove-active:hover:not(:disabled) {
       background: #fee2e2;
       border-color: #fca5a5;
+    }
+
+    .btn-rename-active {
+      background: #eef2ff;
+      color: var(--brand);
+      border-color: #c7d2fe;
+    }
+
+    .btn-rename-active:hover:not(:disabled) {
+      background: #e0e7ff;
+      border-color: #a5b4fc;
     }
 
     .add-panel {
@@ -646,6 +658,35 @@
       font-weight: 600;
     }
 
+    .app-card.is-rename-mode {
+      border-color: #c7d2fe;
+      background: #fcfcff;
+    }
+
+    .app-card.is-rename-mode:hover {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+    }
+
+    .app-card.is-editing-target {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.18);
+    }
+
+    .rename-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .empty-state {
       padding: var(--space-8) var(--space-6);
       text-align: center;
@@ -727,6 +768,7 @@
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-primary" id="add-toggle-btn" aria-expanded="false" aria-controls="add-panel">+ Add App</button>
+        <button type="button" class="btn btn-secondary" id="rename-toggle-btn" aria-pressed="false">Rename</button>
         <button type="button" class="btn btn-secondary" id="remove-toggle-btn" aria-pressed="false">Remove</button>
       </div>
     </header>
@@ -798,6 +840,26 @@
           <button type="button" class="btn btn-secondary" id="cancel-edit-icon-btn">Cancel</button>
           <button type="button" class="btn btn-primary" id="save-edit-icon-btn">Save Icon</button>
         </div>
+      </section>
+
+      <section class="add-panel" id="rename-panel" aria-label="Rename link" hidden>
+        <form id="rename-form" novalidate>
+          <div class="add-form-grid">
+            <div class="field">
+              <label class="field-label" for="rename-name-input">App Name</label>
+              <input class="field-input" id="rename-name-input" type="text" placeholder="e.g., Project Planner" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="field-label" for="rename-file-input">Filename</label>
+              <input class="field-input mono" id="rename-file-input" type="text" placeholder="e.g., project-planner.html" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+          </div>
+          <p class="form-error" id="rename-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-rename-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
       </section>
 
       <div class="app-grid" id="app-grid">
@@ -1300,6 +1362,7 @@
       var emptyEl = document.getElementById('empty-state');
       var noteEl = document.getElementById('preview-note');
       var addToggleBtn = document.getElementById('add-toggle-btn');
+      var renameToggleBtn = document.getElementById('rename-toggle-btn');
       var removeToggleBtn = document.getElementById('remove-toggle-btn');
       var addPanel = document.getElementById('add-panel');
       var addForm = document.getElementById('add-form');
@@ -1308,11 +1371,20 @@
       var formError = document.getElementById('form-error');
       var cancelAddBtn = document.getElementById('cancel-add-btn');
 
+      var renamePanel = document.getElementById('rename-panel');
+      var renameForm = document.getElementById('rename-form');
+      var renameNameInput = document.getElementById('rename-name-input');
+      var renameFileInput = document.getElementById('rename-file-input');
+      var renameError = document.getElementById('rename-error');
+      var cancelRenameBtn = document.getElementById('cancel-rename-btn');
+
       var iconEditPanel = document.getElementById('icon-edit-panel');
       var editIconAppNameEl = document.getElementById('edit-icon-app-name');
       var cancelEditIconBtn = document.getElementById('cancel-edit-icon-btn');
       var saveEditIconBtn = document.getElementById('save-edit-icon-btn');
 
+      var isRenameMode = false;
+      var renamingAppIndex = -1;
       var isRemoveMode = false;
       var editingAppIndex = -1;
       var lastIconTriggerBtn = null;
@@ -1758,6 +1830,53 @@
         noteEl.appendChild(document.createTextNode('.'));
       }
 
+      function closeRenamePanel() {
+        renamePanel.hidden = true;
+        renamingAppIndex = -1;
+        renameError.hidden = true;
+        renameError.textContent = '';
+        renameForm.reset();
+      }
+
+      function setRenameMode(nextState) {
+        isRenameMode = Boolean(nextState) && apps.length > 0;
+        renameToggleBtn.disabled = apps.length === 0;
+        renameToggleBtn.setAttribute('aria-pressed', isRenameMode ? 'true' : 'false');
+        renameToggleBtn.textContent = isRenameMode ? 'Done' : 'Rename';
+        if (isRenameMode) {
+          renameToggleBtn.classList.remove('btn-secondary');
+          renameToggleBtn.classList.add('btn-rename-active');
+        } else {
+          renameToggleBtn.classList.remove('btn-rename-active');
+          renameToggleBtn.classList.add('btn-secondary');
+          if (!renamePanel.hidden) {
+            closeRenamePanel();
+          }
+        }
+      }
+
+      function openRenamePanel(index) {
+        var targetApp = apps[index];
+        if (!targetApp) return;
+
+        renamingAppIndex = index;
+        renameError.hidden = true;
+        renameError.textContent = '';
+        renameNameInput.value = targetApp.name;
+        renameFileInput.value = targetApp.file;
+        renamePanel.hidden = false;
+        renderApps();
+
+        try {
+          renamePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) {
+          // Ignore scrollIntoView options on older browsers
+        }
+
+        renameNameInput.focus();
+        renameNameInput.select();
+      }
+
       function setRemoveMode(nextState) {
         isRemoveMode = Boolean(nextState) && apps.length > 0;
         removeToggleBtn.disabled = apps.length === 0;
@@ -1796,6 +1915,10 @@
         if (!addPanel.hidden) {
           closeAddPanel();
         }
+        if (isRenameMode) {
+          setRenameMode(false);
+          renderApps();
+        }
         if (isRemoveMode) {
           setRemoveMode(false);
           renderApps();
@@ -1810,6 +1933,7 @@
       }
 
       function renderApps() {
+        setRenameMode(isRenameMode);
         setRemoveMode(isRemoveMode);
         gridEl.textContent = '';
 
@@ -1838,6 +1962,36 @@
 
           meta.appendChild(nameSpan);
           meta.appendChild(fileSpan);
+
+          if (isRenameMode) {
+            var renameCard = document.createElement('button');
+            renameCard.type = 'button';
+            renameCard.className = 'app-card is-rename-mode' + (renamingAppIndex === index ? ' is-editing-target' : '');
+            renameCard.setAttribute('data-file', app.file);
+            renameCard.setAttribute('aria-label', 'Rename ' + app.name);
+
+            var renameIconWrap = document.createElement('span');
+            renameIconWrap.className = 'app-icon ' + iconEntry.tint;
+            renameIconWrap.setAttribute('aria-hidden', 'true');
+            renameIconWrap.innerHTML = iconEntry.svg;
+
+            var renamePill = document.createElement('span');
+            renamePill.className = 'rename-pill';
+            renamePill.setAttribute('aria-hidden', 'true');
+            renamePill.textContent = 'Rename';
+
+            renameCard.appendChild(renameIconWrap);
+            renameCard.appendChild(meta);
+            renameCard.appendChild(renamePill);
+
+            renameCard.addEventListener('click', function () {
+              noteEl.hidden = true;
+              openRenamePanel(index);
+            });
+
+            gridEl.appendChild(renameCard);
+            return;
+          }
 
           if (isRemoveMode) {
             var removeCard = document.createElement('button');
@@ -1928,6 +2082,10 @@
         if (!iconEditPanel.hidden) {
           closeIconEditPanel(false);
         }
+        if (isRenameMode) {
+          setRenameMode(false);
+          renderApps();
+        }
         if (isRemoveMode) {
           setRemoveMode(false);
           renderApps();
@@ -1948,6 +2106,82 @@
           closeAddPanel();
           addToggleBtn.focus();
         }
+      });
+
+      renameToggleBtn.addEventListener('click', function () {
+        if (!addPanel.hidden) {
+          closeAddPanel();
+        }
+        if (!iconEditPanel.hidden) {
+          closeIconEditPanel(false);
+        }
+        if (isRemoveMode) {
+          setRemoveMode(false);
+        }
+        setRenameMode(!isRenameMode);
+        renderApps();
+      });
+
+      cancelRenameBtn.addEventListener('click', function () {
+        closeRenamePanel();
+        renderApps();
+        renameToggleBtn.focus();
+      });
+
+      renamePanel.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeRenamePanel();
+          renderApps();
+          renameToggleBtn.focus();
+        }
+      });
+
+      renameForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (renamingAppIndex < 0 || !apps[renamingAppIndex]) return;
+
+        var cleanName = renameNameInput.value.trim();
+        var cleanFile = normalizeFilename(renameFileInput.value);
+
+        if (!cleanName) {
+          renameError.textContent = 'Please enter an app name.';
+          renameError.hidden = false;
+          renameNameInput.focus();
+          return;
+        }
+
+        if (!cleanFile) {
+          renameError.textContent = 'Please enter a valid HTML filename.';
+          renameError.hidden = false;
+          renameFileInput.focus();
+          return;
+        }
+
+        var duplicateExists = apps.some(function (item, idx) {
+          return idx !== renamingAppIndex && item.file === cleanFile;
+        });
+
+        if (duplicateExists) {
+          renameError.textContent = 'That filename is already in your launcher.';
+          renameError.hidden = false;
+          renameFileInput.focus();
+          return;
+        }
+
+        var targetItem = apps[renamingAppIndex];
+        targetItem.name = cleanName;
+        targetItem.file = cleanFile;
+
+        if (!targetItem.iconManual) {
+          var ctx = getContextualSuggestions(cleanName, cleanFile);
+          if (ctx.bestMatch) {
+            targetItem.icon = ctx.bestMatch.id;
+          }
+        }
+
+        saveApps(apps);
+        setRenameMode(false);
+        renderApps();
       });
 
       cancelEditIconBtn.addEventListener('click', function () {
@@ -2021,6 +2255,9 @@
         }
         if (!iconEditPanel.hidden) {
           closeIconEditPanel(false);
+        }
+        if (isRenameMode) {
+          setRenameMode(false);
         }
         setRemoveMode(!isRemoveMode);
         renderApps();
