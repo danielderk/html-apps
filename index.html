@@ -780,14 +780,14 @@
       color: var(--ink);
     }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
   <div class="shell">
     <header class="header">
       <div>
         <div class="title-row">
           <h1 class="title">HTML Apps</h1>
-          <span class="version-badge" id="app-version">v1.9</span>
+          <span class="version-badge" id="app-version">v2.0</span>
         </div>
         <p class="subtitle">danielderk.github.io/html-apps</p>
       </div>
@@ -1073,6 +1073,14 @@
       var V18_SEED_KEY = 'html_apps_launcher_seed_v1_8';
       var V19_SEED_KEY = 'html_apps_launcher_seed_v1_9';
 
+      var GITHUB_DEFAULT_OWNER = 'danielderk';
+      var GITHUB_DEFAULT_REPO = 'html-apps';
+      var REPO_SESSION_CACHE_KEY = 'html_apps_launcher_gh_contents_v1';
+      var REPO_SESSION_TTL_MS = 60 * 1000;
+      var REPO_META_CACHE_KEY = 'html_apps_launcher_repo_meta_v1';
+      var LAST_REPO_FILES_KEY = 'html_apps_launcher_repo_files_v1';
+      var HIDDEN_FILES_KEY = 'html_apps_launcher_hidden_v1';
+
       var VACATION_APP = { name: 'Vacation', file: '../vacation/', icon: 'plane', iconManual: true };
 
       var ADDED_MASTER_APPS = [
@@ -1087,6 +1095,16 @@
         { name: 'Health', file: 'health.html', icon: 'health', iconManual: true },
         VACATION_APP
       ].concat(ADDED_MASTER_APPS);
+
+      var CURATED_FILE_META = {};
+      DEFAULT_APPS.forEach(function (item) {
+        if (/\.html?$/i.test(item.file)) {
+          CURATED_FILE_META[item.file.toLowerCase()] = {
+            name: item.name,
+            icon: item.icon
+          };
+        }
+      });
 
       var ICON_CATALOG = [
         {
@@ -1233,7 +1251,7 @@
           id: 'briefcase',
           label: 'Project & Business',
           tint: 'tint-slate',
-          keywords: ['work', 'business', 'project', 'projects', 'venture', 'ventures', 'portfolio', 'company', 'office', 'career', 'job', 'client', 'ops', 'operations', 'master'],
+          keywords: ['work', 'business', 'project', 'projects', 'venture', 'ventures', 'portfolio', 'company', 'office', 'career', 'job', 'client', 'ops', 'operations', 'master', 'consulting', 'consultant', 'advisory', 'agency'],
           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>'
         },
         {
@@ -1761,6 +1779,47 @@
         }
       }
 
+      function loadHiddenMap() {
+        try {
+          var raw = localStorage.getItem(HIDDEN_FILES_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+        return {};
+      }
+
+      function saveHiddenMap(mapObj) {
+        try {
+          localStorage.setItem(HIDDEN_FILES_KEY, JSON.stringify(mapObj));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function markFileHidden(fileVal) {
+        var key = String(fileVal || '').toLowerCase();
+        if (!key) return;
+        var hiddenMap = loadHiddenMap();
+        hiddenMap[key] = 1;
+        saveHiddenMap(hiddenMap);
+      }
+
+      function unmarkFileHidden(fileVal) {
+        var key = String(fileVal || '').toLowerCase();
+        if (!key) return;
+        var hiddenMap = loadHiddenMap();
+        if (hiddenMap[key]) {
+          delete hiddenMap[key];
+          saveHiddenMap(hiddenMap);
+        }
+      }
+
       function isInvalidPlaceholder(fileVal) {
         var text = String(fileVal || '');
         return /^about:invalid/i.test(text) || text.indexOf('zPythonSafez') !== -1;
@@ -1787,7 +1846,9 @@
                   name: item.name,
                   file: item.file,
                   icon: typeof item.icon === 'string' ? item.icon : 'custom',
-                  iconManual: Boolean(item.iconManual)
+                  iconManual: Boolean(item.iconManual),
+                  nameManual: Boolean(item.nameManual),
+                  autoSynced: Boolean(item.autoSynced)
                 };
                 if (copy.icon === 'custom' && !copy.iconManual) {
                   var ctx = getContextualSuggestions(copy.name, copy.file);
@@ -2168,7 +2229,10 @@
             removeCard.appendChild(removePill);
 
             removeCard.addEventListener('click', function () {
-              apps.splice(index, 1);
+              var removed = apps.splice(index, 1)[0];
+              if (removed && removed.file) {
+                markFileHidden(removed.file);
+              }
               saveApps(apps);
               noteEl.hidden = true;
               renderApps();
@@ -2324,6 +2388,8 @@
         var targetItem = apps[renamingAppIndex];
         targetItem.name = cleanName;
         targetItem.file = cleanFile;
+        targetItem.nameManual = true;
+        unmarkFileHidden(cleanFile);
 
         if (!targetItem.iconManual) {
           var ctx = getContextualSuggestions(cleanName, cleanFile);
@@ -2378,7 +2444,7 @@
         }
 
         var exists = apps.some(function (item) {
-          return item.file === cleanFile;
+          return item.file.toLowerCase() === cleanFile.toLowerCase();
         });
 
         if (exists) {
@@ -2389,12 +2455,14 @@
         }
 
         var iconChoice = addIconPicker.getSelection();
+        unmarkFileHidden(cleanFile);
 
         apps.push({
           name: cleanName,
           file: cleanFile,
           icon: iconChoice.icon,
-          iconManual: iconChoice.iconManual
+          iconManual: iconChoice.iconManual,
+          nameManual: true
         });
 
         saveApps(apps);
@@ -2416,7 +2484,379 @@
         renderApps();
       });
 
+      var ACRONYM_MAP = {
+        ai: 'AI',
+        ui: 'UI',
+        ux: 'UX',
+        qa: 'QA',
+        edi: 'EDI',
+        sku: 'SKU',
+        roi: 'ROI',
+        kpi: 'KPI',
+        api: 'API',
+        html: 'HTML',
+        css: 'CSS',
+        js: 'JS',
+        sql: 'SQL',
+        crm: 'CRM',
+        ev: 'EV'
+      };
+
+      function humanizeFilename(filename) {
+        var base = String(filename || '')
+          .replace(/\.html?$/i, '')
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .replace(/([0-9])([a-zA-Z])/g, '$1 $2')
+          .replace(/[_-]+/g, ' ')
+          .trim();
+
+        if (!base) return filename;
+
+        return base.split(/\s+/).map(function (word) {
+          var lower = word.toLowerCase();
+          if (ACRONYM_MAP[lower]) {
+            return ACRONYM_MAP[lower];
+          }
+          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        }).join(' ');
+      }
+
+      function resolveGitHubRepo() {
+        try {
+          var host = String(window.location.hostname || '');
+          if (/\.github\.io$/i.test(host)) {
+            var owner = host.replace(/\.github\.io$/i, '');
+            var segments = String(window.location.pathname || '').split('/').filter(Boolean);
+            var firstSeg = segments[0] || '';
+            var repo = (firstSeg && !/\.html?$/i.test(firstSeg)) ? firstSeg : GITHUB_DEFAULT_REPO;
+            if (owner && repo) {
+              return { owner: owner, repo: repo, isLivePages: true };
+            }
+          }
+        } catch (e) {
+          // Use default repository coordinates
+        }
+        return { owner: GITHUB_DEFAULT_OWNER, repo: GITHUB_DEFAULT_REPO, isLivePages: false };
+      }
+
+      function loadJsonMap(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+        return {};
+      }
+
+      function saveJsonMap(key, obj) {
+        try {
+          localStorage.setItem(key, JSON.stringify(obj));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function loadCachedDirectory(owner, repo) {
+        try {
+          var raw = sessionStorage.getItem(REPO_SESSION_CACHE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (
+            parsed &&
+            parsed.owner === owner &&
+            parsed.repo === repo &&
+            typeof parsed.ts === 'number' &&
+            (Date.now() - parsed.ts) < REPO_SESSION_TTL_MS &&
+            Array.isArray(parsed.items)
+          ) {
+            return parsed.items;
+          }
+        } catch (e) {
+          // Ignore session cache errors
+        }
+        return null;
+      }
+
+      function saveCachedDirectory(owner, repo, items) {
+        try {
+          sessionStorage.setItem(REPO_SESSION_CACHE_KEY, JSON.stringify({
+            owner: owner,
+            repo: repo,
+            ts: Date.now(),
+            items: items
+          }));
+        } catch (e) {
+          // Ignore session cache errors
+        }
+      }
+
+      function extractHtmlMetaFromSource(htmlText) {
+        var snippet = String(htmlText || '').slice(0, 24576);
+        if (!snippet) return { title: '', icon: '' };
+
+        try {
+          var doc = new DOMParser().parseFromString(snippet, 'text/html');
+          var launcherTitleMeta = doc.querySelector('meta[name="launcher-title"]');
+          var webAppTitleMeta = doc.querySelector('meta[name="apple-mobile-web-app-title"]');
+          var launcherIconMeta = doc.querySelector('meta[name="launcher-icon"]');
+          var rawTitle =
+            (launcherTitleMeta && launcherTitleMeta.getAttribute('content')) ||
+            (webAppTitleMeta && webAppTitleMeta.getAttribute('content')) ||
+            (doc.title || '');
+
+          var cleanTitle = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+          if (/^(document|untitled|index|html apps)$/i.test(cleanTitle)) {
+            cleanTitle = '';
+          }
+
+          var rawIcon = launcherIconMeta ? String(launcherIconMeta.getAttribute('content') || '').trim() : '';
+          var validIcon = (rawIcon && ICON_BY_ID[rawIcon]) ? rawIcon : '';
+
+          return { title: cleanTitle, icon: validIcon };
+        } catch (e) {
+          return { title: '', icon: '' };
+        }
+      }
+
+      function fetchTextUrl(url) {
+        if (!url || isInvalidPlaceholder(url)) {
+          return Promise.reject(new Error('Unavailable URL'));
+        }
+        return fetch(url).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        });
+      }
+
+      function fetchHtmlMetaForEntry(entry, repoInfo) {
+        var localAttempt = repoInfo.isLivePages
+          ? fetchTextUrl('./' + encodeURIComponent(entry.name))
+          : Promise.reject(new Error('Not live origin'));
+
+        return localAttempt.catch(function () {
+          return fetchTextUrl(entry.download_url);
+        }).then(extractHtmlMetaFromSource).catch(function () {
+          return { title: '', icon: '' };
+        });
+      }
+
+      function refreshGridIfIdle() {
+        if (renamingAppIndex === -1 && editingAppIndex === -1) {
+          renderApps();
+        }
+      }
+
+      function syncAppsFromGitHubRepo() {
+        if (typeof window.fetch !== 'function') return;
+
+        var repoInfo = resolveGitHubRepo();
+        var apiUrl = 'about:invalid#zPythonSafez' +
+          encodeURIComponent(repoInfo.owner) + '/' +
+          encodeURIComponent(repoInfo.repo) + '/contents/';
+
+        if (isInvalidPlaceholder(apiUrl)) return;
+
+        var cachedItems = loadCachedDirectory(repoInfo.owner, repoInfo.repo);
+        var directoryPromise = cachedItems
+          ? Promise.resolve(cachedItems)
+          : fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+              .then(function (res) {
+                if (!res.ok) throw new Error('GitHub API ' + res.status);
+                return res.json();
+              })
+              .then(function (items) {
+                if (Array.isArray(items)) {
+                  saveCachedDirectory(repoInfo.owner, repoInfo.repo, items);
+                }
+                return items;
+              });
+
+        directoryPromise.then(function (items) {
+          if (!Array.isArray(items)) return;
+
+          var htmlEntries = items.filter(function (entry) {
+            if (!entry || entry.type !== 'file' || typeof entry.name !== 'string') {
+              return false;
+            }
+            var lower = entry.name.toLowerCase();
+            if (lower === 'index.html' || lower === '404.html') {
+              return false;
+            }
+            return /\.html?$/i.test(entry.name);
+          });
+
+          htmlEntries.sort(function (a, b) {
+            return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          });
+
+          var currentRepoMap = {};
+          htmlEntries.forEach(function (entry) {
+            currentRepoMap[entry.name.toLowerCase()] = entry;
+          });
+
+          var prevRepoMap = loadJsonMap(LAST_REPO_FILES_KEY);
+          var hasPrevSnapshot = Object.keys(prevRepoMap).length > 0;
+          var hiddenMap = loadHiddenMap();
+          var metaCache = loadJsonMap(REPO_META_CACHE_KEY);
+          var changed = false;
+
+          if (hasPrevSnapshot) {
+            var beforeCount = apps.length;
+            apps = apps.filter(function (item) {
+              var lowerFile = String(item.file || '').toLowerCase();
+              if (!/\.html?$/i.test(lowerFile) || isFullUrl(item.file) || /^\.\.?\//.test(item.file)) {
+                return true;
+              }
+              var wasInRepo = Boolean(prevRepoMap[lowerFile]) || Boolean(item.autoSynced);
+              if (wasInRepo && !currentRepoMap[lowerFile]) {
+                return false;
+              }
+              return true;
+            });
+            if (apps.length !== beforeCount) {
+              changed = true;
+            }
+          }
+
+          var nextRepoSnapshot = {};
+          htmlEntries.forEach(function (entry) {
+            nextRepoSnapshot[entry.name.toLowerCase()] = 1;
+          });
+          saveJsonMap(LAST_REPO_FILES_KEY, nextRepoSnapshot);
+
+          var entriesToInspect = [];
+
+          htmlEntries.forEach(function (entry) {
+            var lower = entry.name.toLowerCase();
+            if (hiddenMap[lower]) return;
+
+            var existingItem = null;
+            for (var i = 0; i < apps.length; i++) {
+              if (String(apps[i].file || '').toLowerCase() === lower) {
+                existingItem = apps[i];
+                break;
+              }
+            }
+
+            var curated = CURATED_FILE_META[lower] || null;
+            var cachedMeta = metaCache[lower] || null;
+            var isCacheFresh = Boolean(cachedMeta && entry.sha && cachedMeta.sha === entry.sha);
+
+            if (existingItem) {
+              if (existingItem.file !== entry.name) {
+                existingItem.file = entry.name;
+                changed = true;
+              }
+              if (!curated && !existingItem.nameManual && !isCacheFresh) {
+                entriesToInspect.push(entry);
+              }
+              return;
+            }
+
+            var initialName = curated
+              ? curated.name
+              : ((cachedMeta && cachedMeta.title) ? cachedMeta.title : humanizeFilename(entry.name));
+
+            var initialIcon = '';
+            var initialIconManual = false;
+            if (curated && ICON_BY_ID[curated.icon]) {
+              initialIcon = curated.icon;
+              initialIconManual = true;
+            } else if (cachedMeta && cachedMeta.icon && ICON_BY_ID[cachedMeta.icon]) {
+              initialIcon = cachedMeta.icon;
+              initialIconManual = true;
+            } else {
+              var suggested = getContextualSuggestions(initialName, entry.name);
+              initialIcon = suggested.bestMatch ? suggested.bestMatch.id : 'custom';
+            }
+
+            apps.push({
+              name: initialName,
+              file: entry.name,
+              icon: initialIcon,
+              iconManual: initialIconManual,
+              nameManual: false,
+              autoSynced: true
+            });
+            changed = true;
+
+            if (!curated && !isCacheFresh) {
+              entriesToInspect.push(entry);
+            }
+          });
+
+          if (changed) {
+            saveApps(apps);
+            refreshGridIfIdle();
+          }
+
+          if (entriesToInspect.length === 0) return;
+
+          Promise.all(entriesToInspect.map(function (entry) {
+            return fetchHtmlMetaForEntry(entry, repoInfo).then(function (meta) {
+              return { entry: entry, meta: meta };
+            });
+          })).then(function (results) {
+            var metaUpdated = false;
+            var appsUpdated = false;
+
+            results.forEach(function (res) {
+              var lower = res.entry.name.toLowerCase();
+              var fetchedTitle = res.meta.title;
+              var fetchedIcon = res.meta.icon;
+
+              metaCache[lower] = {
+                sha: res.entry.sha || '',
+                title: fetchedTitle || '',
+                icon: fetchedIcon || ''
+              };
+              metaUpdated = true;
+
+              for (var j = 0; j < apps.length; j++) {
+                var target = apps[j];
+                if (String(target.file || '').toLowerCase() !== lower) continue;
+
+                if (!target.nameManual && fetchedTitle && target.name !== fetchedTitle) {
+                  target.name = fetchedTitle;
+                  appsUpdated = true;
+                }
+
+                if (!target.iconManual) {
+                  var nextIcon = fetchedIcon;
+                  if (!nextIcon) {
+                    var ctx = getContextualSuggestions(target.name, target.file);
+                    nextIcon = ctx.bestMatch ? ctx.bestMatch.id : target.icon;
+                  }
+                  if (nextIcon && target.icon !== nextIcon) {
+                    target.icon = nextIcon;
+                    appsUpdated = true;
+                  }
+                }
+              }
+            });
+
+            if (metaUpdated) {
+              saveJsonMap(REPO_META_CACHE_KEY, metaCache);
+            }
+            if (appsUpdated) {
+              saveApps(apps);
+              refreshGridIfIdle();
+            }
+          });
+        }).catch(function () {
+          // Offline or rate-limited: keep existing launcher list
+        });
+      }
+
       renderApps();
+      syncAppsFromGitHubRepo();
     })();
   </script>
 </body>
