@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI PM Learning Plan v3.9.2</title>
+  <title>AI PM Learning Plan v3.11.0</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 86,29 86,71 50,92 14,71 14,29' fill='none' stroke='%23F59E0B' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M31 65 L50 48 L69 65' fill='none' stroke='%2360A5FA' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 48 V24' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M38 35 L50 23 L62 35' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='69' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='50' cy='48' r='5.5' fill='%23FFFFFF' stroke='%2360A5FA' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,6 +229,7 @@
       gap: 10px;
     }
 
+    .reset-btn.backup-due { border-color: var(--gold); color: #9A3412; background: #FFF7ED; }
     .progress-label {
       font-size: 12px;
       font-weight: 700;
@@ -607,6 +608,14 @@
       color: #14532D;
     }
 
+    .panel-progress { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
+    .panel-progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .panel-progress-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease, background-color 0.25s ease; }
+    .panel-progress.complete .panel-progress-fill { background: var(--green); }
+    .panel-progress-label { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--subtle-text); white-space: nowrap; min-width: 120px; text-align: right; }
+    .panel-progress.complete .panel-progress-label { color: #15803D; }
+    .ibm-subitem.optional-sub { border-style: dashed; }
+    .ibm-subitem[hidden] { display: none !important; }
     .ibm-subitem .task-checkbox {
       width: 16px;
       height: 16px;
@@ -941,6 +950,8 @@
       line-height: 1.55;
     }
 
+    .artifact-done { margin: 8px 0 0; padding: 8px 10px; background: var(--light-bg); border: 1px dashed var(--border); border-radius: 6px; font-size: 12px; color: var(--light-text); line-height: 1.5; }
+    .artifact-done strong { color: var(--slate); }
     .ats-tags {
       display: flex;
       flex-wrap: wrap;
@@ -1244,6 +1255,44 @@
     }
 
     code { font-family: var(--mono); font-size: 0.9em; }
+
+    .nav-links a.active-tab {
+      background: var(--slate);
+      color: var(--white);
+      border-color: var(--slate);
+    }
+    .nav-links a.active-tab:hover,
+    .nav-links a.active-tab:focus-visible {
+      background: var(--slate-light);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+    .section-block[hidden],
+    .exec-banner[hidden] {
+      display: none !important;
+    }
+    .jd-bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--light-text);
+      line-height: 1.55;
+    }
+    .jd-bullet-list strong {
+      color: var(--dark-text);
+    }
+    @media print {
+      .section-block[hidden],
+      .exec-banner[hidden] {
+        display: flex !important;
+      }
+      .exec-banner[hidden] {
+        display: block !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1266,11 +1315,11 @@
       </div>
     </div>
     <div class="header-meta">
-      <span class="version-pill">Version 3.9.2 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
+      <span class="version-pill">Version 3.11.0 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
     </div>
   </header>
   <nav class="section-nav no-print" aria-label="Document Sections">
-    <div class="nav-links"><a href="#course-plan">1. Sprints</a><a href="#artifacts">2. Capstones</a><a href="#roadmap">3. Roadmap</a><a href="#readiness">4. Readiness</a><a href="#qualifying">5. Notes</a></div>
+    <div class="nav-links" role="tablist" aria-label="Plan Sections"><a href="#all" data-tab-target="all" role="tab" aria-selected="true" class="active-tab">All</a><a href="#course-plan" data-tab-target="course-plan" role="tab" aria-selected="false">1. Sprints</a><a href="#artifacts" data-tab-target="artifacts" role="tab" aria-selected="false">2. Capstones</a><a href="#roadmap" data-tab-target="roadmap" role="tab" aria-selected="false">3. Roadmap</a><a href="#readiness" data-tab-target="readiness" role="tab" aria-selected="false">4. Readiness</a><a href="#qualifying" data-tab-target="qualifying" role="tab" aria-selected="false">5. Notes</a><a href="#combined-jd" data-tab-target="combined-jd" role="tab" aria-selected="false">6. Combined JD</a></div>
     <div class="nav-controls">
       <div class="progress-cluster" aria-live="polite">
         <span class="progress-label" id="milestoneProgressLabel"><strong>0</strong> Milestones</span>
@@ -1308,10 +1357,20 @@
               <div class="badge-row"><span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span><span class="admin-badge">~6–8 Hours Total</span><span class="prune-badge">Coursera Plus + Free Video</span><button type="button" id="dlaiRagToggleBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Show or hide the optional free deeplearning.ai RAG Triad video course link">Free RAG Triad Video: Off</button></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c1" data-default-date="Nov 29 – Dec 6, 2026" data-buffer-date="Nov 29 – Dec 6, 2026" title="Click to customize target dates">Nov 29 – Dec 6, 2026</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-1" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">Advanced RAG with Vector DBs &amp; Retrievers + Advanced RAG Patterns (+ 2h GenAI ROI)</h3>
             <div class="provider-line">IBM on Coursera Plus (~2h Targeted Modules + 2h ROI) + Coursera (2h)</div>
             <p class="task-desc"><strong>Coursera Plus Core + Free Supplement:</strong> Spend 2h on IBM's executive GenAI ROI, governance, and business-value framing, then go straight into <strong>LlamaIndex, parent-document/hybrid retrievers &amp; RAG evaluation</strong> with Corrective/Self/Agentic RAG validation, A/B testing, and latency-vs.-cost trade-offs; then use the free RAG Triad supplement below (~2h) for context relevance, groundedness &amp; answer relevance scoring.</p>
             <div class="sprint-capstone"><strong>Paired Capstone 1:</strong> Run your 10-ticket <code>Project Measure Support Agent</code> benchmark—grading <code>context relevance</code>, <code>groundedness</code>, <code>answer relevance</code>, <code>context recall</code>, <code>router tool-selection accuracy</code>, <code>p95 latency</code>, <code>cost/query</code>, and <code>handle-time compression %</code>.</div>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-1">0/3</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="s1-ibm-rag" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>IBM: Advanced RAG &amp; Retrievers</strong><span class="sub-course-meta">~2h Select Modules</span></span></label>
+                <label class="ibm-subitem" data-sub-id="s1-rag-patterns" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>Advanced RAG Patterns</strong><span class="sub-course-meta">~2h</span></span></label>
+                <label class="ibm-subitem" data-sub-id="s1-genai-exec" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>IBM: GenAI for Executives &amp; Leaders</strong><span class="sub-course-meta">~2h • ROI &amp; Governance</span></span></label>
+                <label class="ibm-subitem optional-sub" data-sub-id="s1-dlai" data-parent-task="course-1" data-optional="true"><input type="checkbox" class="task-checkbox"><span><strong>TruEra/LlamaIndex RAG Triad Video</strong><span class="sub-course-meta fast">Optional • Free ~2h • Not counted</span></span></label>
+              </div>
+            </details>
             <div class="badge-row">
               <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-with-vector-databases-and-retrievers" target="_blank" rel="noopener">IBM: Advanced RAG &amp; Retrievers (~2h Select) &rarr;</a><span>&bull;</span>
               <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-patterns" target="_blank" rel="noopener">Advanced RAG Patterns (2h) &rarr;</a><span>&bull;</span>
@@ -1324,16 +1383,17 @@
           </div>
         </div>
 
-        <div class="task-row avoid-break" data-task-id="course-2a" data-next="Sprint 2A: Clear IBM Courses 1–4 graded quizzes (~5h).">
+        <div class="task-row avoid-break" data-task-id="course-2a" data-next="Sprint 2A: Validate prior knowledge on IBM Courses 1–4 graded quizzes (~5h).">
           <input type="checkbox" class="task-checkbox" id="chk-course-2a" aria-label="Mark Sprint 2A completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 2A • Quiz Bypass</span><span class="admin-badge">~5 Hours (Test-Out Only)</span><span class="prune-badge">~63h PM Basics Skipped</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 2A • Prior-Knowledge Validation</span><span class="admin-badge">~5 Hours (Graded Assessments)</span><span class="prune-badge">~63h PM Basics Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2a" data-default-date="Dec 7 – Dec 13, 2026" data-buffer-date="Dec 7 – Dec 14, 2026" title="Click to customize target dates">Dec 7 – Dec 13, 2026</span>
             </div>
-            <h3 class="task-title">IBM AI PM Certificate — Courses 1–4 Quiz Bypass</h3>
-            <div class="provider-line">IBM AI PM Certificate (Part 1 Bypass)</div>
-            <p class="task-desc"><strong>Light week (~5h of 8h):</strong> Take only the graded quizzes for Courses 1–4—your 7+ years of Dual-Track Agile covers the lecture content. Use any spare time to preview Sprint 2B. TDD/BDD now has its own sprint (2C) after the certificate is locked.</p>
+            <div class="panel-progress" data-progress-for="course-2a" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
+            <h3 class="task-title">IBM AI PM Certificate — Courses 1–4 Prior-Knowledge Validation</h3>
+            <div class="provider-line">IBM AI PM Certificate (Part 1 Validation)</div>
+            <p class="task-desc"><strong>Light week (~5h of 8h):</strong> Validate prior knowledge through the graded quizzes for Courses 1–4—your 7+ years of Dual-Track Agile covers most lecture content. <strong>Review rule:</strong> any quiz below 80% triggers a targeted review of that module before retaking. Use any spare time to preview Sprint 2B. TDD/BDD now has its own sprint (2C) after the certificate is locked.</p>
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Sprint 2A (<span data-count-for="course-2a">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
@@ -1354,10 +1414,11 @@
               <div class="badge-row"><span class="step-badge">Sprint 2B • Credential #1 Lock</span><span class="admin-badge">~18–20 Hours (Courses 5–10)</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2b" data-default-date="Dec 14 – Dec 31, 2026" data-buffer-date="Dec 15, 2026 – Jan 4, 2027" title="Click to customize target dates">Dec 14 – Dec 31, 2026</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-2b" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">IBM AI Product Manager Certificate — Courses 5–10 (Foundation Models, Strategy &amp; Lifecycle)</h3>
             <div class="provider-line">IBM Professional Certificate (Headline Credential Before the Jan 2027 Window)</div>
             <p class="task-desc"><strong>Primary December Priority:</strong> Skim Course 7's intro prompting; go deep on <em>Course 5 ML classification/anomaly framing</em>, <em>Course 8 foundation model cost/latency trade-offs</em>, and <em>Course 9 AI product lifecycle &amp; competitive analysis</em>.</p>
-            <div class="sprint-capstone"><strong>Paired Capstone 4:</strong> Draft the 1-page <code>Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean, mapped to THD&rsquo;s 3-tier Paved Road and token economics.</div>
+            <div class="sprint-capstone"><strong>Paired Capstone 4 (v0.5 draft by Dec 31; v1.0 by Jan 10):</strong> Draft the 1-page <code>Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean, mapped to THD&rsquo;s 3-tier Paved Road and token economics.</div>
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Courses 5–10 (<span data-count-for="course-2b">0/6</span> Completed)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
@@ -1380,9 +1441,18 @@
               <div class="badge-row"><span class="step-badge">Sprint 2C • XP / TDD &amp; BDD</span><span class="admin-badge">~9–10 Hours (Modules 1, 2 &amp; 4)</span><span class="prune-badge">Modules 3, 5 &amp; 6 Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2c" data-default-date="Jan 1 – Jan 10, 2027" data-buffer-date="Jan 5 – Jan 17, 2027" title="Click to customize target dates">Jan 1 – Jan 10, 2027</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-2c" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">IBM Introduction to Test &amp; Behavior Driven Development (TDD/BDD)</h3>
             <div class="provider-line">IBM DevOps &amp; Software Engineering (~19h full course; ~9–10h for the selected modules)</div>
             <p class="task-desc"><strong>Own sprint, within the cap (~6–7h/wk):</strong> Red-Green-Refactor, test fixtures and mocks, Given-When-Then specs, and CI/CD regression gates—so you can speak to THD's <strong>XP</strong> practices in January interviews.</p>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-2c">0/3</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="tdd-m1" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 1</strong><span class="sub-course-meta">Required</span></span></label>
+                <label class="ibm-subitem" data-sub-id="tdd-m2" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 2</strong><span class="sub-course-meta">Required</span></span></label>
+                <label class="ibm-subitem" data-sub-id="tdd-m4" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 4</strong><span class="sub-course-meta">Required</span></span></label>
+              </div>
+            </details>
             <div class="sprint-capstone"><strong>Paired Capstone 2 (part 1):</strong> Convert 5 rules from your 28-rule validator and the <code>MEASPRO-3149</code> test automation backlog into <code>Given-When-Then</code> acceptance criteria + <code>CI/CD release gate</code> thresholds.</div>
             <a class="course-link" href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener">Open on Coursera: IBM Intro to TDD &amp; BDD (Modules 1, 2 &amp; 4) &rarr;</a>
           </div>
@@ -1395,10 +1465,20 @@
               <div class="badge-row"><span class="step-badge">THD Insider Track • Daytime</span><span class="admin-badge">~3 Workday Hours Total</span><span class="prune-badge">myApron AI Hub Basics Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-cthd" data-default-date="Dec 1 – Dec 31, 2026 (Daytime)" data-buffer-date="Dec 1, 2026 – Jan 4, 2027 (Daytime)" title="Click to customize target dates">Dec 1 – Dec 31, 2026 (Daytime)</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-thd" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">THD Enterprise Architecture "Paved Road", Claude Evals/Tokenomics &amp; AI-PDLC</h3>
             <div class="provider-line">THD SharePoint: Enterprise Architecture (45m) + AI Doers / Anthropic Skilljar (2h) + Balanced Team (20m)</div>
             <p class="task-desc"><strong>Insider Complement to the Coursera Core:</strong> (1) EA's <strong>3-Tier Agentic Bridge</strong> (<em>Tier 1 Gemini Enterprise / Agentspace</em> read-only unless <code>PSRB</code>-approved &rarr; <em>Tier 2/3 Google ADK</em> on <code>Magic Forge</code> GKE + approved vendor <code>MCP</code>), Vertex AI <code>BPML</code> CI/CD, and GA model / Legal gates; (2) Anthropic's <em>AI Fluency: Framework and Foundations</em> + THD's internal <em>Tokenomics</em> session; (3) THD's 5D <code>AI-PDLC</code> alongside Dual-Track Agile.</p>
             <div class="sprint-capstone"><strong>Visibility Play:</strong> Book a <strong>10-minute demo slot at Wednesday 1:00 PM ET Claude Office Hours</strong> (<code>#claude-community</code>) in Dec/early Jan to showcase a validation/triage workflow to Orange AI leadership.</div>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-thd">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="thd-ea-tools" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>EA: AI Tools &amp; Services</strong><span class="sub-course-meta">~45m</span></span></label>
+                <label class="ibm-subitem" data-sub-id="thd-ea-agents" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>EA: AI Agents &amp; GenAI</strong><span class="sub-course-meta">Paved Road tiers</span></span></label>
+                <label class="ibm-subitem" data-sub-id="thd-claude" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>Claude at THD Hub</strong><span class="sub-course-meta">~2h • AI Fluency + Tokenomics</span></span></label>
+                <label class="ibm-subitem" data-sub-id="thd-balanced" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>Balanced Team AI-PDLC</strong><span class="sub-course-meta">~20m</span></span></label>
+              </div>
+            </details>
             <div class="badge-row">
               <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Tools-%26-Services.aspx?web=1" target="_blank" rel="noopener">EA: AI Tools &amp; Services (45m) &rarr;</a><span>&bull;</span>
               <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Agents-%26-Generative-AI.aspx?web=1" target="_blank" rel="noopener">EA: AI Agents &amp; GenAI &rarr;</a><span>&bull;</span>
@@ -1415,10 +1495,18 @@
               <div class="badge-row"><span class="step-badge">Sprint 3 • Prod ML &amp; AI UX</span><span class="admin-badge">~24 Hours (Duke Courses 2 &amp; 3)</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c3" data-default-date="Jan 11 – Jan 31, 2027" data-buffer-date="Jan 18 – Feb 7, 2027" title="Click to customize target dates">Jan 11 – Jan 31, 2027</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-3" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">Duke AI PM: Managing ML Projects (Course 2) + Human Factors in AI (Course 3)</h3>
             <div class="provider-line">Duke University Pratt School of Engineering (Skip Course 1 ML Math Intro)</div>
             <p class="task-desc"><strong>Prod ML + "Mindful Friction" UX:</strong> Course 2 covers <strong>CRISP-DM, offline vs. online evaluation, data pipelines, and drift monitoring</strong>. Course 3 covers <strong>communicating model uncertainty, AI capability boundaries, and human-in-the-loop UX</strong>.</p>
             <div class="sprint-capstone"><strong>Paired Capstone 2 (part 2):</strong> Author the <code>Mindful Friction UX &amp; Drift Monitoring Spec</code> for Digital Blueprint &amp; Measure Support (deterministic math boundaries + 1-click HITL dispatch verification).</div>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-3">0/2</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="duke-2" data-parent-task="course-3"><input type="checkbox" class="task-checkbox"><span><strong>Duke Course 2: Managing ML Projects</strong><span class="sub-course-meta">CRISP-DM, evals &amp; drift</span></span></label>
+                <label class="ibm-subitem" data-sub-id="duke-3" data-parent-task="course-3"><input type="checkbox" class="task-checkbox"><span><strong>Duke Course 3: Human Factors in AI</strong><span class="sub-course-meta">Uncertainty &amp; HITL UX</span></span></label>
+              </div>
+            </details>
             <div class="badge-row">
               <a class="course-link" href="https://www.coursera.org/learn/managing-machine-learning-projects" target="_blank" rel="noopener">Duke Course 2: Managing ML Projects &rarr;</a><span>&bull;</span>
               <a class="course-link" href="https://www.coursera.org/specializations/ai-product-management-duke" target="_blank" rel="noopener">Duke Specialization (Course 3) &rarr;</a>
@@ -1433,10 +1521,20 @@
               <div class="badge-row"><span class="step-badge">Sprint 4 • REST APIs &amp; GCP Pipelines</span><span class="admin-badge">~18 Hours (Selective Modules)</span><span class="prune-badge">Skip Generic Cloud Intro</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c4" data-default-date="Feb 1 – Feb 21, 2027" data-buffer-date="Feb 8 – Feb 28, 2027" title="Click to customize target dates">Feb 1 – Feb 21, 2027</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-4" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">API Design (Apigee OpenAPI) + GCP Data Transformation &amp; Create GenAI Apps on GCP</h3>
             <div class="provider-line">Google Cloud (REST API Contracts, BigQuery Pipelines &amp; Production Vertex RAG)</div>
             <p class="task-desc"><strong>APIs, Pipelines &amp; Production RAG:</strong> Modules 1, 2 &amp; 4 of <em>API Design with Apigee</em> (5h), <em>Exploring Data Transformation</em> &amp; <em>Innovating with GCP AI</em> from Digital Leader (6h), and a RAG build in <em>Create GenAI Apps on GCP</em> (7h).</p>
             <div class="sprint-capstone"><strong>Paired Capstone 3:</strong> 1-page <code>OpenAPI Contract, Hybrid Metadata &amp; 30-Min PCF Batch Pipeline Spec</code> mapping <code>AIS iPad &rarr; BOS.json &rarr; Nathan DB &rarr; Salesforce/CAAT &rarr; EDI</code> with idempotency &amp; dead-letter retries.</div>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-4">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="gcp-api" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>API Design with Apigee (Modules 1, 2 &amp; 4)</strong><span class="sub-course-meta">~5h</span></span></label>
+                <label class="ibm-subitem" data-sub-id="gcp-data" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Digital Leader: Exploring Data Transformation</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span></label>
+                <label class="ibm-subitem" data-sub-id="gcp-ai" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Digital Leader: Innovating with GCP AI</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span></label>
+                <label class="ibm-subitem" data-sub-id="gcp-genai" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Create GenAI Apps on GCP</strong><span class="sub-course-meta">~7h • RAG build</span></span></label>
+              </div>
+            </details>
             <div class="badge-row">
               <a class="course-link" href="https://www.coursera.org/learn/api-design-apigee-gcp" target="_blank" rel="noopener">GCP API Design &amp; OpenAPI (Modules 1, 2, 4) &rarr;</a><span>&bull;</span>
               <a class="course-link" href="https://www.coursera.org/learn/create-generative-ai-apps-on-google-cloud" target="_blank" rel="noopener">Create GenAI Apps on GCP (7h) &rarr;</a><span>&bull;</span>
@@ -1452,9 +1550,17 @@
               <div class="badge-row"><span class="step-badge">Sprint 5 • Webhook Orchestration</span><span class="admin-badge">~4 Hours (Modules 2 &amp; 3 Only)</span><span class="prune-badge">~5h Agent Overlap Cut</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c5" data-default-date="Feb 22 – Mar 7, 2027" data-buffer-date="Mar 1 – Mar 14, 2027" title="Click to customize target dates">Feb 22 – Mar 7, 2027</span>
             </div>
+            <div class="panel-progress" data-progress-for="course-5" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">ChatGPT &amp; Zapier: Agentic AI (Modules 2 &amp; 3)</h3>
             <div class="provider-line">Vanderbilt University (Modules 1 &amp; 4 Skipped — Overlap with Sprints 1 &amp; 2B)</div>
             <p class="task-desc"><strong>External Webhook Literacy:</strong> Take Module 2 (<em>Custom GPTs</em>) and Module 3 (<em>Building an Agent with Zapier</em>) to learn webhook/action triggers. Any hands-on practice build happens off THD systems.</p>
+            <details class="ibm-subdetails" open>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-5">0/2</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <div class="ibm-sublist">
+                <label class="ibm-subitem" data-sub-id="zap-m2" data-parent-task="course-5"><input type="checkbox" class="task-checkbox"><span><strong>Module 2: Custom GPTs</strong><span class="sub-course-meta">~2h</span></span></label>
+                <label class="ibm-subitem" data-sub-id="zap-m3" data-parent-task="course-5"><input type="checkbox" class="task-checkbox"><span><strong>Module 3: Building an Agent with Zapier</strong><span class="sub-course-meta">~2h</span></span></label>
+              </div>
+            </details>
             <a class="course-link" href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener">Open on Coursera: ChatGPT &amp; Zapier (Modules 2 &amp; 3) &rarr;</a>
           </div>
         </div>
@@ -1480,8 +1586,9 @@
           <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 1 completed">
           <div class="artifact-content">
             <div class="artifact-meta"><span class="artifact-tag">Capstone 1 • Pillars 1 &amp; 2</span><span class="artifact-due">Sprint 1 • <span data-end-of="date-c1">Dec 6</span></span></div>
-            <h3 class="artifact-title">10-Ticket Support Agent &amp; RAG Triad Eval Scorecard</h3>
+            <h3 class="artifact-title">10-Ticket Support Agent &amp; RAG Triad Eval Scorecard (MVP)</h3>
             <p class="artifact-desc">Benchmarks 5 manual vs. 5 AI-assisted <code>measure_mobile_support</code> escalations across 23+ SOP sources—scoring the RAG Triad (context relevance, groundedness, answer relevance) plus context recall, router accuracy, p95 latency, cost/query, and handle-time compression %.</p>
+            <p class="artifact-done"><strong>Done when:</strong> Dataset, scoring rubric, manual baseline, results (median + p95 for latency and handle time), error taxonomy, and one improvement recommendation. <strong>Portfolio-grade follow-up:</strong> expand to 30–50 cases (unanswerable, conflicting/stale SOPs, mis-routes, missing metadata, deterministic-math, and escalation scenarios).</p>
             <div class="ats-tags"><span class="ats-chip">RAG Evals</span><span class="ats-chip">Faithfulness</span><span class="ats-chip">Router Accuracy</span><span class="ats-chip">p95 Latency</span></div>
           </div>
         </label>
@@ -1491,6 +1598,7 @@
             <div class="artifact-meta"><span class="artifact-tag">Capstone 2 • Shared Core &amp; UX</span><span class="artifact-due">Sprints 2C &amp; 3 • <span data-end-of="date-c3">Jan 31</span></span></div>
             <h3 class="artifact-title">AI-PDLC, XP/BDD Gates &amp; "Mindful Friction" UX Spec</h3>
             <p class="artifact-desc">Pairs Dual-Track Agile with THD's 5D <code>AI-PDLC</code>—translating your 28-rule validator and 29-job Blueprint POC (96.6% approval) into Given-When-Then specs, CI/CD gates (<code>MEASPRO-3149</code>), and HITL UX.</p>
+            <p class="artifact-done"><strong>Done when:</strong> Five Given-When-Then scenarios, release-gate thresholds, drift triggers, human-review rules, and a rollback/escalation path.</p>
             <div class="ats-tags"><span class="ats-chip">5D AI-PDLC</span><span class="ats-chip">XP / TDD / BDD</span><span class="ats-chip">Mindful Friction</span><span class="ats-chip">HITL UX</span></div>
           </div>
         </label>
@@ -1500,19 +1608,31 @@
             <div class="artifact-meta"><span class="artifact-tag">Capstone 3 • Pillars 2 &amp; 3</span><span class="artifact-due">Sprint 4 • <span data-end-of="date-c4">Feb 21</span></span></div>
             <h3 class="artifact-title">OpenAPI Contract, Hybrid Metadata &amp; Batch Sync Spec</h3>
             <p class="artifact-desc">1-page spec documenting <code>AIS iPad &rarr; BOS.json (30-min PCF batch) &rarr; Nathan DB &rarr; Salesforce/CAAT &rarr; EDI</code>, OpenAPI payload schemas, idempotency, dead-letter retries, and SQL + SOP hybrid metadata filters.</p>
+            <p class="artifact-done"><strong>Done when:</strong> Valid OpenAPI example, field definitions, auth assumption, idempotency rule, retry policy, dead-letter handling, and a sequence diagram.</p>
             <div class="ats-tags"><span class="ats-chip">REST / OpenAPI</span><span class="ats-chip">Hybrid Retrieval</span><span class="ats-chip">Idempotency</span><span class="ats-chip">Metadata Schema</span></div>
           </div>
         </label>
         <label class="artifact-card avoid-break" data-task-id="art-4" data-next="Capstone 4: Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief.">
           <input type="checkbox" class="task-checkbox" aria-label="Mark Capstone 4 completed">
           <div class="artifact-content">
-            <div class="artifact-meta"><span class="artifact-tag">Capstone 4 • Pillar 4 &amp; Strategy</span><span class="artifact-due">Sprint 2B &amp; THD • <span data-end-of="date-c2b">Dec 31</span></span></div>
+            <div class="artifact-meta"><span class="artifact-tag">Capstone 4 • Pillar 4 &amp; Strategy</span><span class="artifact-due">v0.5 Draft • <span data-end-of="date-c2b">Dec 31</span> &bull; v1.0 • <span data-end-of="date-c2c">Jan 10</span></span></div>
             <h3 class="artifact-title">Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</h3>
             <p class="artifact-desc">Maps THD's Paved Road (<em>Tier 1 Agentspace</em> &rarr; <em>Tier 2/3 Google ADK on Magic Forge</em>, Vertex AI <code>BPML</code> CI/CD, <code>PSRB</code>/Legal gates &amp; output-token economics) with platform ROI comparisons.</p>
+            <p class="artifact-done"><strong>Done when:</strong> Platform decision matrix, usage assumptions, token-cost model, governance gates, recommendation, and sensitivity analysis.</p>
             <div class="ats-tags"><span class="ats-chip">Magic Forge / ADK</span><span class="ats-chip">Vertex BPML</span><span class="ats-chip">PSRB &amp; Tokenomics</span><span class="ats-chip">Model Drift</span></div>
           </div>
         </label>
       </div>
+        <div class="ref-box avoid-break">
+          <h3>Leadership Evidence Pack (Required for Every Capstone)</h3>
+          <div>Covers the JD&rsquo;s <strong>30% People, Balanced Team &amp; Stakeholder Leadership</strong> allocation. A capstone isn&rsquo;t complete until it includes all four:</div>
+          <div class="ref-grid">
+            <div class="ref-item"><strong>Stakeholder Map</strong>Engineering, UX Research, Data Science, Enterprise Architecture, Field Operations, and support users&mdash;with each group&rsquo;s stake and ask.</div>
+            <div class="ref-item"><strong>Decision Log</strong>Decision, options considered, recommendation, trade-off, owner, and next checkpoint.</div>
+            <div class="ref-item"><strong>Executive Readout</strong>One page or five slides: problem, impact, evidence, risk, decision needed, and next action.</div>
+            <div class="ref-item"><strong>Adoption Measure</strong>One usage, completion, handle-time, defect-escape, or approval-rate metric with a baseline and target.</div>
+          </div>
+        </div>
     </section>
 
     <section id="roadmap" class="section-block">
@@ -1524,16 +1644,18 @@
         <div class="phase-card highlight-gold avoid-break">
           <div class="phase-head"><h3>Phase 1: Evals, IBM Lock &amp; Résumé V4</h3><span class="date-badge sync-date" data-phase-from="date-c1" data-phase-to="date-c2b" data-default-date="Nov 29 – Dec 31, 2026" data-buffer-date="Nov 29, 2026 – Jan 4, 2027">Nov 29 – Dec 31, 2026</span></div>
           <div class="phase-checklist">
-            <label class="mini-task" data-task-id="rm-1a"><input type="checkbox" class="task-checkbox"><span><strong>Finish Sprints 1, 2A, 2B + THD Track:</strong> IBM Advanced RAG &amp; Evals (<span data-end-of="date-c1">Dec 6</span>), IBM 1–4 quiz bypass (<span data-end-of="date-c2a">Dec 13</span>), full <em>IBM AI PM Certificate</em> (<span data-end-of="date-c2b">Dec 31</span>), and ~3h THD EA/Claude portals.</span></label>
+            <label class="mini-task" data-task-id="rm-1a"><input type="checkbox" class="task-checkbox"><span><strong>Finish Sprints 1, 2A, 2B + THD Track:</strong> IBM Advanced RAG &amp; Evals (<span data-end-of="date-c1">Dec 6</span>), IBM 1–4 prior-knowledge validation (<span data-end-of="date-c2a">Dec 13</span>), full <em>IBM AI PM Certificate</em> (<span data-end-of="date-c2b">Dec 31</span>), and ~3h THD EA/Claude portals.</span></label>
             <label class="mini-task" data-task-id="rm-1b"><input type="checkbox" class="task-checkbox"><span><strong>Lock Metrics + Book Claude Office Hours Demo:</strong> Close your 10-ticket benchmark and book a <strong>10-min demo slot (Wed 1:00 PM ET)</strong> with Orange AI leadership ahead of Jan postings.</span></label>
+            <label class="mini-task" data-task-id="rm-1e"><input type="checkbox" class="task-checkbox"><span><strong>January Application-Ready Gate:</strong> Sprint 1 RAG eval foundation, IBM AI PM certificate, THD Paved Road/governance knowledge, Capstone 1 MVP scorecard, Capstone 4 v0.5 draft, and existing Measure Apps / Digital Blueprint / ServiceNow / validator / HRKB proof points.</span></label>
             <label class="mini-task" data-task-id="rm-1d"><input type="checkbox" class="task-checkbox"><span><strong>Résumé V4 (Internal):</strong> Open the summary with <em>&ldquo;Product leader with 17+ years at The Home Depot&hellip;&rdquo;</em>; keep full bullets for Measure Apps, myApron HRKB &amp; Web Communications Project Supervisor (2012–2014); compress 2009–2012 into one <em>&ldquo;Earlier THD Roles&rdquo;</em> line: <em>Web Communications Specialist (2010–2012) &bull; Social Media Resolution Expeditor / Resolution Expeditor (2009–2010)</em>, with an optional phrase on the six-day approval-time cut from metadata governance. Drop ExpandaSpace (2008–2009); fold in Capstone 1 metrics. <strong>External version:</strong> start the role list at Aug 2012 but keep <em>&ldquo;17+ years at The Home Depot&rdquo;</em> (tenure stays true even when early roles are omitted).</span></label>
           </div>
         </div>
         <div class="phase-card avoid-break">
-          <div class="phase-head"><h3>Phase 2: Internal Applications &amp; Capstones 2–3</h3><span class="date-badge sync-date" data-phase-from="date-c2c" data-phase-to="date-c5" data-default-date="Jan 1 – Mar 7, 2027" data-buffer-date="Jan 5 – Mar 14, 2027">Jan 1 – Mar 7, 2027</span></div>
+          <div class="phase-head"><h3>Phase 2: Internal Applications &amp; Capstones 2–4</h3><span class="date-badge sync-date" data-phase-from="date-c2c" data-phase-to="date-c5" data-default-date="Jan 1 – Mar 7, 2027" data-buffer-date="Jan 5 – Mar 14, 2027">Jan 1 – Mar 7, 2027</span></div>
           <div class="phase-checklist">
             <label class="mini-task" data-task-id="rm-2a"><input type="checkbox" class="task-checkbox"><span><strong>Apply Internally Across Top THD Pillars (Week 1 Jan):</strong> Lead with <em>Pillar 1 (Domain)</em> &amp; <em>Pillar 2 (Sr. Tech PM — AI Retrieval, Remote)</em>, plus <em>Pillar 3 (Platforms)</em>.</span></label>
-            <label class="mini-task" data-task-id="rm-2b"><input type="checkbox" class="task-checkbox"><span><strong>Complete Sprints 2C, 3, 4 &amp; 5 + Capstones 2–3:</strong> TDD/BDD (<span data-end-of="date-c2c">Jan 10</span>), Duke Courses 2–3 (<span data-end-of="date-c3">Jan 31</span>), GCP Apigee + GenAI Apps (<span data-end-of="date-c4">Feb 21</span>), and Zapier Modules 2–3 (<span data-end-of="date-c5">Mar 7</span>).</span></label>
+            <label class="mini-task" data-task-id="rm-2b"><input type="checkbox" class="task-checkbox"><span><strong>Complete Sprints 2C, 3, 4 &amp; 5 + Capstones 2–4:</strong> TDD/BDD (<span data-end-of="date-c2c">Jan 10</span>), Duke Courses 2–3 (<span data-end-of="date-c3">Jan 31</span>), GCP Apigee + GenAI Apps (<span data-end-of="date-c4">Feb 21</span>), and Zapier Modules 2–3 (<span data-end-of="date-c5">Mar 7</span>).</span></label>
+            <label class="mini-task" data-task-id="rm-2c"><input type="checkbox" class="task-checkbox"><span><strong>March Curriculum-Complete Gate:</strong> TDD/BDD and CI/CD gates, production ML / drift / HITL UX, OpenAPI + GCP pipeline + batch-reliability specs, webhook literacy, and all four capstones with Leadership Evidence Packs. In interviews before this gate, describe February–March skills as &ldquo;in progress,&rdquo; not complete.</span></label>
           </div>
         </div>
         <div class="phase-card avoid-break">
@@ -1591,17 +1713,138 @@
         <span class="pace-note">Saved in this browser • Export to back up</span>
       </div>
       <div class="qual-grid">
-        <div class="qual-item"><label for="q-ibm">1. Current IBM Certificate Progress</label><p class="qual-helper">Which of the 10 IBM courses have you started or tested out of?</p><textarea id="q-ibm" rows="2" class="qual-input qual-textarea" placeholder="e.g., Ready to quiz-bypass Courses 1–4 on Dec 7..."></textarea></div>
+        <div class="qual-item"><label for="q-ibm">1. Current IBM Certificate Progress</label><p class="qual-helper">Which of the 10 IBM courses have you started or tested out of?</p><textarea id="q-ibm" rows="2" class="qual-input qual-textarea" placeholder="e.g., Ready to validate Courses 1–4 on Dec 7..."></textarea></div>
         <div class="qual-item"><label for="q-hours">2. Protected Weekly Study Cadence</label><p class="qual-helper">Which 3 weeknights + weekend block are locked for your 8 hrs/wk cap?</p><textarea id="q-hours" rows="2" class="qual-input qual-textarea" placeholder="e.g., Tue/Wed/Thu 8–9 PM + Sat 7–11 AM"></textarea></div>
         <div class="qual-item"><label for="q-priority">3. Q1 2027 Target Pillar Priority</label><p class="qual-helper">Pillar 2 Remote Sr. Tech PM (#24218499) vs. Pillar 1 Domain Sr. PM?</p><textarea id="q-priority" rows="2" class="qual-input qual-textarea" placeholder="e.g., Pillar 2 #1, Pillar 1 #2"></textarea></div>
         <div class="qual-item"><label for="q-metrics">4. Sole Open Metric (10-Ticket Benchmark)</label><p class="qual-helper">Target date to finish 5 manual vs. 5 Support Agent timed runs + AIS scale count?</p><textarea id="q-metrics" rows="2" class="qual-input qual-textarea" placeholder="e.g., Log 10 escalations by Dec 6 + confirm active AIS iPad count"></textarea></div>
       </div>
     </section>
 
+    <section id="combined-jd" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-light">4-Pillar THD Target Profile &bull; 50% Strategy / 20% Delivery / 30% People</span>
+          <h2>6. Combined Hybrid AI PM Job Description &amp; Skill Set</h2>
+        </div>
+        <div class="pace-controls">
+          <span class="pace-note">$90K&ndash;$190K+ Band (Sr. Matrix to $240K)</span>
+          <button type="button" id="copyJdBtn" class="buffer-toggle-btn no-print">Copy Markdown JD</button>
+        </div>
+      </div>
+
+      <div class="ref-box avoid-break">
+        <h3>Position Purpose &amp; Consolidated THD Benchmarks</h3>
+        <p style="margin:0 0 10px;">The <strong>AI / Technical Product Manager</strong> assesses enterprise and field market needs, evaluates AI/ML platforms, and leads cross-functional Balanced Teams (Engineering, UX, Data Science, and Enterprise Architecture) to ship reliable, high-ROI agentic workflows, retrieval systems, and platform integrations. This role translates complex business problems and non-deterministic AI capabilities into clear technical contracts, measurable evaluation guardrails, and non-technical executive narratives.</p>
+        <div class="ref-grid">
+          <div class="ref-item"><strong>Pillar 1 &bull; Domain AI PM (9.2/10)</strong>Online CX, Pro &amp; Field Apps (PM / Sr. PM) &mdash; agentic field workflows, POC ROI framing, and handle-time compression.</div>
+          <div class="ref-item"><strong>Pillar 2 &bull; AI Search &amp; RAG (8.5/10)</strong>Remote Sr. Technical PM (<code>#24218499</code>) &mdash; RAG Triad evals, hybrid search (<code>BM25</code> + vector), and KB metadata governance.</div>
+          <div class="ref-item"><strong>Pillar 3 &bull; Orchestration (8.5/10)</strong>Onsite ATL PM (<code>#24228748</code>) &mdash; Apigee/OpenAPI contracts, 30-min PCF batch pipelines, idempotency, and dead-letter retries.</div>
+          <div class="ref-item"><strong>Pillar 4 &bull; Enterprise AI/ML (6.5/10 Stretch)</strong>Onsite ATL Sr. PM (<code>Req198666</code> &bull; $163.7K&ndash;$210K) &mdash; <code>CRISP-DM</code>, BigQuery/Vertex pipelines, drift SLAs, and tokenomics.</div>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="phase-card highlight-gold avoid-break">
+          <div class="phase-head">
+            <h3>Strategy, Problem Framing &amp; ROI</h3>
+            <span class="date-badge">50% Allocation</span>
+          </div>
+          <ul class="jd-bullet-list">
+            <li><strong>AI vs. Rules Framing:</strong> Triage problems across deterministic rules, classical ML (classification/anomaly detection), and generative AI/LLMs based on latency, precision, and 5x output-token cost trade-offs.</li>
+            <li><strong>THD 3-Tier Paved Road:</strong> Define roadmaps and tokenomics business cases spanning <strong>Tier 1</strong> (Gemini Enterprise / Agentspace) to <strong>Tier 2/3</strong> (<code>Google ADK</code> on <code>Magic Forge</code> GKE + approved vendor MCP).</li>
+            <li><strong>Platform &amp; Governance Gates:</strong> Evaluate enterprise ecosystems (Vertex AI, Claude, OpenAI, IBM watsonx, Glean) and clear <code>PSRB</code>, Legal, and GA model gates.</li>
+          </ul>
+        </div>
+
+        <div class="phase-card avoid-break">
+          <div class="phase-head">
+            <h3>Technical Delivery, Evals &amp; Architecture</h3>
+            <span class="date-badge">20% Allocation</span>
+          </div>
+          <ul class="jd-bullet-list">
+            <li><strong>5D AI-PDLC &amp; XP Gates:</strong> Pair Dual-Track Agile (Orange Method) with THD's <code>5D AI-PDLC</code>, <code>Given-When-Then</code> BDD specs, TDD fixtures/mocks, and <code>Vertex AI BPML</code> GitHub Actions regression gates.</li>
+            <li><strong>RAG &amp; Agent Scorecards:</strong> Establish offline/online benchmarks using the <strong>RAG Triad</strong> (context relevance, faithfulness, answer relevance), context recall, router accuracy, <code>p95</code> latency, and cost/query.</li>
+            <li><strong>APIs &amp; Mindful Friction UX:</strong> Author OpenAPI contracts, hybrid retrieval schemas, idempotency/retry rules, and <strong>1-click HITL</strong> UX boundaries with post-deployment drift alerts.</li>
+          </ul>
+        </div>
+
+        <div class="phase-card avoid-break" style="grid-column: 1 / -1;">
+          <div class="phase-head">
+            <h3>People, Balanced Team &amp; Stakeholder Leadership</h3>
+            <span class="date-badge">30% Allocation</span>
+          </div>
+          <ul class="jd-bullet-list">
+            <li><strong>Cross-Functional Alignment:</strong> Partner across Engineering, UX Research, Data Science, and Field Operations to unblock field AIS and support associates, drive workflow adoption, and reduce queue backlogs.</li>
+            <li><strong>Executive Translation:</strong> Translate retrieval telemetry, model uncertainty, and Salesforce/CAAT/EDI sync dependencies into crisp, decision-ready updates and risk trade-offs for Director and VP leadership.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="risk-card avoid-break">
+        <div class="risk-card-head">
+          <h3>Combined Skill Set &amp; Technical Competency Matrix</h3>
+          <span class="pace-note">Mapped to Sprints 1&ndash;5 + Capstones 1&ndash;4</span>
+        </div>
+        <div class="risk-table-wrap">
+          <table class="risk-table">
+            <thead>
+              <tr>
+                <th>Competency Domain</th>
+                <th>Required Technical &amp; Product Skills</th>
+                <th>Paired Learning Sprint</th>
+                <th>THD Paved Road &amp; ATS Keywords</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RAG &amp; Search Evaluation</strong></td>
+                <td>Context relevance, groundedness/faithfulness, answer relevance, context recall, router accuracy, <code>BM25</code> + semantic vector search, Reciprocal Rank Fusion.</td>
+                <td><strong>Sprint 1 &amp; Sprint 4</strong><br>(Capstones 1 &amp; 3)</td>
+                <td><div class="ats-tags"><span class="ats-chip">RAG Triad</span><span class="ats-chip">LlamaIndex</span><span class="ats-chip">Hybrid Retrieval</span><span class="ats-chip">p95 Latency</span><span class="ats-chip">Cost/Query</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise AI Architecture</strong></td>
+                <td>3-Tier Agentic Bridge, foundation model latency vs. tokenomics, security/legal review gates, multi-agent tool routing &amp; MCP governance.</td>
+                <td><strong>Sprint 2A/2B &amp; THD Insider Track</strong><br>(Capstone 4)</td>
+                <td><div class="ats-tags"><span class="ats-chip">Agentspace</span><span class="ats-chip">Google ADK</span><span class="ats-chip">Magic Forge GKE</span><span class="ats-chip">Vertex BPML</span><span class="ats-chip">PSRB</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>APIs &amp; Data Pipelines</strong></td>
+                <td>REST proxy design, OpenAPI payload schemas, 30-min PCF batch orchestration, idempotency keys, dead-letter retries, cloud data transformation.</td>
+                <td><strong>Sprint 4 &amp; Sprint 5</strong><br>(Capstone 3)</td>
+                <td><div class="ats-tags"><span class="ats-chip">Apigee</span><span class="ats-chip">OpenAPI</span><span class="ats-chip">BigQuery</span><span class="ats-chip">BOS.json</span><span class="ats-chip">Salesforce/CAAT</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Prod ML &amp; Mindful Friction UX</strong></td>
+                <td>Classical ML vs. LLM problem framing, <code>CRISP-DM</code>, offline vs. online evals, post-deployment drift SLAs, model uncertainty &amp; capability boundary UX.</td>
+                <td><strong>Sprint 3</strong> (framing from Sprint 2B)<br>(Capstone 2, part 2)</td>
+                <td><div class="ats-tags"><span class="ats-chip">Mindful Friction</span><span class="ats-chip">1-Click HITL</span><span class="ats-chip">Model Drift</span><span class="ats-chip">CRISP-DM</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Agile, XP &amp; Quality Gates</strong></td>
+                <td>Dual-Track Agile (Orange Method) paired with THD's <code>5D AI-PDLC</code>, <code>Red-Green-Refactor</code>, test fixtures/mocks, <code>Given-When-Then</code> acceptance criteria.</td>
+                <td><strong>Sprint 2C &amp; THD Track</strong><br>(Capstone 2)</td>
+                <td><div class="ats-tags"><span class="ats-chip">5D AI-PDLC</span><span class="ats-chip">XP / TDD / BDD</span><span class="ats-chip">Given-When-Then</span><span class="ats-chip">CI/CD Gates</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Stakeholder &amp; Executive Leadership</strong></td>
+                <td>Balanced Team alignment, stakeholder mapping, decision logs, adoption metrics, and Director/VP-ready risk and trade-off readouts.</td>
+                <td><strong>All Sprints</strong><br>(Leadership Evidence Pack in Capstones 1&ndash;4)</td>
+                <td><div class="ats-tags"><span class="ats-chip">Balanced Team</span><span class="ats-chip">Stakeholder Mgmt</span><span class="ats-chip">Exec Readout</span><span class="ats-chip">Adoption</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-tip-bar">
+          <strong>Qualifications &amp; Framing Guardrail:</strong> 1&ndash;3+ yrs (PM) or 3&ndash;6+ yrs (Sr. PM) in Agile PM, technical integration, or enterprise knowledge platforms. <strong>Pillar 1 &amp; Pillar 2 (<code>#24218499</code>)</strong> accept <em>Bachelor's or equivalent practical experience</em>; <strong>Pillar 4 (<code>Req198666</code>)</strong> enforces a strict Bachelor's + 3 yrs AI/ML PM screen. Keep internal THD terms (<code>Magic Forge</code>, <code>Google ADK</code>, <code>Vertex BPML</code>, <code>5D AI-PDLC</code>, <code>PSRB</code>) on internal applications and translate to vendor-neutral GCP equivalents externally.
+        </div>
+      </div>
+    </section>
+
   </div>
   <footer class="sheet-footer">
     <div class="footer-action"><span class="action-tag">Next Action</span><span id="nextAction">—</span></div>
-    <div>AI PM Learning Plan v3.9.2</div>
+    <div>AI PM Learning Plan v3.11.0</div>
   </footer>
 </main>
 
@@ -1616,11 +1859,11 @@
   </div>
 </div>
 
-<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10", "course-2c", "rm-1d", "tdd-bdd"]};</script>
+<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10", "course-2c", "rm-1d", "rm-1e", "rm-2c", "tdd-bdd"]};</script>
 <script>
 (function () {
   const CFG = window.PLAN_CFG;
-  const K_CHECKS = CFG.prefix + '_checks_v22', K_QUAL = CFG.prefix + '_qual_v22', K_DATES = CFG.prefix + '_dates_v22';
+  const K_LASTEXPORT = CFG.prefix + '_last_export', K_CHECKS = CFG.prefix + '_checks_v22', K_QUAL = CFG.prefix + '_qual_v22', K_DATES = CFG.prefix + '_dates_v22';
   function getJ(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
   function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -1668,42 +1911,73 @@
   delete checkState['tdd-bdd'];
   const tasks = document.querySelectorAll('[data-task-id]');
   const subs = document.querySelectorAll('[data-sub-id]');
+  tasks.forEach(function (c) {
+    const pid = c.getAttribute('data-task-id');
+    if (!checkState[pid]) return;
+    document.querySelectorAll('[data-parent-task="' + pid + '"]:not([data-optional])').forEach(function (x) {
+      const sid = x.getAttribute('data-sub-id'); if (checkState[sid] === undefined) checkState[sid] = true;
+    });
+  });
   function box(c) { return c.querySelector(':scope > input[type="checkbox"]'); }
   function paint(c, on) { const b = box(c); if (b) b.checked = on; c.classList.toggle('completed', on); }
+  function reqSubs(p) { return document.querySelectorAll('[data-parent-task="' + p + '"]:not([data-optional])'); }
+  function subTally(p) { const s = reqSubs(p); let d = 0; s.forEach(function (x) { if (checkState[x.getAttribute('data-sub-id')]) d++; }); return { done: d, total: s.length }; }
   function counts() {
     document.querySelectorAll('[data-count-for]').forEach(function (el) {
-      const p = el.getAttribute('data-count-for');
-      const s = document.querySelectorAll('[data-parent-task="' + p + '"]');
-      let d = 0; s.forEach(function (x) { if (checkState[x.getAttribute('data-sub-id')]) d++; });
-      el.textContent = d + '/' + s.length;
+      const t = subTally(el.getAttribute('data-count-for'));
+      el.textContent = t.done + '/' + t.total;
+    });
+    document.querySelectorAll('[data-progress-for]').forEach(function (el) {
+      const t = subTally(el.getAttribute('data-progress-for'));
+      const pct = t.total ? Math.round(t.done / t.total * 100) : 0;
+      el.querySelector('.panel-progress-fill').style.width = pct + '%';
+      el.querySelector('.panel-progress-track').setAttribute('aria-valuenow', pct);
+      el.querySelector('.panel-progress-label').textContent = t.done + '/' + t.total + ' classes • ' + pct + '%';
+      el.classList.toggle('complete', t.total > 0 && t.done === t.total);
     });
   }
+  function subName(x) { const n = x.querySelector('strong'); return n ? n.textContent.trim() : ''; }
   function nextAction() {
     const el = document.getElementById('nextAction'); if (!el) return;
     let next = null;
     tasks.forEach(function (c) { if (!next && !checkState[c.getAttribute('data-task-id')] && c.hasAttribute('data-next')) next = c; });
-    el.textContent = next ? next.getAttribute('data-next') : 'All milestones complete. Nice work.';
+    if (!next) { el.textContent = 'All milestones complete. Nice work.'; return; }
+    const pid = next.getAttribute('data-task-id');
+    let sub = null;
+    reqSubs(pid).forEach(function (x) { if (!sub && !checkState[x.getAttribute('data-sub-id')]) sub = x; });
+    if (sub) {
+      const badge = next.querySelector('.step-badge');
+      const sprint = badge ? badge.textContent.split('•')[0].trim() : 'Next';
+      const t = subTally(pid);
+      el.textContent = sprint + ' → Next class: ' + subName(sub) + ' (' + (t.done + 1) + ' of ' + t.total + ')';
+    } else {
+      el.textContent = next.getAttribute('data-next');
+    }
   }
   function progress() {
     const total = tasks.length; let done = 0;
     tasks.forEach(function (c) { if (checkState[c.getAttribute('data-task-id')]) done++; });
-    const pct = total ? Math.round(done / total * 100) : 0;
-    document.getElementById('milestoneProgressLabel').innerHTML = '<strong>' + done + '</strong> of ' + total + ' Milestones';
+    const req = document.querySelectorAll('[data-sub-id]:not([data-optional])'); let cDone = 0;
+    req.forEach(function (x) { if (checkState[x.getAttribute('data-sub-id')]) cDone++; });
+    const pct = req.length ? Math.round(cDone / req.length * 100) : 0;
+    document.getElementById('milestoneProgressLabel').innerHTML = '<strong>' + cDone + '</strong> of ' + req.length + ' Classes &bull; <strong>' + done + '</strong> of ' + total + ' Milestones';
+    document.getElementById('milestoneProgressLabel').title = pct + '% of required classes complete';
     const f = document.getElementById('milestoneProgressFill');
     f.style.width = pct + '%';
-    f.classList.toggle('complete', done === total && total > 0);
+    f.classList.toggle('complete', req.length > 0 && cDone === req.length);
     const bar = document.getElementById('milestoneProgressBar');
-    bar.setAttribute('aria-valuemax', total); bar.setAttribute('aria-valuenow', done);
+    bar.setAttribute('aria-valuemax', req.length); bar.setAttribute('aria-valuenow', cDone);
+    bar.setAttribute('aria-label', cDone + ' of ' + req.length + ' required classes complete');
     nextAction();
   }
-  function save() { setJ(K_CHECKS, checkState); counts(); progress(); }
+  function save() { setJ(K_CHECKS, checkState); counts(); progress(); if (typeof backupNudge === 'function') backupNudge(); }
   function renderChecks() { tasks.forEach(function (c) { paint(c, !!checkState[c.getAttribute('data-task-id')]); }); subs.forEach(function (s) { paint(s, !!checkState[s.getAttribute('data-sub-id')]); }); counts(); progress(); }
 
   tasks.forEach(function (c) {
     const id = c.getAttribute('data-task-id'), b = box(c); if (!b) return;
     b.addEventListener('change', function () {
       checkState[id] = b.checked; paint(c, b.checked);
-      document.querySelectorAll('[data-parent-task="' + id + '"]').forEach(function (s) { checkState[s.getAttribute('data-sub-id')] = b.checked; paint(s, b.checked); });
+      document.querySelectorAll('[data-parent-task="' + id + '"]:not([data-optional])').forEach(function (s) { checkState[s.getAttribute('data-sub-id')] = b.checked; paint(s, b.checked); });
       save();
     });
   });
@@ -1711,8 +1985,7 @@
     const id = s.getAttribute('data-sub-id'), pid = s.getAttribute('data-parent-task'), b = box(s); if (!b) return;
     b.addEventListener('change', function () {
       checkState[id] = b.checked; paint(s, b.checked);
-      let all = true;
-      document.querySelectorAll('[data-parent-task="' + pid + '"]').forEach(function (x) { if (!checkState[x.getAttribute('data-sub-id')]) all = false; });
+      const t = subTally(pid); const all = t.total > 0 && t.done === t.total;
       checkState[pid] = all;
       const parent = document.querySelector('[data-task-id="' + pid + '"]'); if (parent) paint(parent, all);
       save();
@@ -1760,6 +2033,7 @@
   function renderDlaiToggle() {
     const on = !!dateState.dlaiRagOn;
     if (dlaiBox) dlaiBox.hidden = !on;
+    document.querySelectorAll('[data-sub-id="s1-dlai"]').forEach(function (el) { el.hidden = !on; });
     if (dlaiBtn) {
       dlaiBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       dlaiBtn.textContent = 'Free RAG Triad Video: ' + (on ? 'On' : 'Off');
@@ -1809,7 +2083,20 @@
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     a.download = CFG.prefix + '_backup_' + new Date().toISOString().slice(0, 10) + '.json';
     a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    try { localStorage.setItem(K_LASTEXPORT, String(Date.now())); } catch (e) {}
+    backupNudge();
   });
+  function backupNudge() {
+    const btn = document.getElementById('exportBtn'); if (!btn) return;
+    let last = 0; try { last = Number(localStorage.getItem(K_LASTEXPORT)) || 0; } catch (e) {}
+    const hasProgress = Object.keys(checkState).some(function (k) { return checkState[k]; });
+    const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
+    const stale = hasProgress && (days === null || days >= 7);
+    btn.classList.toggle('backup-due', stale);
+    btn.textContent = stale ? 'Export ⚠' : 'Export';
+    btn.title = (last ? 'Last backup: ' + (days === 0 ? 'today' : days + ' day' + (days === 1 ? '' : 's') + ' ago') : 'No backup yet') +
+      ' — downloads a JSON backup of checkmarks, dates and notes (saved only in this browser)';
+  }
   const imp = document.getElementById('importFile');
   document.getElementById('importBtn').addEventListener('click', function () { imp.click(); });
   imp.addEventListener('change', function () {
@@ -1846,7 +2133,126 @@
     };
     r.readAsText(f);
   });
-  renderChecks(); renderDates(); renderQual();
+  renderChecks(); renderDates(); renderQual(); backupNudge();
+
+  const tabLinks = document.querySelectorAll('.nav-links [data-tab-target]');
+  const allSections = document.querySelectorAll('.content-body > .section-block');
+  const execBanner = document.querySelector('.content-body > .exec-banner');
+  const K_TAB = CFG.prefix + '_active_tab_v1';
+
+  function activateTab(targetId, updateHash) {
+    const valid = targetId === 'all' || document.getElementById(targetId);
+    const active = valid ? targetId : 'all';
+    tabLinks.forEach(function (link) {
+      const isMatch = link.getAttribute('data-tab-target') === active;
+      link.classList.toggle('active-tab', isMatch);
+      link.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    allSections.forEach(function (sec) {
+      sec.hidden = !(active === 'all' || sec.id === active);
+    });
+    if (execBanner) {
+      execBanner.hidden = !(active === 'all' || active === 'course-plan');
+    }
+    if (active === 'all' || active === 'qualifying') {
+      renderQual();
+    }
+    setJ(K_TAB, active);
+    if (
+      updateHash &&
+      window.history &&
+      typeof window.history.replaceState === 'function' &&
+      window.location.origin !== 'null' &&
+      window.location.protocol !== 'about:' &&
+      window.location.protocol !== 'blob:'
+    ) {
+      try {
+        window.history.replaceState(null, '', active === 'all' ? window.location.pathname + window.location.search : '#' + active);
+      } catch (e) {}
+    }
+  }
+
+  tabLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      activateTab(link.getAttribute('data-tab-target'), true);
+    });
+  });
+
+  const initialHash = (window.location.hash || '').replace(/^#/, '');
+  const savedTab = getJ(K_TAB, 'all');
+  activateTab(initialHash && document.getElementById(initialHash) ? initialHash : savedTab, false);
+
+  const copyJdBtn = document.getElementById('copyJdBtn');
+  const JD_MARKDOWN = [
+    '# COMBINED JOB DESCRIPTION: HYBRID AI / TECHNICAL PRODUCT MANAGER (THD)',
+    'Target Level: Product Manager / Senior Technical Product Manager (AI, Retrieval, Platforms & Domain CX)',
+    'Benchmark Requisitions: Online CX/Pro/Field PM • Job #24218499 (Remote AI Retrieval) • Job #24228748 (Platforms & Orchestration) • Req198666 (Enterprise AI/ML)',
+    'Compensation Reference: $90K–$190K+ Band (Sr. PM Matrix up to $240K; Req198666 $163.7K–$210K)',
+    '',
+    '## Position Purpose',
+    'The AI / Technical Product Manager assesses enterprise and field market needs, evaluates AI/ML platforms, and leads cross-functional Balanced Teams (Engineering, UX, Data Science, and Enterprise Architecture) to ship reliable, high-ROI agentic workflows, retrieval systems, and platform integrations. This role translates complex business problems and non-deterministic AI capabilities into clear technical contracts, measurable evaluation guardrails, and non-technical executive narratives.',
+    '',
+    '## Responsibility Allocation (50% Strategy / 20% Delivery / 30% People)',
+    '',
+    '### 1. Strategy, Problem Framing & ROI (50%)',
+    '- Frame problems across deterministic rules, classical ML (classification/anomaly detection), and generative AI/LLMs based on latency, accuracy, and token-cost trade-offs.',
+    "- Define product vision, roadmaps, and tokenomics ROI business cases aligned to THD's 3-Tier Agentic Paved Road (Tier 1 Gemini Enterprise / Agentspace -> Tier 2/3 Google ADK on Magic Forge GKE + approved vendor MCP).",
+    '- Evaluate enterprise ecosystems (Gemini Enterprise, Vertex AI, Claude, OpenAI, IBM watsonx, Glean) and navigate PSRB, Legal, and GA model governance gates.',
+    '',
+    '### 2. Technical Delivery, Evals & Architecture (20%)',
+    "- Pair Dual-Track Agile (Orange Method) with THD's 5D AI-PDLC and Extreme Programming (XP) practices, translating business logic into Given-When-Then BDD specs, TDD fixtures, and CI/CD release gates (Vertex AI BPML / GitHub Actions).",
+    '- Establish offline and online evaluation scorecards using the RAG Triad (context relevance, groundedness/faithfulness, answer relevance), context recall, router tool-selection accuracy, p95 latency, and cost-per-query.',
+    '- Author REST/OpenAPI contracts (Apigee), hybrid retrieval metadata schemas (BM25 + vector search), and resilient batch/webhook pipelines with idempotency and dead-letter retry handling.',
+    '- Design "Mindful Friction" UX guardrails that communicate model uncertainty, enforce deterministic calculation boundaries, and embed 1-click Human-in-the-Loop (HITL) verification and post-deployment drift monitoring.',
+    '',
+    '### 3. People, Stakeholder Alignment & Change Leadership (30%)',
+    '- Partner across engineering, UX research, Data Science, and field operations to unblock end users, drive adoption, and compress support handle times.',
+    '- Translate technical architecture, retrieval metrics, and system dependencies into clear decisions, risk trade-offs, and status updates for Director/VP leadership.',
+    '',
+    '## Required Skill Set & Qualifications',
+    '- Experience: 1–3+ years (PM) or 3–6+ years (Sr. PM) in Agile Product Management, technical system integration, or enterprise knowledge/data platforms.',
+    "- Education Screen: Bachelor's degree or equivalent practical experience (Core Enterprise AI/ML stretch postings like Req198666 enforce a strict Bachelor's + 3 yrs AI/ML PM screen).",
+    '- Core Technical Stack:',
+    '  - AI & Retrieval: RAG Triad evaluation, hybrid search (BM25 + semantic), LlamaIndex, prompt/context engineering, agentic routing, MCP, tokenomics.',
+    '  - Cloud & APIs: GCP (Vertex AI, BigQuery, Apigee OpenAPI), REST API JSON contracts, batch/event sync architectures, SQL, Tableau.',
+    '  - Delivery & UX: 5D AI-PDLC, Dual-Track Agile, XP/TDD/BDD (Given-When-Then), CI/CD regression gating, Mindful Friction / HITL AI UX.'
+  ].join('\n');
+
+  function flashCopied() {
+    copyJdBtn.textContent = 'Copied Markdown ✓';
+    copyJdBtn.classList.add('active');
+    setTimeout(function () {
+      copyJdBtn.textContent = 'Copy Markdown JD';
+      copyJdBtn.classList.remove('active');
+    }, 2200);
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      flashCopied();
+    } catch (e) {}
+  }
+  if (copyJdBtn) {
+    copyJdBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(JD_MARKDOWN).then(flashCopied).catch(function () {
+          fallbackCopy(JD_MARKDOWN);
+        });
+      } else {
+        fallbackCopy(JD_MARKDOWN);
+      }
+    });
+  }
+
 })();
 </script>
 
