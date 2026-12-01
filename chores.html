@@ -1,0 +1,2951 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly Home Maintenance &amp; Chores</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c48'/%3E%3Cpath d='M32 14L12 31h6v18h28V31h6L32 14z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 36l5 5 11-11' fill='none' stroke='%23a7f3d0' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f5f2;
+      --surface: #ffffff;
+      --surface-subtle: #f9faf8;
+      --border: #dfe3dc;
+      --border-strong: #c7cec3;
+      --ink: #18221d;
+      --muted: #58655e;
+      --brand: #1f5c48;
+      --brand-hover: #174737;
+      --brand-soft: #e9f2ee;
+      --brand-ink: #ffffff;
+      --accent: #b45309;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(24, 34, 29, 0.06), 0 1px 2px rgba(24, 34, 29, 0.04);
+      --shadow-lg: 0 12px 32px rgba(24, 34, 29, 0.14);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-8);
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: var(--space-8) var(--space-6);
+      }
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+      .app-header {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .header-copy h1 {
+      margin: 0 0 var(--space-1);
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .header-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 68ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 80ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #912018;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .controls-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 34px 9px 36px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31, 92, 72, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 16px;
+      line-height: 1;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .search-clear:hover {
+      color: var(--ink);
+      background: var(--border);
+    }
+
+    .search-clear:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+
+    .view-modes {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      align-self: flex-start;
+    }
+
+    .mode-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(24, 34, 29, 0.08);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Month Navigation Strip */
+    .month-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .month-strip {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+    }
+
+    .month-pill {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .month-pill:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .month-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .month-pill.is-now:not(.active) {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .month-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Every-Month Routine Callout */
+    .monthly-baseline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .baseline-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .baseline-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .baseline-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .baseline-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2) var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+      .baseline-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .baseline-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 6px 0;
+      border-top: 1px solid var(--surface-subtle);
+      font-size: 14px;
+    }
+
+    .baseline-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .baseline-content {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .baseline-text strong {
+      font-weight: 600;
+    }
+
+    .baseline-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Months Grid */
+    .months-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+      .months-grid.all-months-view {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .months-grid.all-months-view {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .month-card.current-month {
+      border-color: var(--brand);
+      box-shadow: 0 2px 8px rgba(31, 92, 72, 0.12);
+    }
+
+    .month-card-header {
+      padding: var(--space-4) var(--space-6);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .month-card.current-month .month-card-header {
+      background: var(--brand-soft);
+    }
+
+    .month-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .month-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .month-season {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .current-indicator {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .single-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .month-card-body {
+      padding: var(--space-4) var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      flex: 1;
+    }
+
+    .group-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .group-heading {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f2ee;
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .task-note {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      opacity: 0.75;
+      transition: opacity 120ms ease;
+    }
+
+    .task-row:hover .task-actions,
+    .task-row:focus-within .task-actions {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 3px 7px;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+
+    .icon-btn.delete-trigger:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: #fecdca;
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .confirm-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--danger-soft);
+      border: 1px solid #fecdca;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 var(--space-2);
+      color: var(--ink);
+      font-size: 17px;
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-4);
+      font-size: 14px;
+    }
+
+    .month-empty {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+      padding: var(--space-2) 0;
+    }
+
+    .app-footer {
+      margin-top: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 29, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .form-field {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31, 92, 72, 0.14);
+    }
+
+    .month-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .month-picker-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .month-check-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .month-check-btn.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 600;
+    }
+
+    .month-check-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .cadence-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .assignee-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .assignee-pick-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .assignee-pick-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .assignee-pick-btn.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 600;
+    }
+
+    .assignee-pick-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .field-error {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      margin-top: var(--space-6);
+    }
+
+    /* Accessible and modern custom checkboxes */
+    .task-checkbox-container {
+      display: inline-flex;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+    }
+
+    .task-checkbox-input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .task-checkbox-checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      background-color: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .task-checkbox-container:hover .task-checkbox-checkmark {
+      border-color: var(--brand);
+      background-color: var(--surface-subtle);
+    }
+
+    .task-checkbox-input:checked ~ .task-checkbox-checkmark {
+      background-color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .task-checkbox-checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+    }
+
+    .task-checkbox-input:checked ~ .task-checkbox-checkmark:after {
+      display: block;
+    }
+
+    .task-checkbox-container .task-checkbox-checkmark:after {
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .task-checkbox-input:focus-visible ~ .task-checkbox-checkmark {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Assignee Badges */
+    .assignee-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 99px;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .assignee-badge.kristen { background: #fee2e2; color: #991b1b; }
+    .assignee-badge.dan { background: #dbeafe; color: #1e40af; }
+    .assignee-badge.lizzie { background: #fef3c7; color: #92400e; }
+    .assignee-badge.lillian { background: #f3e8ff; color: #6b21a8; }
+
+    /* Tag color picker modal */
+    .color-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .color-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .color-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .color-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .color-person-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 100ms ease, border-color 120ms ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--surface) inset;
+    }
+
+    .color-swatch:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .color-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .color-custom-input {
+      width: 30px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Completed task styling */
+    .task-row.is-completed {
+      opacity: 0.65;
+    }
+    .task-row.is-completed .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .baseline-item.is-completed {
+      opacity: 0.65;
+    }
+    .baseline-item.is-completed .baseline-text strong {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Progress trackers */
+    .progress-tracker {
+      margin-bottom: var(--space-4);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 13px;
+    }
+    .progress-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 3px;
+      transition: width 240ms ease;
+    }
+    .progress-text {
+      font-weight: 600;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    mark {
+      background: #fef08a;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-copy">
+        <h1>Monthly Home Maintenance &amp; Chores</h1>
+        <p>Atlanta, GA (Zone 8a) month-by-month reminder schedule for home safety, HVAC, lawn &amp; fruit/berry fertilization, inground pool care, and your rotating room &amp; property plan.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="openColorsBtn">Tag Colors</button>
+        <button type="button" class="btn btn-primary" id="openAddBtn">+ Add Task</button>
+      </div>
+    </header>
+
+    <section class="controls-panel" aria-label="Schedule navigation and search">
+      <div class="controls-top">
+        <div class="view-modes" role="tablist" aria-label="Schedule view">
+          <button type="button" class="mode-btn active" id="viewAllBtn" role="tab" aria-selected="true">All 12 Months</button>
+          <button type="button" class="mode-btn" id="viewCurrentBtn" role="tab" aria-selected="false">This Month</button>
+          <button type="button" class="mode-btn" id="viewWeeklyBtn" role="tab" aria-selected="false">Weekly Chores</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <span style="font-size: 13px; font-weight: 600; color: var(--muted);">Assignee:</span>
+          <div class="view-modes" id="assigneeFilterGroup">
+            <button type="button" class="mode-btn active" data-assignee-filter="all">All</button>
+            <button type="button" class="mode-btn" data-assignee-filter="unassigned">None</button>
+            <button type="button" class="mode-btn" data-assignee-filter="Kristen">Kristen</button>
+            <button type="button" class="mode-btn" data-assignee-filter="Dan">Dan</button>
+            <button type="button" class="mode-btn" data-assignee-filter="Lizzie">Lizzie</button>
+            <button type="button" class="mode-btn" data-assignee-filter="Lillian">Lillian</button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Find when a task happens (e.g., hose splitters, fertilize, peach, blueberry, pool)..."
+            aria-label="Search tasks across all months"
+          >
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <nav class="month-strip" id="monthStrip" aria-label="Jump to month"></nav>
+    </section>
+
+    <main id="scheduleMain"></main>
+
+    <footer class="app-footer">
+      Calibrated for <strong>Atlanta, GA</strong> (NWS avg first freeze ~Nov 13, avg last spring frost ~Mar 25; USDA Zone 8a). Lawn, shrub, peach, apple, and blueberry schedules follow <strong>UGA Cooperative Extension</strong> guidance; home safety &amp; HVAC follow NFPA and ENERGY STAR; room &amp; property rotation from archived <strong>Chores.xlsx</strong>. Always check your local 10-day forecast for early October or late March freezes.
+    </footer>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="taskModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Task</h2>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <div class="form-field">
+          <label for="taskTitleInput">Task</label>
+          <input type="text" id="taskTitleInput" class="form-input" placeholder="e.g., Remove hose splitters before first freeze" required>
+          <div class="field-error" id="titleError">Please enter a task name.</div>
+        </div>
+
+        <div class="form-field">
+          <label for="taskSectionSelect">Section</label>
+          <select id="taskSectionSelect" class="form-select">
+            <option value="maintenance">Home, Lawn &amp; Orchard Maintenance</option>
+            <option value="pool">Inground Pool Maintenance</option>
+            <option value="rooms">Room &amp; Property Rotation</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Assignee</label>
+          <div class="assignee-picker-row" id="modalAssigneeGroup" role="radiogroup" aria-label="Assignee">
+            <button type="button" class="assignee-pick-btn" data-modal-assignee="">Unassigned</button>
+            <button type="button" class="assignee-pick-btn" data-modal-assignee="Kristen">Kristen</button>
+            <button type="button" class="assignee-pick-btn" data-modal-assignee="Dan">Dan</button>
+            <button type="button" class="assignee-pick-btn" data-modal-assignee="Lizzie">Lizzie</button>
+            <button type="button" class="assignee-pick-btn" data-modal-assignee="Lillian">Lillian</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="taskNoteInput">Timing / Reminder Note (optional)</label>
+          <textarea id="taskNoteInput" class="form-textarea" placeholder="e.g., Wait until ~80% of leaves have dropped before winter rains."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Scheduled Month(s)</label>
+          <div class="cadence-presets">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="every">Every Month</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="quarterly">Quarterly (Jan/Apr/Jul/Oct)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="dst">Spring &amp; Fall (Mar/Nov)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="clear">Clear</button>
+          </div>
+          <div class="month-picker-grid" id="modalMonthGrid"></div>
+          <div class="field-error" id="monthsError">Select at least one month (or Every Month).</div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tag Colors Modal -->
+  <div class="modal-backdrop" id="tagColorsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tagColorsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="tagColorsModalTitle">Assignee Tag Colors</h2>
+        <button type="button" class="icon-btn" id="closeColorsModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="color-rows" id="tagColorsRows"></div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn btn-secondary" id="resetColorsBtn">Reset Defaults</button>
+        <button type="button" class="btn btn-primary" id="doneColorsBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'monthly_home_maintenance_chores_v1';
+      const SCHEMA_VER_KEY = 'monthly_home_maintenance_chores_schema';
+      const COMPLETIONS_KEY = 'monthly_home_maintenance_completions_v1';
+      const TAG_COLORS_KEY = 'monthly_home_maintenance_tag_colors_v1';
+      const CURRENT_SCHEMA = 'atlanta-v7';
+
+      const ASSIGNEES = ['Kristen', 'Dan', 'Lizzie', 'Lillian'];
+
+      const COLOR_PRESETS = [
+        { name: 'Rose', bg: '#fee2e2', ink: '#991b1b' },
+        { name: 'Blue', bg: '#dbeafe', ink: '#1e40af' },
+        { name: 'Amber', bg: '#fef3c7', ink: '#92400e' },
+        { name: 'Purple', bg: '#f3e8ff', ink: '#6b21a8' },
+        { name: 'Emerald', bg: '#d1fae5', ink: '#065f46' },
+        { name: 'Teal', bg: '#ccfbf1', ink: '#115e59' },
+        { name: 'Pink', bg: '#fce7f3', ink: '#9d174d' },
+        { name: 'Slate', bg: '#e2e8f0', ink: '#334155' }
+      ];
+
+      const DEFAULT_TAG_COLORS = {
+        Kristen: { bg: '#fee2e2', ink: '#991b1b' },
+        Dan: { bg: '#dbeafe', ink: '#1e40af' },
+        Lizzie: { bg: '#fef3c7', ink: '#92400e' },
+        Lillian: { bg: '#f3e8ff', ink: '#6b21a8' }
+      };
+
+      const MONTHS = [
+        { index: 0, short: 'Jan', name: 'January', season: 'Winter' },
+        { index: 1, short: 'Feb', name: 'February', season: 'Late Winter' },
+        { index: 2, short: 'Mar', name: 'March', season: 'Early Spring' },
+        { index: 3, short: 'Apr', name: 'April', season: 'Spring' },
+        { index: 4, short: 'May', name: 'May', season: 'Late Spring' },
+        { index: 5, short: 'Jun', name: 'June', season: 'Early Summer' },
+        { index: 6, short: 'Jul', name: 'July', season: 'Summer' },
+        { index: 7, short: 'Aug', name: 'August', season: 'Late Summer' },
+        { index: 8, short: 'Sep', name: 'September', season: 'Early Fall' },
+        { index: 9, short: 'Oct', name: 'October', season: 'Fall' },
+        { index: 10, short: 'Nov', name: 'November', season: 'Late Fall' },
+        { index: 11, short: 'Dec', name: 'December', season: 'Winter' }
+      ];
+
+      // Default dataset calibrated for Atlanta, GA (UGA Extension, NWS Peachtree City, NFPA, ENERGY STAR) + archived Chores.xlsx
+      const DEFAULT_TASKS = [
+        // Home, Lawn, Shrub & Fruit/Berry Maintenance (Atlanta, GA / Zone 8a)
+        {
+          id: 'em-4',
+          title: 'Check under sinks for slow drips & flush unused drains',
+          note: 'Quarterly plumbing check: inspect under sinks for slow drips and run water in rarely used sinks/tubs to keep P-traps sealed.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0, 3, 6, 9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-sump-pump',
+          title: 'Test sump pumps & verify backup battery operation',
+          note: 'Dan: Pour water in sump pits to test float switches and verify battery backup charger before heavy spring (Feb) and late-summer (Aug) rainy seasons.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [1, 7],
+          assignee: 'Dan'
+        },
+
+        // Home, Lawn, Shrub & Fruit/Berry Maintenance (Atlanta, GA / Zone 8a)
+        {
+          id: 'm-smoke-annual',
+          title: 'Test smoke & carbon monoxide detector alarms',
+          note: 'Annual test: Press the test button on every unit to confirm sensor electronics and horn work (comprehensive annual check).',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-gfci-annual',
+          title: 'Test GFCI outlets & check fire extinguisher gauge',
+          note: 'Annual test: Press TEST then RESET on kitchen/bath/exterior/pool-pad GFCIs; confirm extinguisher needle is in the green.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-air-filters',
+          title: 'Change HVAC air filters',
+          note: 'Quarterly replacement (Jan, Apr, Jul, Oct per ENERGY STAR). For July, swap right before late-June travel (or mid-July upon return) so the AC runs cleanly while away.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0, 3, 6, 9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-smoke-batt',
+          title: 'Change smoke & CO detector batteries',
+          note: 'Replace 9V/AA and hardwired backup batteries every 6 months (Daylight Saving Time); vacuum dust from vents and replace units older than 10 years.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2, 10],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-jan-wh',
+          title: 'Flush water heater sediment & test T&P relief valve',
+          note: 'Annual tank flush improves heating efficiency and extends tank life.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-jan-coils',
+          title: 'Vacuum refrigerator condenser coils',
+          note: 'Unplug first and brush dust from lower or rear coils.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [0],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-orchard-prune',
+          title: 'Prune dormant peach & apple trees and rabbiteye blueberry canes',
+          note: 'UGA Extension: late Jan–Feb in Atlanta is prime to prune peaches (open-center vase), apples (central leader), and older leggy blueberry canes; apply dormant oil spray before bud swell.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [1],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-roses-prune',
+          title: 'Prune rose bushes',
+          note: 'Kristen: Prune rose bushes back by 1/3 to 1/2 in late Feb when buds swell; remove deadwood and open up the center to encourage spring blooms.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [1],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'm-bushes-dormant',
+          title: 'Trim & prune dormant bushes and summer-blooming shrubs',
+          note: 'Dan: Prune leafless/summer-blooming shrubs (crape myrtle, abelia) in Feb before Atlanta spring growth starts; skip spring bloomers like azaleas and camellias until after they flower.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [1],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-roses-fertilize',
+          title: 'Fertilize rose bushes',
+          note: 'Kristen: Feed roses after new spring growth begins in April, again in June for summer bloom boost, and a final feed in August. Do not fertilize after early September.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3, 5, 7],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'm-feb-caulk',
+          title: 'Inspect tub, shower & sink caulk and grout',
+          note: 'Recaulk any cracked or separating seals to prevent moisture intrusion.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [1],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-mar',
+          title: 'Apply crabgrass pre-emergent & light spring feed for Tall Fescue lawn',
+          note: 'UGA Metro Atlanta pre-emergent window is March 1–20 (before 4" soil hits 55°F). Cool-season Fescue can get a light spring feeding; do NOT fertilize dormant Bermuda or Zoysia yet.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-bushes-fert-mar',
+          title: 'Fertilize ornamental bushes & evergreen shrubs (primary spring feeding)',
+          note: 'Broadcast a 3-1-2 or 4-1-2 slow-release shrub fertilizer (12-4-8 or 16-4-8 per UGA Extension) around drip lines as spring growth starts; never use lawn weed-and-feed near shrubs.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-peach-mar',
+          title: 'Fertilize peach tree — spring bud-break feeding (1st application)',
+          note: 'UGA Home Garden Peaches: broadcast 10-10-10 evenly under the drip line (keep 6"+ away from trunk), ~1 lb per year of tree age up to ~5 lbs max on mature bearing trees.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-apple-mar',
+          title: 'Fertilize apple tree — early spring bud-break feeding',
+          note: 'UGA Home Garden Apples: broadcast 10-10-10 in March (~1 cup yr 1; ~1 lb per inch of trunk diameter up to 5 lbs on bearing trees; ideal soil pH 6.0–6.5). Omit fertilizer in years of heavy pruning or >14–16" shoot growth.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-blueberry-mar',
+          title: 'Fertilize blueberry bushes — spring bud-break feeding (acidic / ammoniacal N)',
+          note: 'UGA Extension: spread 1 oz of blueberry/azalea fertilizer (4-8-8, 12-4-8, or ammonium sulfate—avoid nitrate & chloride) per ft of bush height (max 6 oz/bush) in an 18–24" circle; maintain acidic pH 4.5–5.2 and never lime.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-mar-dryer',
+          title: 'Clean dryer exhaust vent duct to exterior',
+          note: 'Remove built-up lint from ductwork and exterior damper flap for fire safety.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-mar-ext',
+          title: 'Walk exterior perimeter: inspect roof, siding & foundation',
+          note: 'Check from the ground for winter storm wear, loose trim, or foundation cracks.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-apr-hoses',
+          title: 'Reinstall hose splitters, timers & garden hoses (after last spring frost)',
+          note: 'Safe to put Y-splitters and timers back on outdoor spigots once Atlanta passes its ~March 25 average last 32°F freeze; inspect rubber washers for winter cracks.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-apr',
+          title: 'Fertilize warm-season lawn after full green-up (Bermuda / Zoysia — 1st feed)',
+          note: 'UGA Extension: wait until 4" soil stays ≥65°F and Bermuda or Zoysia is 100% greened up in mid-to-late April so you feed active grass rather than weeds.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-apr-ac',
+          title: 'Schedule spring AC tune-up & rinse outdoor condenser unit',
+          note: 'Clear pine pollen, twigs, and debris from outdoor heat pump/AC coils before Atlanta summer heat.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-peach-apple-may',
+          title: 'Fertilize peach tree (2nd feeding), thin green peaches & feed 1st-year apples/blueberries',
+          note: 'UGA Extension: apply May calcium nitrate (~1–1.25 lb around bearing peach drip line) and thin peaches to 6–8" apart; give 1st-year blueberries and newly planted apples a light late-spring feeding.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [4],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-bushes-fert-summer',
+          title: 'Supplemental fertilization for young or flowering bushes (mid-June before travel; stop after early July)',
+          note: 'Optional light May & mid-June feeding for young or heavy-flowering shrubs when soil is moist (UGA / Walter Reeves schedule); moved before late-June travel since you should never fertilize shrubs after early July.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [4, 5],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-gutters-spring',
+          title: 'Clean gutters & flush downspouts (spring pass)',
+          note: 'Clear heavy Atlanta pine pollen catkins, oak tassels, and seed pods before summer thunderstorms.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [4],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-jun',
+          title: 'Summer fertilization for warm-season lawn (early–mid June before travel)',
+          note: 'Feed actively growing Bermuda or Zoysia in early–mid June before late-June travel (and core aerate warm-season turf if compacted). Never fertilize Tall Fescue in summer heat.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [5],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-bushes-spring',
+          title: 'Trim spring-flowering bushes & shape evergreen hedges',
+          note: 'Prune azaleas, camellias, forsythia, and spring bloomers after flowers fade so next year’s buds can set; avoid heavy pruning from mid-August through fall.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [5],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-jun-fans',
+          title: 'Set ceiling fans counterclockwise & inspect window screens',
+          note: 'Counterclockwise pushes cool air down; patch torn screens and check door weatherstripping.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [5],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-peach-jul',
+          title: 'Fertilize peach tree — post-harvest feeding (mid-July after travel)',
+          note: 'UGA Home Garden Peaches: broadcast ~1–1.25 lb calcium nitrate in mid-July upon return from travel, adjusted for shoot vigor (12–18" annual growth ideal). Do NOT fertilize peach or apple trees after July in Atlanta.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [6],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-blueberry-jul',
+          title: 'Fertilize blueberry bushes — post-harvest feeding (mid-July after travel)',
+          note: 'UGA Home Garden Blueberries: apply second main annual feeding in mid-July upon return from travel (1 oz acidic/10-10-10 fertilizer per ft of bush height, max 6 oz/bush) in a 24" ring and water in.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [6],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-jul-condensate',
+          title: 'Pre-travel: Flush HVAC condensate drain line & check basement/crawlspace moisture',
+          note: 'Dan: Flush condensate line before leaving for late-June/early-July travel so AC cannot back up and overflow onto 100+ yo hardwood floors while away. Keep AC set ~76–78°F (never off) to control summer humidity.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [5],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-aug',
+          title: 'Final summer fertilization for warm-season lawn (UGA cutoff Aug 15–Sep 1)',
+          note: 'Apply last nitrogen feeding on Metro Atlanta Bermuda/Zoysia before late August so tender late growth isn’t damaged by fall frost.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [7],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-aug-trees',
+          title: 'Inspect overhanging tree limbs & exterior caulking',
+          note: 'Remove dead or hazardous branches before late-summer/tropical storms and seal exterior gaps.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [7],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-sep',
+          title: 'Core aerate, overseed & starter-fertilize Tall Fescue lawn (Sep 15–Oct 15)',
+          note: 'Prime UGA Metro Atlanta renovation window for cool-season Tall Fescue; apply winter-weed pre-emergent on dormant-bound Bermuda/Zoysia (no fall nitrogen on warm-season turf).',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [8],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-sep-heat',
+          title: 'Schedule fall heating/furnace inspection & test main water shut-off',
+          note: 'Service heating system before cold snaps and confirm main water valve turns freely.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [8],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-oct-faucets',
+          title: 'Remove hose splitters, Y-valves & timers; disconnect hoses & cover spigots',
+          note: 'Atlanta avg first 32°F freeze is Nov 13 (NWS), with early cold snaps possible late Oct. Unscrew brass/plastic splitters and hoses before the first 32°F night so trapped water can’t crack fittings or sillcocks; reverse ceiling fans clockwise.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-leaves-oct',
+          title: 'Mulch-mow early fallen leaves & clear walkways',
+          note: 'Shred light, dry leaf layers into turf with a mower and blow leaves off slippery paths and drains.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-lawn-nov',
+          title: 'Late-fall Tall Fescue fertilization & fall soil test / lime application',
+          note: 'Second fall feeding strengthens cool-season Fescue roots through winter; spread dolomitic lime on lawn or apple site (never blueberries) if UGA soil test shows low pH in Atlanta clay.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [10],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-nov-backflow',
+          title: 'Verify outdoor spigots are bare & winterize sprinkler backflow before hard freeze',
+          note: 'Double-check no hoses or splitters were left attached after fall yard cleanup; drain and insulate above-ground irrigation backflow assemblies before 20°F–28°F nights.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [10],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-leaves-nov',
+          title: 'Rake & clear heavy fall leaf buildup',
+          note: 'Remove thick or wet leaf mats so they don’t smother Fescue or trap winter moisture on dormant turf.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [10],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-gutters-fall',
+          title: 'Clean gutters & flush downspouts (primary fall pass)',
+          note: 'Clean after ~80–90% of deciduous leaves drop in late November so winter rain drains away from fascia and foundation.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [10],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-leaves-dec',
+          title: 'Final late-season oak leaf & pine needle cleanup',
+          note: 'Clear late-dropping Atlanta water/willow oak leaves and pine straw from lawn, beds, and drainage swales.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [11],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-gutters-dec',
+          title: 'Final gutter check for late-dropping oak leaves & pine needles',
+          note: 'Spot-check troughs and downspouts after Atlanta oaks finish shedding in December.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [11],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-driveway-wash',
+          title: 'Pressure wash concrete driveway',
+          note: 'Dan: Pressure wash driveway after all oak acorns and pine needles are finished falling to prevent organic tannin stains on concrete.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [11],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-termite-bond',
+          title: 'Termite bond renewal & foundation inspection',
+          note: 'Dan: Renew annual termite-protection plan and inspect foundation, crawlspace, and exterior perimeter for termite tubes—essential for a 100+ year old Atlanta home.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-hoses-sensors',
+          title: 'Inspect appliance supply hoses & test water-leak sensors',
+          note: 'Dan: Check washing-machine and dishwasher hoses for bulges/drips and test leak sensors near the water heater, washer, dishwasher, fridge, and under sinks to protect 100+ yo hardwood floors.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3, 9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-exhaust-fans',
+          title: 'Clean bathroom exhaust fans',
+          note: 'Dan: Vacuum dust from bathroom exhaust fan grilles and motors every 6 months to keep airflow strong and prevent Atlanta humidity mildew.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [3, 9],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-pollen-rinse',
+          title: 'Post-pollen rinse: porches, screens & outdoor furniture',
+          note: 'Dan: Rinse porches, decks, window screens, and patio furniture once Atlanta’s heavy spring yellow pollen peaks.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [4],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-mosquito-sweep',
+          title: 'Mosquito & standing-water sweep',
+          note: 'Dan: Empty plant saucers, buckets, toys, and check yard grading/drains for standing water during warm Atlanta months.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [4, 5, 6, 7],
+          assignee: 'Dan'
+        },
+        {
+          id: 'm-summer-humidity',
+          title: 'Monitor indoor humidity (30–50% target) & hardwood floor stability',
+          note: 'Dan: Check digital hygrometer readings across living areas, basement, and crawlspace; investigate persistent humidity >60% to prevent mildew and 100+ yo hardwood floor cupping/swelling.',
+          section: 'maintenance',
+          everyMonth: false,
+          months: [5, 6, 7],
+          assignee: 'Dan'
+        },
+
+        // Inground Swimming Pool Maintenance (Atlanta, GA Year-Round / Seasonal Calendar)
+        {
+          id: 'p-winter',
+          title: 'Winter pool check: verify 35°F freeze-guard automation, skim & test biweekly',
+          note: 'Atlanta’s mild winters allow running open pools 4–6 hrs/day—confirm freeze protection runs the pump overnight below 35°F and hold 0.5–2 ppm chlorine (or check cover pump, water level & chemistry if closed).',
+          section: 'pool',
+          everyMonth: false,
+          months: [0, 1],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-mar-open',
+          title: 'Open / recommission inground pool ahead of Atlanta spring pollen',
+          note: 'Remove & clean winter cover, lube pump/filter O-rings, inspect heater & salt cell, refill to mid-tile, balance pH (7.2–7.6), alkalinity (80–120 ppm), CYA (30–50 ppm), and shock before water warms past 60°F.',
+          section: 'pool',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-annual-pro',
+          title: 'Hire professional pool service for annual salt cell diagnostic & tile scale cleaning',
+          note: 'Kristen: Professional waterline tile cleaning (calcium scale removal/bead blasting) and annual salt cell performance testing / inspection.',
+          section: 'pool',
+          everyMonth: false,
+          months: [2],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-apr-pollen',
+          title: 'Atlanta yellow pollen pool blitz: skimmer socks & deep filter cleaning',
+          note: 'Heavy April pine/oak pollen clogs skimmers and spikes filter PSI—empty baskets frequently, fit skimmer socks, brush walls, and hose cartridges or backwash DE/sand filter.',
+          section: 'pool',
+          everyMonth: false,
+          months: [3],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-may-swim',
+          title: 'Start active swim-season schedule: 8–10 hr pump run, salt cell & stabilizer check',
+          note: 'Step up daily circulation for warm weather, inspect salt chlorine generator plates, verify CYA (30–50 ppm) and calcium hardness (200–400 ppm), and inspect diving/ladder/gate hardware.',
+          section: 'pool',
+          everyMonth: false,
+          months: [4],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-jun-travel',
+          title: 'Pre-travel pool prep (late June before 3-week trip)',
+          note: 'Kristen: Top off water level, empty skimmer/pump baskets, clean filter, verify salt cell output & CYA (30–50 ppm), shock before departure, and arrange a mid-trip basket/water-level check.',
+          section: 'pool',
+          everyMonth: false,
+          months: [5],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-summer',
+          title: 'Peak Atlanta summer pool care: 10–12 hr pump run, weekly brush/shock & storm rebalance',
+          note: '90°F+ heat, humidity, and afternoon thunderstorms burn chlorine quickly—keep free chlorine at 2–4 ppm, brush walls/steps weekly, dose preventative algaecide, clean filter monthly, and rebalance pH after heavy rain.',
+          section: 'pool',
+          everyMonth: false,
+          months: [5, 6, 7],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-sep-trans',
+          title: 'Late-summer pool transition: deep-clean filter, descale salt cell & step down pump hours',
+          note: 'Rinse/soak filter media after peak bather load, clean salt cell if scaled, and step circulation down to ~6–8 hrs/day as nights cool.',
+          section: 'pool',
+          everyMonth: false,
+          months: [8],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-oct-leaves',
+          title: 'Fall leaf pool defense: clear skimmer/pump baskets & monitor 60°F water temp',
+          note: 'Skim early leaves before they stain plaster or starve pump suction; wait until water holds consistently below 60°F before closing so algae cannot grow under a winter cover.',
+          section: 'pool',
+          everyMonth: false,
+          months: [9],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-nov-close',
+          title: 'Close inground pool (<60°F water) OR switch to Atlanta winter freeze-protect mode',
+          note: 'Once water stays below 60°F (typically Nov around Atlanta’s Nov 13 avg first freeze): balance, shock, blow/plug lines & install safety cover—or set 4–6 hr winter run and test 35°F freeze protection.',
+          section: 'pool',
+          everyMonth: false,
+          months: [10],
+          assignee: 'Kristen'
+        },
+        {
+          id: 'p-dec-freeze',
+          title: 'Clear late oak leaves from pool/cover & verify hard-freeze equipment pad protection',
+          note: 'Skim late-dropping oak leaves and pine needles from water or cover mesh, and ensure continuous pump flow (or drained pump/heater plugs if closed) ahead of nights in the 20s.',
+          section: 'pool',
+          everyMonth: false,
+          months: [11],
+          assignee: 'Kristen'
+        },
+
+        // Archived Chores.xlsx 12-Month Room & Property Rotation
+        { id: 'c-foyer', title: 'Foyer Deep Clean', note: 'Wipe down walls/molding, polish handle hardware, shake out entry rugs, and dust light fixtures. Protect original 100+ yo wood floors: beater-bar OFF on vacuum, sweep with soft broom, and never use steam or excess water.', section: 'rooms', everyMonth: false, months: [0], assignee: 'Kristen' },
+        { id: 'c-front-closet', title: 'Front Closet Rotation', note: 'Rotate seasonal coats/shoes, vacuum wood floors (beater-bar OFF to prevent scratches), dust top storage shelves, and organize unused accessories.', section: 'rooms', everyMonth: false, months: [0, 7], assignee: 'Kristen' },
+        { id: 'c-music', title: 'Music Room Detailing', note: 'Carefully dust instruments/pianos, wipe wood surfaces, clean windows & sills, and vacuum the area rug (beater bar OFF to protect original wood underneath).', section: 'rooms', everyMonth: false, months: [0, 7], assignee: 'Kristen' },
+        { id: 'c-half-bath', title: 'Half Bath Sanitation', note: 'Sanitize toilet/vanity. Protect original 100+ yo wood floors: wipe splashes instantly, avoid wet mopping, and use dry microfiber or dedicated wood cleaner.', section: 'rooms', everyMonth: false, months: [0, 7], assignee: 'Kristen' },
+        { id: 'c-studio-top', title: 'Studio Sink & Top Floor', note: 'Sanitize top-floor studio sink, wipe desks, vacuum wood floors (beater-bar OFF), and ensure no water spills on historic wood.', section: 'rooms', everyMonth: false, months: [0, 7], assignee: 'Kristen' },
+        { id: 'c-fridge', title: 'Fridge & Freezer Cleanout', note: 'Empty interior shelves, wash drawers/crispers, throw out expired condiments, and sanitize door rubber gaskets.', section: 'rooms', everyMonth: false, months: [0, 3, 6, 9], assignee: 'Kristen' },
+        { id: 'c-cars-clean', title: 'Clean family cars (Santa Fe & Mercedes)', note: 'Lizzie & Lillian: Vacuum carpets, wipe down dash and console, and clear clutter from both the Santa Fe and Mercedes.', section: 'rooms', everyMonth: false, months: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], assignee: 'Kristen' },
+
+        { id: 'c-dining', title: 'Dining Room Detailing', note: 'Polish dining table & chairs, dust cabinets, and vacuum rug (beater-bar OFF to protect historic wood). Dust-mop wood borders with dry microfiber.', section: 'rooms', everyMonth: false, months: [1, 7], assignee: 'Kristen' },
+        { id: 'c-jack-jill', title: 'Jack and Jill Beds & Bath', note: 'Scrub tub/shower. Vacuum bedrooms (beater-bar OFF to protect original 100+ yo floors) and clean bathroom floor with barely-damp wood-safe microfiber.', section: 'rooms', everyMonth: false, months: [1, 7], assignee: 'Kristen' },
+        { id: 'c-studio-kit', title: 'Studio Kitchen & Office', note: 'Wipe kitchen cabinets, clean compact fridge, organize active desk drawers, and sweep wood floor with soft-bristled broom.', section: 'rooms', everyMonth: false, months: [1], assignee: 'Kristen' },
+
+        { id: 'c-kitchen', title: 'Kitchen Deep Clean', note: 'Wipe cabinets, sanitize counters, and wash baseboards. Clean historic 100+ yo wood floors: sweep with soft broom, and use highly wrung-out damp wood-mop (never steam or flood wood).', section: 'rooms', everyMonth: false, months: [2, 8], assignee: 'Kristen' },
+        { id: 'c-pantry', title: 'Pantry Cleanout & Sort', note: 'Empty all food shelves, wipe down shelving units, discard stale or expired items, and sweep historic wood floor with soft broom.', section: 'rooms', everyMonth: false, months: [2, 8], assignee: 'Kristen' },
+        { id: 'c-house-base', title: 'House Basement Audit & Dusting', note: 'Clear joist dust/webs, check foundation walls for moisture, organize utility bins, and ensure floor drain trap isn\'t dry.', section: 'rooms', everyMonth: false, months: [2, 8], assignee: 'Dan' },
+        { id: 'c-studio-base', title: 'Studio Basement Organization', note: 'Declutter extra materials, sweep utility floors, dust utility shelves, and check dehumidifier operation/bucket.', section: 'rooms', everyMonth: false, months: [2, 8], assignee: 'Dan' },
+        { id: 'c-stove', title: 'Stove & Range Hood Deep Clean', note: 'Soak range hood grease filters in degreaser, scrub stovetop burners/grates, and wipe front controls.', section: 'rooms', everyMonth: false, months: [2], assignee: 'Kristen' },
+
+        { id: 'c-living', title: 'Living Room Detailing', note: 'Vacuum upholstery, clean windows, and vacuum rug (beater-bar OFF to prevent scratching original wood). Dust-mop historic hardwood floors with dry microfiber.', section: 'rooms', everyMonth: false, months: [3, 9], assignee: 'Kristen' },
+        { id: 'c-sunroom', title: 'Sun Room Detailing', note: 'Clean wicker/patio furniture, wash extensive window panes inside and out, and sweep/dust-mop historic hardwood floors (beater-bar OFF).', section: 'rooms', everyMonth: false, months: [3, 9], assignee: 'Kristen' },
+        { id: 'c-hall', title: 'Hallway Cleaning', note: 'Wipe light switches/fingerprints on walls, dust frames, and vacuum runner rug (beater-bar OFF to protect original 100+ yo floors).', section: 'rooms', everyMonth: false, months: [3, 9], assignee: 'Kristen' },
+        { id: 'c-studio-bath', title: 'Studio Bathroom Sanitation', note: 'Scrub the studio shower stall/tile. Clean bathroom floor with barely-damp wood-safe microfiber mop; dry any splashes immediately to protect old wood.', section: 'rooms', everyMonth: false, months: [3, 9], assignee: 'Kristen' },
+        { id: 'c-corral', title: 'Outside Corral Cleanout', note: 'Sweep leaf buildup, organize yard supplies, pressure wash concrete slab, and check gate hinges.', section: 'rooms', everyMonth: false, months: [3, 9], assignee: 'Dan' },
+
+        { id: 'c-guest', title: 'Guest Bedroom, Bath & Closet', note: 'Dust furniture, wash guest linens, and organize closet. Vacuum rug with beater-bar OFF to protect original wood floors.', section: 'rooms', everyMonth: false, months: [4, 10], assignee: 'Kristen' },
+        { id: 'c-deck', title: 'Deck Cleaning & Inspection', note: 'Sweep off organic pine needle debris, check for loose wood boards or screws, and clean outdoor furniture.', section: 'rooms', everyMonth: false, months: [4, 10], assignee: 'Dan' },
+        { id: 'c-mulch', title: 'Mulch Beds & Weed Pulling', note: 'Pull weeds from beds, re-define sharp bed borders, and freshen mulch coverage around shrubs (~10 cubic yards = 270 cu. ft.: 135 × 2 cu. ft. bags or 90 × 3 cu. ft. bags; bulk delivery recommended).', section: 'rooms', everyMonth: false, months: [4, 10], assignee: 'Dan' },
+        { id: 'c-attic', title: 'Attic Audit & Declutter', note: 'Check for pest entry signs, organize storage containers, and confirm structural access paths are clear.', section: 'rooms', everyMonth: false, months: [4], assignee: 'Dan' },
+
+        { id: 'c-master-bath', title: 'Master Bath Deep Clean', note: 'Deep scrub shower floor grout & glass door, sanitize bath tub, and clean double vanities. No floor tile—protect historic bathroom wood floor from water splashes, wipe dampness immediately, and wash bath rugs.', section: 'rooms', everyMonth: false, months: [5], assignee: 'Kristen' },
+        { id: 'c-master-bath-van', title: 'Master Vanities Cleanout', note: 'Declutter master vanity drawers, discard expired skincare/toiletries, sanitize counters, and polish mirrors. Ensure no liquids spill on original wood floor.', section: 'rooms', everyMonth: false, months: [11], assignee: 'Kristen' },
+        { id: 'c-master-bed', title: 'Master Bedroom Clean', note: 'Rotate mattress, vacuum under bed frames, clean windows/sills, and wash heavy duvets. Protect original 100+ yo wood floors: beater-bar OFF on vacuum, sweep with soft broom.', section: 'rooms', everyMonth: false, months: [5, 11], assignee: 'Kristen' },
+        { id: 'c-dan-closet', title: 'Dan Closet Organization', note: 'Reorganize shoe racks, cull unused clothes, dust top storage bins, and vacuum wood floor (beater-bar OFF).', section: 'rooms', everyMonth: false, months: [5, 11], assignee: 'Dan' },
+        { id: 'c-kristen-closet', title: 'Kristen Closet Organization', note: 'Sort wardrobe, tidy hanging dividers, dust shelving, and vacuum corners.', section: 'rooms', everyMonth: false, months: [5, 11], assignee: 'Kristen' },
+
+        { id: 'c-cabin-kit', title: 'Cabin Kitchen Cleaning', note: 'De-grease compact stove, sanitize sink/tap, clean small fridge interior, and wipe wood cabinets.', section: 'rooms', everyMonth: false, months: [6], assignee: 'Kristen' },
+        { id: 'c-cabin-bath', title: 'Cabin Bathroom Sanitation', note: 'Sanitize cabin shower tray & toilet, wipe down small sink cabinet, and replace towels.', section: 'rooms', everyMonth: false, months: [6], assignee: 'Kristen' },
+        { id: 'c-cabin-roof', title: 'Cabin Roof & Yard Clearing', note: 'Sweep off roof pine needles/branches, inspect metal roof panels, and clear debris around perimeter.', section: 'rooms', everyMonth: false, months: [6], assignee: 'Dan' },
+        { id: 'c-cabin-winter', title: 'Cabin Winterization Protocol', note: 'Shut off main cabin water valve, drain indoor lines, pour antifreeze in P-traps, and set furnace safety temp.', section: 'rooms', everyMonth: false, months: [9], assignee: 'Dan' }
+      ];
+
+      const currentMonthIndex = new Date().getMonth();
+
+      let state = {
+        tasks: loadTasks(),
+        completions: loadCompletions(),
+        tagColors: loadTagColors(),
+        selectedView: 'all', // 'all', 'current', 'weekly'
+        selectedMonth: null, // null = All 12 Months, 0..11 = single month
+        searchQuery: '',
+        assigneeFilter: 'all', // 'all', 'unassigned', 'Kristen', 'Dan', 'Lizzie', 'Lillian'
+        confirmDeleteKey: null, // `${taskId}:${scope}`
+        editingTaskId: null,
+        modalAssignee: '',
+        modalEveryMonth: false,
+        modalMonths: new Set(),
+        lizzieAge: 12,
+        lillianAge: 8
+      };
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const ver = localStorage.getItem(SCHEMA_VER_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              if (ver === CURRENT_SCHEMA) {
+                return parsed;
+              }
+              // Upgrade built-in schedule to Atlanta v2 while keeping any custom user-created tasks
+              const customTasks = parsed.filter((t) => t && typeof t.id === 'string' && t.id.indexOf('t-') === 0);
+              const merged = JSON.parse(JSON.stringify(DEFAULT_TASKS)).concat(customTasks);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              localStorage.setItem(SCHEMA_VER_KEY, CURRENT_SCHEMA);
+              return merged;
+            }
+          }
+          localStorage.setItem(SCHEMA_VER_KEY, CURRENT_SCHEMA);
+        } catch (e) {
+          // Best-effort storage inside sandboxed iframe
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+          localStorage.setItem(SCHEMA_VER_KEY, CURRENT_SCHEMA);
+        } catch (e) {
+          // Best-effort persistence
+        }
+      }
+
+      function loadCompletions() {
+        try {
+          const raw = localStorage.getItem(COMPLETIONS_KEY);
+          if (raw) {
+            return JSON.parse(raw);
+          }
+        } catch (e) {
+          // Best effort
+        }
+        return {};
+      }
+
+      function saveCompletions() {
+        try {
+          localStorage.setItem(COMPLETIONS_KEY, JSON.stringify(state.completions));
+        } catch (e) {
+          // Best effort
+        }
+      }
+
+      function loadTagColors() {
+        const base = JSON.parse(JSON.stringify(DEFAULT_TAG_COLORS));
+        try {
+          const raw = localStorage.getItem(TAG_COLORS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              ASSIGNEES.forEach((person) => {
+                if (parsed[person] && parsed[person].bg && parsed[person].ink) {
+                  base[person] = parsed[person];
+                }
+              });
+            }
+          }
+        } catch (e) {
+          // Best effort
+        }
+        return base;
+      }
+
+      function saveTagColors() {
+        try {
+          localStorage.setItem(TAG_COLORS_KEY, JSON.stringify(state.tagColors));
+        } catch (e) {
+          // Best effort
+        }
+      }
+
+      function contrastInkForHex(hex) {
+        const clean = String(hex || '').replace('#', '');
+        if (clean.length !== 6) return '#18221d';
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.62 ? '#18221d' : '#ffffff';
+      }
+
+      function getBadgeHtml(assignee) {
+        if (!assignee) return '';
+        const cfg = state.tagColors[assignee];
+        if (cfg && cfg.bg && cfg.ink) {
+          return `<span class="assignee-badge" style="background: ${escapeHtml(cfg.bg)}; color: ${escapeHtml(cfg.ink)};">${escapeHtml(assignee)}</span>`;
+        }
+        return `<span class="assignee-badge ${escapeHtml(assignee.toLowerCase())}">${escapeHtml(assignee)}</span>`;
+      }
+
+      // DOM elements
+      const monthStripEl = document.getElementById('monthStrip');
+      const viewAllBtn = document.getElementById('viewAllBtn');
+      const viewCurrentBtn = document.getElementById('viewCurrentBtn');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const scheduleMain = document.getElementById('scheduleMain');
+
+      // Modal elements
+      const modalBackdrop = document.getElementById('taskModalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const openAddBtn = document.getElementById('openAddBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const taskForm = document.getElementById('taskForm');
+      const taskTitleInput = document.getElementById('taskTitleInput');
+      const taskSectionSelect = document.getElementById('taskSectionSelect');
+      const taskNoteInput = document.getElementById('taskNoteInput');
+      const modalMonthGrid = document.getElementById('modalMonthGrid');
+      const titleError = document.getElementById('titleError');
+      const monthsError = document.getElementById('monthsError');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function highlightText(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(' + escapedQ + ')', 'ig');
+        return safe.replace(re, '<mark>$1</mark>');
+      }
+
+      function matchesQuery(task, q) {
+        if (!q) return true;
+        const needle = q.toLowerCase();
+        return (
+          task.title.toLowerCase().includes(needle) ||
+          (task.note && task.note.toLowerCase().includes(needle))
+        );
+      }
+
+      function renderControls() {
+        const isAll = state.selectedView === 'all';
+        const isThisMonth = state.selectedView === 'current';
+        const isWeekly = state.selectedView === 'weekly';
+
+        viewAllBtn.classList.toggle('active', isAll);
+        viewAllBtn.setAttribute('aria-selected', isAll ? 'true' : 'false');
+
+        viewCurrentBtn.classList.toggle('active', isThisMonth);
+        viewCurrentBtn.setAttribute('aria-selected', isThisMonth ? 'true' : 'false');
+
+        const viewWeeklyBtn = document.getElementById('viewWeeklyBtn');
+        if (viewWeeklyBtn) {
+          viewWeeklyBtn.classList.toggle('active', isWeekly);
+          viewWeeklyBtn.setAttribute('aria-selected', isWeekly ? 'true' : 'false');
+        }
+
+        clearSearchBtn.classList.toggle('visible', state.searchQuery.length > 0);
+
+        const assigneeGroup = document.getElementById('assigneeFilterGroup');
+        if (assigneeGroup) {
+          assigneeGroup.querySelectorAll('button').forEach((b) => {
+            const val = b.getAttribute('data-assignee-filter');
+            b.classList.toggle('active', val === state.assigneeFilter);
+          });
+        }
+
+        monthStripEl.innerHTML = MONTHS.map((m) => {
+          const active = state.selectedView !== 'weekly' && state.selectedMonth === m.index;
+          const isNow = m.index === currentMonthIndex;
+          const classes = [
+            'month-pill',
+            active ? 'active' : '',
+            isNow ? 'is-now' : ''
+          ].filter(Boolean).join(' ');
+          const label = isNow ? `${m.name} (Current month)` : m.name;
+          return `<button type="button" class="${classes}" data-month="${m.index}" aria-label="${label}" aria-pressed="${active ? 'true' : 'false'}">${m.short}</button>`;
+        }).join('');
+      }
+
+      function renderTaskActions(taskId, scopeKey) {
+        const confirmKey = `${taskId}:${scopeKey}`;
+        if (state.confirmDeleteKey === confirmKey) {
+          return `
+            <span class="confirm-inline">
+              Remove?
+              <button type="button" class="icon-btn" data-action="confirm-delete" data-id="${taskId}" data-scope="${scopeKey}">Yes</button>
+              <button type="button" class="icon-btn" data-action="cancel-delete">No</button>
+            </span>
+          `;
+        }
+        return `
+          <div class="task-actions">
+            <button type="button" class="icon-btn" data-action="edit" data-id="${taskId}" aria-label="Edit task">Edit</button>
+            <button type="button" class="icon-btn delete-trigger" data-action="ask-delete" data-id="${taskId}" data-scope="${scopeKey}" aria-label="Remove task">Remove</button>
+          </div>
+        `;
+      }
+
+      function renderSchedule() {
+        const q = state.searchQuery.trim();
+        const monthsToShow = state.selectedMonth === null
+          ? MONTHS
+          : [MONTHS[state.selectedMonth]];
+
+        const cardsHtml = [];
+
+        monthsToShow.forEach((month) => {
+          let monthTasks = state.tasks.filter(
+            (t) => !t.everyMonth && Array.isArray(t.months) && t.months.includes(month.index) && matchesQuery(t, q)
+          );
+
+          if (state.assigneeFilter !== 'all') {
+            if (state.assigneeFilter === 'unassigned') {
+              monthTasks = monthTasks.filter((t) => !t.assignee);
+            } else {
+              monthTasks = monthTasks.filter((t) => t.assignee === state.assigneeFilter);
+            }
+          }
+
+          // When searching across All 12 Months, hide months that have no matching tasks
+          if (q && state.selectedMonth === null && monthTasks.length === 0) {
+            return;
+          }
+
+          const maintenanceTasks = monthTasks.filter((t) => t.section === 'maintenance');
+          const poolTasks = monthTasks.filter((t) => t.section === 'pool');
+          const roomTasks = monthTasks.filter((t) => t.section === 'rooms');
+          const isCurrent = month.index === currentMonthIndex;
+
+          const singleNavHtml = state.selectedMonth !== null ? `
+            <div class="single-nav">
+              <button type="button" class="btn btn-secondary btn-sm" data-nav-month="${(month.index + 11) % 12}" aria-label="Previous month">&larr; ${MONTHS[(month.index + 11) % 12].short}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-nav-month="${(month.index + 1) % 12}" aria-label="Next month">${MONTHS[(month.index + 1) % 12].short} &rarr;</button>
+            </div>
+          ` : '';
+
+          // Calculate progress
+          const totalCount = monthTasks.length;
+          const completedCount = monthTasks.filter((t) => state.completions[`${t.id}:${month.index}`]).length;
+          const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+          const progressHtml = totalCount > 0 ? `
+            <div class="progress-tracker">
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: ${progressPercent}%"></div>
+              </div>
+              <span class="progress-text">${completedCount} of ${totalCount} completed (${progressPercent}%)</span>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding: 2px 6px; font-size: 11px; margin-left: 8px;" data-action="reset-month" data-scope="${month.index}">Reset</button>
+            </div>
+          ` : '';
+
+          let bodyContent = progressHtml;
+          if (maintenanceTasks.length === 0 && poolTasks.length === 0 && roomTasks.length === 0) {
+            bodyContent += q
+              ? `<p class="month-empty">No matching tasks in ${month.name} for "${escapeHtml(q)}".</p>`
+              : `<p class="month-empty">No tasks scheduled specifically for ${month.name}.</p>`;
+          } else {
+            if (maintenanceTasks.length > 0) {
+              bodyContent += `
+                <div class="group-block">
+                  <h3 class="group-heading">Home, Lawn &amp; Orchard Maintenance</h3>
+                  <ul class="task-list">
+                    ${maintenanceTasks.map((t) => {
+                      const completed = Boolean(state.completions[`${t.id}:${month.index}`]);
+                      return `
+                        <li class="task-row ${completed ? 'is-completed' : ''}">
+                          <div class="task-info" style="display: flex; align-items: flex-start;">
+                            <label class="task-checkbox-container" aria-label="Toggle completion">
+                              <input type="checkbox" class="task-checkbox-input" data-id="${t.id}" data-scope="${month.index}" ${completed ? 'checked' : ''}>
+                              <span class="task-checkbox-checkmark"></span>
+                            </label>
+                            <div style="margin-left: 10px; flex: 1; min-width: 0;">
+                              <div class="task-title">${highlightText(t.title, q)}</div>
+                              ${t.note ? `<div class="task-note">${highlightText(t.note, q)}</div>` : ''}
+                              ${getBadgeHtml(t.assignee)}
+                            </div>
+                          </div>
+                          ${renderTaskActions(t.id, String(month.index))}
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                </div>
+              `;
+            }
+
+            if (poolTasks.length > 0) {
+              bodyContent += `
+                <div class="group-block">
+                  <h3 class="group-heading">Inground Pool Maintenance</h3>
+                  <ul class="task-list">
+                    ${poolTasks.map((t) => {
+                      const completed = Boolean(state.completions[`${t.id}:${month.index}`]);
+                      return `
+                        <li class="task-row ${completed ? 'is-completed' : ''}">
+                          <div class="task-info" style="display: flex; align-items: flex-start;">
+                            <label class="task-checkbox-container" aria-label="Toggle completion">
+                              <input type="checkbox" class="task-checkbox-input" data-id="${t.id}" data-scope="${month.index}" ${completed ? 'checked' : ''}>
+                              <span class="task-checkbox-checkmark"></span>
+                            </label>
+                            <div style="margin-left: 10px; flex: 1; min-width: 0;">
+                              <div class="task-title">${highlightText(t.title, q)}</div>
+                              ${t.note ? `<div class="task-note">${highlightText(t.note, q)}</div>` : ''}
+                              ${getBadgeHtml(t.assignee)}
+                            </div>
+                          </div>
+                          ${renderTaskActions(t.id, String(month.index))}
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                </div>
+              `;
+            }
+
+            if (roomTasks.length > 0) {
+              bodyContent += `
+                <div class="group-block">
+                  <h3 class="group-heading">Room &amp; Property Rotation</h3>
+                  <ul class="task-list">
+                    ${roomTasks.map((t) => {
+                      const completed = Boolean(state.completions[`${t.id}:${month.index}`]);
+                      return `
+                        <li class="task-row ${completed ? 'is-completed' : ''}">
+                          <div class="task-info" style="display: flex; align-items: flex-start;">
+                            <label class="task-checkbox-container" aria-label="Toggle completion">
+                              <input type="checkbox" class="task-checkbox-input" data-id="${t.id}" data-scope="${month.index}" ${completed ? 'checked' : ''}>
+                              <span class="task-checkbox-checkmark"></span>
+                            </label>
+                            <div style="margin-left: 10px; flex: 1; min-width: 0;">
+                              <div class="task-title">${highlightText(t.title, q)}</div>
+                              ${t.note ? `<div class="task-note">${highlightText(t.note, q)}</div>` : ''}
+                              ${getBadgeHtml(t.assignee)}
+                            </div>
+                          </div>
+                          ${renderTaskActions(t.id, String(month.index))}
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                </div>
+              `;
+            }
+          }
+
+          cardsHtml.push(`
+            <article class="month-card ${isCurrent ? 'current-month' : ''}" aria-label="${month.name}">
+              <div class="month-card-header">
+                <div class="month-title-group">
+                  <h2 class="month-title">${month.name}</h2>
+                  <span class="month-season">&middot; ${month.season}</span>
+                  ${isCurrent ? `<span class="current-indicator">&bull; Current month</span>` : ''}
+                </div>
+                ${singleNavHtml}
+              </div>
+              <div class="month-card-body">
+                ${bodyContent}
+              </div>
+            </article>
+          `);
+        });
+
+        const everyMatches = state.tasks.some((t) => t.everyMonth && matchesQuery(t, q));
+
+        if (cardsHtml.length === 0 && !everyMatches) {
+          scheduleMain.innerHTML = `
+            <div class="empty-state">
+              <h3>No matching tasks found</h3>
+              <p>Nothing matched "${escapeHtml(q)}" across your monthly schedule.</p>
+              <button type="button" class="btn btn-secondary" id="emptyClearSearchBtn">Clear search</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('emptyClearSearchBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.searchQuery = '';
+              searchInput.value = '';
+              renderAll();
+              searchInput.focus();
+            });
+          }
+          return;
+        }
+
+        const gridClass = state.selectedMonth === null ? 'months-grid all-months-view' : 'months-grid';
+        scheduleMain.innerHTML = `<div class="${gridClass}">${cardsHtml.join('')}</div>`;
+      }
+
+      const CHILD_CHORES_BY_AGE = {
+        5: [
+          { title: "Put away toys", note: "Gather toys from living room or bedroom and place in storage bins." },
+          { title: "Help set napkins", note: "Place clean paper napkins on the dining table before dinner." },
+          { title: "Match clean socks", note: "Sort laundry pile to find matching colored socks." }
+        ],
+        6: [
+          { title: "Put away toys & books", note: "Organize books on shelves and pack toys away." },
+          { title: "Set clean plates", note: "Carefully place kid-safe plates on the dinner table." },
+          { title: "Dust low tables", note: "Use a dry microfiber cloth to dust low coffee tables." }
+        ],
+        7: [
+          { title: "Shake entry rugs", note: "Take small foyer rugs outside and shake out loose dust." },
+          { title: "Wipe down baseboards", note: "Use a damp sponge to wipe baseboards in the hallway." },
+          { title: "Clear own plate", note: "Carry your used cup and plate to the kitchen sink after meals." }
+        ],
+        8: [
+          { title: "Clean glass doors", note: "Lillian: Spray with kid-safe glass cleaner and wipe down front entry and patio glass doors." },
+          { title: "Set the dinner table", note: "Place plates, cups, forks, and napkins out for the family." },
+          { title: "Dust picture frames", note: "Gently wipe dust from framed photos in the living room." },
+          { title: "Put away clean clothes", note: "Place folded pajamas and t-shirts inside dresser drawers." }
+        ],
+        9: [
+          { title: "Sweep kitchen floors", note: "Use a small broom to sweep crumbs from under the kitchen island." },
+          { title: "Empty small trash bins", note: "Empty bathroom and bedroom wastebaskets into the main bin." },
+          { title: "Wipe bathroom counter", note: "Gently wipe water spots from the half-bath sink vanity." }
+        ],
+        10: [
+          { title: "Load dishwasher", note: "Rinse cups and place them in the top rack of the dishwasher." },
+          { title: "Make bed & fold blankets", note: "Tuck sheets in, pull up duvet, and fold extra throw blankets." },
+          { title: "Sort darks & lights", note: "Divide dirty clothes hamper into separate color loads." }
+        ],
+        11: [
+          { title: "Run the dishwasher", note: "Add a detergent pod and start the normal wash cycle." },
+          { title: "Vacuum bedroom rug", note: "Run the vacuum across bedroom rugs and under bed frames." },
+          { title: "Clean glass windows", note: "Wipe lower window panes and sills in your bedroom." }
+        ],
+        12: [
+          { title: "Wash & replace bed linens", note: "Strip sheets and pillowcases, wash them, and make your bed." },
+          { title: "Wipe kitchen counters", note: "Spray and wipe down kitchen island and counters after dinners." },
+          { title: "Sweep deck & patio", note: "Sweep off pine needles, leaves, and dust from the back deck." }
+        ],
+        13: [
+          { title: "Load washing machine", note: "Place sorted load into washing machine, add detergent, and start." },
+          { title: "Fold & hang clean laundry", note: "Fold t-shirts/pants and hang dresses/jackets on hangers." },
+          { title: "Mop kitchen floors", note: "Use the spray-mop to clean high-traffic areas in the kitchen." }
+        ],
+        14: [
+          { title: "Take trash to curb", note: "Roll the trash and recycling bins out to the street on Sunday nights." },
+          { title: "Prep easy breakfasts", note: "Help prep simple breakfasts like scrambled eggs or toast." },
+          { title: "Pull weeds in mulch beds", note: "Spend 10 minutes pulling weeds around evergreens and hydrangeas." }
+        ],
+        15: [
+          { title: "Wash full laundry load", note: "Wash, dry, fold, and distribute a complete load of family towels or linens." },
+          { title: "Deep clean guest bath", note: "Scrub the toilet, sanitize the sink, and wipe down faucet fixtures." },
+          { title: "Clean car interior", note: "Wipe down dashboard surfaces and vacuum car floor mats." }
+        ],
+        16: [
+          { title: "Cook a family dinner", note: "Prepare a simple planned dinner for the family and wash prep pots." },
+          { title: "Rake yard leaves", note: "Help Dan rake deciduous leaves or clean yard boundaries." },
+          { title: "Clear pool skimmers", note: "Help Dan clean leaves out of the pool skimmer baskets." }
+        ],
+        17: [
+          { title: "Deep clean master bathroom", note: "Deep scrub master shower wall tiles and polish chrome taps." },
+          { title: "Help trim hedges", note: "Help Dan prune evergreen bushes or outline mulch bed borders." },
+          { title: "Sort and organize attic bins", note: "Help label and arrange storage containers in the attic." }
+        ],
+        18: [
+          { title: "Complete house walkthrough", note: "Verify safety backups, test GFCI outlets, and check for plumbing leaks." },
+          { title: "Manage yard waste bags", note: "Fill and tie paper yard waste bags with leaves/clippings for pickup." },
+          { title: "Plan weekly grocery list", note: "Help Kristen check the pantry and draft the weekly shopping plan." }
+        ]
+      };
+
+      function renderWeeklyPage() {
+        // Render the page
+        scheduleMain.innerHTML = `
+          <div class="months-grid">
+            <!-- Parents' Weekly Routines Card -->
+            <article class="month-card" style="grid-column: 1 / -1;">
+              <div class="month-card-header">
+                <div class="month-title-group">
+                  <h2 class="month-title">Parents' Weekly Rhythms &amp; Daily Cadences</h2>
+                  <span class="month-season">&middot; Assigned by traditional gender-based roles</span>
+                </div>
+              </div>
+              <div class="month-card-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4);">
+                <!-- Dan's outdoor / maintenance list -->
+                <div class="group-block">
+                  <h3 class="group-heading" style="color: var(--brand); border-bottom-color: var(--brand);">Dan's Chores (Maintenance &amp; Heavy Labor)</h3>
+                  <ul class="task-list">
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🗑️</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Trash, Recycling &amp; Exterior Walk-Around</div>
+                          <div class="task-note">Roll trash/recycling bins to curb, clear fallen branches/debris, and check walkways/driveway for hazards.</div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🌳</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Yard &amp; Orchard Hard Maintenance</div>
+                          <div class="task-note">Manage dormant orchard pruning, lawn fertilization runs, and gutter cleaning passes.</div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🚚</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Heavy Lifting, Attic &amp; Basement Audits</div>
+                          <div class="task-note">Audit attic paths, clear basement joists, and check dehumidifier moisture buckets.</div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Kristen's indoor / cleaning list -->
+                <div class="group-block">
+                  <h3 class="group-heading" style="color: var(--accent); border-bottom-color: var(--accent);">Kristen's Chores (Domestic &amp; Management)</h3>
+                  <ul class="task-list">
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🏠</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Indoor Rooms deep cleaning &amp; Rotation</div>
+                          <div class="task-note">Clean foyer glass, sanitize bathrooms, detailing dining room, and deep clean kitchen.</div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🏊‍♂️</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Pool Pad &amp; Inground Pool Checks</div>
+                          <div class="task-note">Maintain chemical balances, backwash/rinse filters, and monitor freeze automation.</div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🍎</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Meal Preparation, Pantry &amp; Fridge audits</div>
+                          <div class="task-note">Discard expired pantry goods, clean freezer seals, and manage weekly grocery planning.</div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="task-row">
+                      <div style="display: flex; align-items: flex-start;">
+                        <span style="font-size: 16px; margin-top: 2px;">🧺</span>
+                        <div style="margin-left: 10px;">
+                          <div class="task-title">Bed Linen &amp; Laundry Management</div>
+                          <div class="task-note">Organize guest closet hangers, rotate seasonal clothing, and wash family linens.</div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lizzie's Card -->
+            <article class="month-card">
+              <div class="month-card-header">
+                <div class="month-title-group">
+                  <h2 class="month-title">Lizzie's Chores</h2>
+                  <span class="month-season">&middot; Age: <span id="lizzieAgeLabel">${state.lizzieAge}</span></span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="lizzieAgeDownBtn" style="padding: 2px 6px;">-</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lizzieAgeUpBtn" style="padding: 2px 6px;">+</button>
+                </div>
+              </div>
+              <div class="month-card-body">
+                <p style="font-size: 12.5px; color: var(--muted); margin: 0 0 var(--space-2);">Responsibilities dynamically scale as she ages. Adjust age to increment complexity!</p>
+                <ul class="task-list" id="lizzieWeeklyList"></ul>
+              </div>
+            </article>
+
+            <!-- Lillian's Card -->
+            <article class="month-card">
+              <div class="month-card-header">
+                <div class="month-title-group">
+                  <h2 class="month-title">Lillian's Chores</h2>
+                  <span class="month-season">&middot; Age: <span id="lillianAgeLabel">${state.lillianAge}</span></span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="lillianAgeDownBtn" style="padding: 2px 6px;">-</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lillianAgeUpBtn" style="padding: 2px 6px;">+</button>
+                </div>
+              </div>
+              <div class="month-card-body">
+                <p style="font-size: 12.5px; color: var(--muted); margin: 0 0 var(--space-2);">Responsibilities dynamically scale as she ages. Adjust age to increment complexity!</p>
+                <ul class="task-list" id="lillianWeeklyList"></ul>
+              </div>
+            </article>
+          </div>
+        `;
+
+        // Render Lizzie list
+        const lizzieChores = CHILD_CHORES_BY_AGE[state.lizzieAge] || [];
+        document.getElementById('lizzieWeeklyList').innerHTML = lizzieChores.map((c, i) => `
+          <li class="task-row">
+            <div class="task-info" style="display: flex; align-items: flex-start;">
+              <label class="task-checkbox-container" aria-label="Toggle completion">
+                <input type="checkbox" class="task-checkbox-input" data-weekly-id="liz-${state.lizzieAge}-${i}">
+                <span class="task-checkbox-checkmark"></span>
+              </label>
+              <div style="margin-left: 10px;">
+                <div class="task-title">${escapeHtml(c.title)}</div>
+                <div class="task-note">${escapeHtml(c.note)}</div>
+              </div>
+            </div>
+          </li>
+        `).join('') || '<p class="month-empty">No chores registered.</p>';
+
+        // Render Lillian list
+        const lillianChores = CHILD_CHORES_BY_AGE[state.lillianAge] || [];
+        document.getElementById('lillianWeeklyList').innerHTML = lillianChores.map((c, i) => `
+          <li class="task-row">
+            <div class="task-info" style="display: flex; align-items: flex-start;">
+              <label class="task-checkbox-container" aria-label="Toggle completion">
+                <input type="checkbox" class="task-checkbox-input" data-weekly-id="lil-${state.lillianAge}-${i}">
+                <span class="task-checkbox-checkmark"></span>
+              </label>
+              <div style="margin-left: 10px;">
+                <div class="task-title">${escapeHtml(c.title)}</div>
+                <div class="task-note">${escapeHtml(c.note)}</div>
+              </div>
+            </div>
+          </li>
+        `).join('') || '<p class="month-empty">No chores registered.</p>';
+
+        // Bind buttons
+        document.getElementById('lizzieAgeUpBtn').addEventListener('click', () => {
+          if (state.lizzieAge < 18) {
+            state.lizzieAge++;
+            renderWeeklyPage();
+          }
+        });
+        document.getElementById('lizzieAgeDownBtn').addEventListener('click', () => {
+          if (state.lizzieAge > 5) {
+            state.lizzieAge--;
+            renderWeeklyPage();
+          }
+        });
+        document.getElementById('lillianAgeUpBtn').addEventListener('click', () => {
+          if (state.lillianAge < 18) {
+            state.lillianAge++;
+            renderWeeklyPage();
+          }
+        });
+        document.getElementById('lillianAgeDownBtn').addEventListener('click', () => {
+          if (state.lillianAge > 5) {
+            state.lillianAge--;
+            renderWeeklyPage();
+          }
+        });
+      }
+
+      function renderAll() {
+        renderControls();
+        if (state.selectedView === 'weekly') {
+          renderWeeklyPage();
+        } else {
+          renderSchedule();
+        }
+      }
+
+      // Modal rendering & handlers
+      function renderModalMonths() {
+        const presetEveryBtn = taskForm.querySelector('[data-preset="every"]');
+        if (presetEveryBtn) {
+          presetEveryBtn.classList.toggle('btn-primary', state.modalEveryMonth);
+          presetEveryBtn.classList.toggle('btn-secondary', !state.modalEveryMonth);
+        }
+
+        modalMonthGrid.innerHTML = MONTHS.map((m) => {
+          const isSelected = state.modalEveryMonth || state.modalMonths.has(m.index);
+          return `
+            <button
+              type="button"
+              class="month-check-btn ${isSelected ? 'selected' : ''}"
+              data-modal-month="${m.index}"
+              aria-pressed="${isSelected ? 'true' : 'false'}"
+            >${m.short}</button>
+          `;
+        }).join('');
+      }
+
+      const modalAssigneeGroup = document.getElementById('modalAssigneeGroup');
+
+      function renderModalAssignee() {
+        modalAssigneeGroup.querySelectorAll('[data-modal-assignee]').forEach((btn) => {
+          const val = btn.getAttribute('data-modal-assignee');
+          const isSelected = val === state.modalAssignee;
+          btn.classList.toggle('selected', isSelected);
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          if (isSelected && val && state.tagColors[val]) {
+            btn.style.background = state.tagColors[val].bg;
+            btn.style.color = state.tagColors[val].ink;
+            btn.style.borderColor = state.tagColors[val].ink;
+          } else {
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+          }
+        });
+      }
+
+      modalAssigneeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-modal-assignee]');
+        if (!btn) return;
+        state.modalAssignee = btn.getAttribute('data-modal-assignee');
+        renderModalAssignee();
+      });
+
+      function openModal(editTask) {
+        titleError.classList.remove('visible');
+        monthsError.classList.remove('visible');
+
+        if (editTask) {
+          state.editingTaskId = editTask.id;
+          modalTitle.textContent = 'Edit Task';
+          taskTitleInput.value = editTask.title;
+          taskSectionSelect.value = editTask.section || 'maintenance';
+          state.modalAssignee = editTask.assignee || '';
+          taskNoteInput.value = editTask.note || '';
+          state.modalEveryMonth = Boolean(editTask.everyMonth);
+          state.modalMonths = new Set(Array.isArray(editTask.months) ? editTask.months : []);
+        } else {
+          state.editingTaskId = null;
+          modalTitle.textContent = 'Add Task';
+          taskTitleInput.value = '';
+          taskSectionSelect.value = 'maintenance';
+          state.modalAssignee = '';
+          taskNoteInput.value = '';
+          state.modalEveryMonth = false;
+          state.modalMonths = new Set([
+            state.selectedMonth !== null ? state.selectedMonth : currentMonthIndex
+          ]);
+        }
+
+        renderModalAssignee();
+        renderModalMonths();
+        modalBackdrop.classList.add('open');
+        taskTitleInput.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        state.editingTaskId = null;
+      }
+
+      // Event Listeners
+      viewAllBtn.addEventListener('click', () => {
+        state.selectedView = 'all';
+        state.selectedMonth = null;
+        state.confirmDeleteKey = null;
+        renderAll();
+      });
+
+      viewCurrentBtn.addEventListener('click', () => {
+        state.selectedView = 'current';
+        state.selectedMonth = currentMonthIndex;
+        state.confirmDeleteKey = null;
+        renderAll();
+      });
+
+      const viewWeeklyBtn = document.getElementById('viewWeeklyBtn');
+      if (viewWeeklyBtn) {
+        viewWeeklyBtn.addEventListener('click', () => {
+          state.selectedView = 'weekly';
+          state.confirmDeleteKey = null;
+          renderAll();
+        });
+      }
+
+      const assigneeFilterGroup = document.getElementById('assigneeFilterGroup');
+      if (assigneeFilterGroup) {
+        assigneeFilterGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-assignee-filter]');
+          if (!btn) return;
+          state.assigneeFilter = btn.getAttribute('data-assignee-filter');
+          state.confirmDeleteKey = null;
+          renderAll();
+        });
+      }
+
+      monthStripEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-month]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-month'));
+        state.selectedMonth = state.selectedMonth === idx ? null : idx;
+        state.confirmDeleteKey = null;
+        renderAll();
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        state.confirmDeleteKey = null;
+        renderAll();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        renderAll();
+        searchInput.focus();
+      });
+
+      function handleListAction(e) {
+        const navBtn = e.target.closest('[data-nav-month]');
+        if (navBtn) {
+          state.selectedMonth = Number(navBtn.getAttribute('data-nav-month'));
+          state.confirmDeleteKey = null;
+          renderAll();
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.getAttribute('data-action');
+        const id = actionBtn.getAttribute('data-id');
+        const scope = actionBtn.getAttribute('data-scope');
+
+        if (action === 'edit') {
+          const found = state.tasks.find((t) => t.id === id);
+          if (found) openModal(found);
+        } else if (action === 'ask-delete') {
+          state.confirmDeleteKey = `${id}:${scope}`;
+          renderAll();
+        } else if (action === 'cancel-delete') {
+          state.confirmDeleteKey = null;
+          renderAll();
+        } else if (action === 'confirm-delete') {
+          const idx = state.tasks.findIndex((t) => t.id === id);
+          if (idx !== -1) {
+            const target = state.tasks[idx];
+            if (scope === 'every' || !Array.isArray(target.months) || target.months.length <= 1) {
+              state.tasks.splice(idx, 1);
+            } else {
+              // Remove from just this month if scheduled in multiple months
+              const monthNum = Number(scope);
+              target.months = target.months.filter((m) => m !== monthNum);
+              if (target.months.length === 0) {
+                state.tasks.splice(idx, 1);
+              }
+            }
+            saveTasks();
+          }
+          state.confirmDeleteKey = null;
+          renderAll();
+        } else if (action === 'reset-month') {
+          Object.keys(state.completions).forEach((key) => {
+            if (key.endsWith(`:${scope}`)) {
+              delete state.completions[key];
+            }
+          });
+          saveCompletions();
+          renderAll();
+        }
+      }
+
+      function handleCheckboxChange(e) {
+        const cb = e.target.closest('.task-checkbox-input');
+        if (!cb) return;
+
+        const id = cb.getAttribute('data-id');
+        const scope = cb.getAttribute('data-scope');
+        const key = `${id}:${scope}`;
+
+        if (cb.checked) {
+          state.completions[key] = true;
+        } else {
+          delete state.completions[key];
+        }
+
+        saveCompletions();
+        renderAll();
+      }
+
+      scheduleMain.addEventListener('change', handleCheckboxChange);
+
+      scheduleMain.addEventListener('click', handleListAction);
+
+      openAddBtn.addEventListener('click', () => openModal(null));
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // Tag Colors Modal logic
+      const tagColorsModalBackdrop = document.getElementById('tagColorsModalBackdrop');
+      const tagColorsRows = document.getElementById('tagColorsRows');
+      const openColorsBtn = document.getElementById('openColorsBtn');
+      const closeColorsModalBtn = document.getElementById('closeColorsModalBtn');
+      const doneColorsBtn = document.getElementById('doneColorsBtn');
+      const resetColorsBtn = document.getElementById('resetColorsBtn');
+
+      function renderTagColorsModal() {
+        tagColorsRows.innerHTML = ASSIGNEES.map((person) => {
+          const current = state.tagColors[person] || DEFAULT_TAG_COLORS[person];
+          const swatchesHtml = COLOR_PRESETS.map((preset) => {
+            const isSelected = current.bg.toLowerCase() === preset.bg.toLowerCase();
+            return `<button type="button" class="color-swatch ${isSelected ? 'selected' : ''}" data-person="${person}" data-bg="${preset.bg}" data-ink="${preset.ink}" style="background: ${preset.bg}; border-color: ${isSelected ? 'var(--ink)' : preset.ink};" title="${preset.name}" aria-label="${person} ${preset.name}"></button>`;
+          }).join('');
+          return `
+            <div class="color-row">
+              <div class="color-row-top">
+                <span class="color-person-name">${person}</span>
+                ${getBadgeHtml(person)}
+              </div>
+              <div class="color-swatches">
+                ${swatchesHtml}
+                <label class="color-custom-wrap">
+                  Custom
+                  <input type="color" class="color-custom-input" data-person-custom="${person}" value="${escapeHtml(current.bg)}" aria-label="Custom color for ${person}">
+                </label>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openColorsModal() {
+        renderTagColorsModal();
+        tagColorsModalBackdrop.classList.add('open');
+      }
+
+      function closeColorsModal() {
+        tagColorsModalBackdrop.classList.remove('open');
+      }
+
+      openColorsBtn.addEventListener('click', openColorsModal);
+      closeColorsModalBtn.addEventListener('click', closeColorsModal);
+      doneColorsBtn.addEventListener('click', closeColorsModal);
+      tagColorsModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === tagColorsModalBackdrop) closeColorsModal();
+      });
+
+      tagColorsRows.addEventListener('click', (e) => {
+        const btn = e.target.closest('.color-swatch');
+        if (!btn) return;
+        const person = btn.getAttribute('data-person');
+        const bg = btn.getAttribute('data-bg');
+        const ink = btn.getAttribute('data-ink');
+        state.tagColors[person] = { bg, ink };
+        saveTagColors();
+        renderTagColorsModal();
+        renderAll();
+      });
+
+      tagColorsRows.addEventListener('input', (e) => {
+        const inp = e.target.closest('.color-custom-input');
+        if (!inp) return;
+        const person = inp.getAttribute('data-person-custom');
+        const bg = inp.value;
+        const ink = contrastInkForHex(bg);
+        state.tagColors[person] = { bg, ink };
+        saveTagColors();
+        renderTagColorsModal();
+        renderAll();
+      });
+
+      resetColorsBtn.addEventListener('click', () => {
+        state.tagColors = JSON.parse(JSON.stringify(DEFAULT_TAG_COLORS));
+        saveTagColors();
+        renderTagColorsModal();
+        renderAll();
+      });
+
+      // Weekly Chores modal removed (replaced by Weekly Chores tab)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modalBackdrop.classList.contains('open')) closeModal();
+          if (tagColorsModalBackdrop.classList.contains('open')) closeColorsModal();
+        }
+      });
+
+      modalMonthGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-modal-month]');
+        if (!btn) return;
+        const mIdx = Number(btn.getAttribute('data-modal-month'));
+        if (state.modalEveryMonth) {
+          state.modalEveryMonth = false;
+          state.modalMonths = new Set(MONTHS.map((m) => m.index).filter((i) => i !== mIdx));
+        } else if (state.modalMonths.has(mIdx)) {
+          state.modalMonths.delete(mIdx);
+        } else {
+          state.modalMonths.add(mIdx);
+        }
+        monthsError.classList.remove('visible');
+        renderModalMonths();
+      });
+
+      taskForm.querySelector('.cadence-presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        const preset = btn.getAttribute('data-preset');
+        monthsError.classList.remove('visible');
+
+        if (preset === 'every') {
+          state.modalEveryMonth = false;
+          state.modalMonths = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+        } else if (preset === 'quarterly') {
+          state.modalEveryMonth = false;
+          state.modalMonths = new Set([0, 3, 6, 9]);
+        } else if (preset === 'dst') {
+          state.modalEveryMonth = false;
+          state.modalMonths = new Set([2, 10]);
+        } else if (preset === 'clear') {
+          state.modalEveryMonth = false;
+          state.modalMonths.clear();
+        }
+        renderModalMonths();
+      });
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = taskTitleInput.value.trim();
+        const note = taskNoteInput.value.trim();
+        const section = taskSectionSelect.value;
+        const assignee = state.modalAssignee;
+
+        let valid = true;
+        if (!title) {
+          titleError.classList.add('visible');
+          taskTitleInput.focus();
+          valid = false;
+        } else {
+          titleError.classList.remove('visible');
+        }
+
+        if (!state.modalEveryMonth && state.modalMonths.size === 0) {
+          monthsError.classList.add('visible');
+          valid = false;
+        } else {
+          monthsError.classList.remove('visible');
+        }
+
+        if (!valid) return;
+
+        const sortedMonths = Array.from(state.modalMonths).sort((a, b) => a - b);
+
+        if (state.editingTaskId) {
+          const existing = state.tasks.find((t) => t.id === state.editingTaskId);
+          if (existing) {
+            existing.title = title;
+            existing.note = note;
+            existing.section = section;
+            existing.assignee = assignee;
+            existing.everyMonth = state.modalEveryMonth;
+            existing.months = state.modalEveryMonth ? [] : sortedMonths;
+          }
+        } else {
+          state.tasks.push({
+            id: 't-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+            title,
+            note,
+            section,
+            assignee,
+            everyMonth: state.modalEveryMonth,
+            months: state.modalEveryMonth ? [] : sortedMonths
+          });
+        }
+
+        saveTasks();
+        closeModal();
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

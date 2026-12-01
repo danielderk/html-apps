@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI PM Learning Plan v3.11.0</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 86,29 86,71 50,92 14,71 14,29' fill='none' stroke='%23F59E0B' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M31 65 L50 48 L69 65' fill='none' stroke='%2360A5FA' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 48 V24' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M38 35 L50 23 L62 35' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='69' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='50' cy='48' r='5.5' fill='%23FFFFFF' stroke='%2360A5FA' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link class="no-print" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 86,29 86,71 50,92 14,71 14,29' fill='none' stroke='%23F59E0B' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M31 65 L50 48 L69 65' fill='none' stroke='%2360A5FA' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 48 V24' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M38 35 L50 23 L62 35' fill='none' stroke='%23F59E0B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='69' cy='65' r='5.5' fill='%2360A5FA'/%3E%3Ccircle cx='50' cy='48' r='5.5' fill='%23FFFFFF' stroke='%2360A5FA' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -157,7 +157,45 @@
       font-family: var(--mono);
     }
 
-    /* QUICK NAV */
+    /* DOUBLE NAVIGATION LAYERS */
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--slate-light);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 32px;
+      gap: 12px;
+    }
+
+    .category-tab {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: #94A3B8;
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-tab:hover,
+    .category-tab:focus-visible {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+      outline: none;
+    }
+
+    .category-tab.active {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 -2px 0 var(--gold);
+    }
+
     .section-nav {
       background: var(--light-bg);
       border-bottom: 1px solid var(--border);
@@ -405,42 +443,6 @@
       border-color: var(--green-border);
     }
 
-    .task-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      margin-top: 3px;
-      border: 2px solid var(--subtle-text);
-      border-radius: 5px;
-      background: var(--white);
-      cursor: pointer;
-      flex-shrink: 0;
-      display: grid;
-      place-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .task-checkbox:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    .task-checkbox:checked {
-      background-color: var(--green);
-      border-color: var(--green);
-    }
-
-    .task-checkbox:checked::after {
-      content: "";
-      width: 6px;
-      height: 10px;
-      border: solid var(--white);
-      border-width: 0 2.5px 2.5px 0;
-      transform: rotate(45deg);
-      margin-bottom: 2px;
-    }
-
     .task-body {
       flex: 1;
       min-width: 0;
@@ -583,18 +585,19 @@
       gap: 8px;
     }
 
+    /* DYNAMIC CLASS ITEM CARD LAYOUT */
     .ibm-subitem {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 8px 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 12.5px;
       line-height: 1.4;
       color: var(--dark-text);
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
@@ -608,6 +611,32 @@
       color: #14532D;
     }
 
+    .subitem-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subitem-link {
+      color: var(--subtle-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .subitem-link:hover {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+
     .panel-progress { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
     .panel-progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .panel-progress-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease, background-color 0.25s ease; }
@@ -616,10 +645,12 @@
     .panel-progress.complete .panel-progress-label { color: #15803D; }
     .ibm-subitem.optional-sub { border-style: dashed; }
     .ibm-subitem[hidden] { display: none !important; }
+    
     .ibm-subitem .task-checkbox {
       width: 16px;
       height: 16px;
       margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .ibm-subitem .task-checkbox:checked::after {
@@ -682,27 +713,6 @@
       color: var(--slate);
       border-bottom-color: var(--slate);
       outline: none;
-    }
-
-    .dlai-supplement {
-      margin-top: 10px;
-      padding: 10px 14px;
-      background: var(--gold-soft);
-      border: 1px solid #FDE68A;
-      border-left: 3px solid var(--gold);
-      border-radius: 0 6px 6px 0;
-      font-size: 12.5px;
-      color: var(--dark-text);
-      line-height: 1.5;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-    }
-
-    .dlai-supplement[hidden] {
-      display: none !important;
     }
 
     /* OPTIONAL REFERENCE BOX */
@@ -1293,6 +1303,132 @@
         display: block !important;
       }
     }
+    
+    .pre-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+    .pre-badge.pending {
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FFEDD5;
+    }
+    .pre-badge.verified {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #DCFCE7;
+    }
+    
+    /* PRE-FLIGHT GUARDRAILS EMBEDDED BOXES */
+    .prereq-embed-box {
+      margin: 12px 0 16px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .prereq-embed-box.completed {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      border-left-color: var(--green);
+    }
+    .prereq-embed-header {
+      padding: 10px 14px;
+      background: #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prereq-embed-box.completed .prereq-embed-header {
+      background: #E8F5E9;
+      border-bottom-color: var(--green-border);
+    }
+    .prereq-embed-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      letter-spacing: 0.5px;
+    }
+    .prereq-embed-box.completed .prereq-embed-badge {
+      color: #15803D;
+    }
+    .prereq-embed-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .prereq-embed-body {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--light-text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prereq-embed-body p {
+      margin: 0;
+    }
+    .prereq-embed-body strong {
+      color: var(--slate);
+    }
+
+    /* COLLAPSIBLE SPRINT CARDS styling */
+    .task-header-toggle {
+      display: block;
+      cursor: pointer;
+      user-select: none;
+    }
+    .task-collapsible-content {
+      display: none;
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+    .task-row.expanded .task-collapsible-content {
+      display: block;
+    }
+    .expand-btn {
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-text);
+      background: var(--gold-soft);
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-left: 8px;
+    }
+    .expand-btn:hover {
+      background: #FDE68A;
+      border-color: var(--gold);
+    }
+    .task-row.expanded .expand-btn {
+      color: var(--slate);
+      background: var(--light-bg);
+      border-color: var(--border);
+    }
+    .task-row.expanded .expand-btn:hover {
+      border-color: var(--slate);
+    }
   </style>
 </head>
 <body>
@@ -1318,8 +1454,22 @@
       <span class="version-pill">Version 3.11.0 • Learning</span><span class="meta-stat">Kickoff: <strong>Nov 29, 2026</strong></span><span class="meta-stat">THD Internal Window: <strong>Jan 2027</strong></span>
     </div>
   </header>
+
+  <!-- TOP-LEVEL CATEGORY NAVIGATION ROW (NEW LAYER) -->
+  <nav class="category-nav no-print" aria-label="High-Level Workspaces">
+    <button type="button" class="category-tab active" data-category="learning">🎓 Learning Workspace</button>
+    <button type="button" class="category-tab" data-category="readiness">💼 THD Career Readiness</button>
+  </nav>
+
+  <!-- SUB-LEVEL NAVIGATION ROW -->
   <nav class="section-nav no-print" aria-label="Document Sections">
-    <div class="nav-links" role="tablist" aria-label="Plan Sections"><a href="#all" data-tab-target="all" role="tab" aria-selected="true" class="active-tab">All</a><a href="#course-plan" data-tab-target="course-plan" role="tab" aria-selected="false">1. Sprints</a><a href="#artifacts" data-tab-target="artifacts" role="tab" aria-selected="false">2. Capstones</a><a href="#roadmap" data-tab-target="roadmap" role="tab" aria-selected="false">3. Roadmap</a><a href="#readiness" data-tab-target="readiness" role="tab" aria-selected="false">4. Readiness</a><a href="#qualifying" data-tab-target="qualifying" role="tab" aria-selected="false">5. Notes</a><a href="#combined-jd" data-tab-target="combined-jd" role="tab" aria-selected="false">6. Combined JD</a></div>
+    <div class="nav-links" role="tablist" aria-label="Plan Sections">
+      <a href="#course-plan" data-tab-target="course-plan" role="tab" aria-selected="true" class="active-tab">SPRINTS</a>
+      <a href="#artifacts" data-tab-target="artifacts" role="tab" aria-selected="false">CAPSTONES</a>
+      <a href="#roadmap" data-tab-target="roadmap" role="tab" aria-selected="false">ROADMAP</a>
+      <a href="#readiness" data-tab-target="readiness" role="tab" aria-selected="false">LEVELING MATRIX</a>
+      <a href="#combined-jd" data-tab-target="combined-jd" role="tab" aria-selected="false">COMBINED JD</a>
+    </div>
     <div class="nav-controls">
       <div class="progress-cluster" aria-live="polite">
         <span class="progress-label" id="milestoneProgressLabel"><strong>0</strong> Milestones</span>
@@ -1331,30 +1481,36 @@
       <button type="button" id="resetChecklistBtn" class="reset-btn">Clear Checkmarks</button>
     </div>
   </nav>
+  
   <div class="content-body">
     <section class="exec-banner avoid-break">
       <span class="eyebrow-dark">Executive Objective</span>
       <h2>Master Technical AI/API Evals and Be Ready for the Jan 2027 Internal Window</h2>
       <p>Built on your verified production baseline (<strong>93.8% MEASPRO backlog ownership</strong> across 2,841/3,028 Jira issues, <strong>125,000-row / 28-rule validator</strong>, <strong>-46.7% ServiceNow queue drop</strong>, <strong>32.4s / 96.6% Digital Blueprint AI POC</strong>, and <strong>7,674-asset myApron HRKB audit</strong>). Fast-track past basic PM theory to master <em>RAG Evals</em>, <em>OpenAPI/batch contracts</em>, <em>XP/TDD gates</em>, and <em>"mindful friction"</em> AI UX.</p>
       <div class="exec-callout"><strong>Core AI Leadership Mission Statement:</strong> &ldquo;I am building practical AI expertise so I can lead responsible AI adoption, evaluate platforms confidently, and translate AI capabilities into better decisions, stronger execution, and measurable impact.&rdquo;</div>
-      <div class="exec-callout"><strong>Bandwidth Guardrail:</strong> Protect an <strong>8-hour/week</strong> ceiling (3 weeknights + Saturday morning).</div>
     </section>
 
     <section id="course-plan" class="section-block">
       <div class="section-head">
-        <div><span class="eyebrow-light">Technical Modules + Paired Capstones</span><h2>1. AI PM Learning Sprints (Starting Nov 29, 2026)</h2></div>
+        <div><span class="eyebrow-light">Technical Modules + Paired Capstones</span><h2>AI PM Learning Sprints</h2></div>
         <div class="pace-controls">
           <span class="pace-note">Pace: ~8 hrs / wk</span>
           <button type="button" id="holidayBufferBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Shift December–February sprints to absorb the holidays. Your custom dates are kept.">Holiday Buffer (Jan 4): Off</button>
         </div>
       </div>
+      
       <div class="course-list">
 
+        <!-- Sprint 1 -->
         <div class="task-row avoid-break" data-task-id="course-1" data-next="Sprint 1: IBM Advanced RAG &amp; Retrievers (~2h select) + Advanced RAG Patterns (2h) + IBM GenAI for Executives ROI framing (2h).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-1" aria-label="Mark Sprint 1 completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span><span class="admin-badge">~6–8 Hours Total</span><span class="prune-badge">Coursera Plus + Free Video</span><button type="button" id="dlaiRagToggleBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Show or hide the optional free deeplearning.ai RAG Triad video course link">Free RAG Triad Video: Off</button></div>
+              <div class="badge-row">
+                <span class="step-badge">Sprint 1 • RAG Evals &amp; ROI</span>
+                <span class="admin-badge">~6–8 Hours Total</span>
+                <span class="prune-badge">Coursera Plus + Free Video</span>
+                <button type="button" id="dlaiRagToggleBtn" class="buffer-toggle-btn no-print" aria-pressed="false" title="Show or hide the optional free deeplearning.ai RAG Triad video course link">Free RAG Triad Video: Off</button>
+              </div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c1" data-default-date="Nov 29 – Dec 6, 2026" data-buffer-date="Nov 29 – Dec 6, 2026" title="Click to customize target dates">Nov 29 – Dec 6, 2026</span>
             </div>
             <div class="panel-progress" data-progress-for="course-1" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
@@ -1362,107 +1518,267 @@
             <div class="provider-line">IBM on Coursera Plus (~2h Targeted Modules + 2h ROI) + Coursera (2h)</div>
             <p class="task-desc"><strong>Coursera Plus Core + Free Supplement:</strong> Spend 2h on IBM's executive GenAI ROI, governance, and business-value framing, then go straight into <strong>LlamaIndex, parent-document/hybrid retrievers &amp; RAG evaluation</strong> with Corrective/Self/Agentic RAG validation, A/B testing, and latency-vs.-cost trade-offs; then use the free RAG Triad supplement below (~2h) for context relevance, groundedness &amp; answer relevance scoring.</p>
             <div class="sprint-capstone"><strong>Paired Capstone 1:</strong> Run your 10-ticket <code>Project Measure Support Agent</code> benchmark—grading <code>context relevance</code>, <code>groundedness</code>, <code>answer relevance</code>, <code>context recall</code>, <code>router tool-selection accuracy</code>, <code>p95 latency</code>, <code>cost/query</code>, and <code>handle-time compression %</code>.</div>
+            
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-1">0/3</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="s1-ibm-rag" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>IBM: Advanced RAG &amp; Retrievers</strong><span class="sub-course-meta">~2h Select Modules</span></span></label>
-                <label class="ibm-subitem" data-sub-id="s1-rag-patterns" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>Advanced RAG Patterns</strong><span class="sub-course-meta">~2h</span></span></label>
-                <label class="ibm-subitem" data-sub-id="s1-genai-exec" data-parent-task="course-1"><input type="checkbox" class="task-checkbox"><span><strong>IBM: GenAI for Executives &amp; Leaders</strong><span class="sub-course-meta">~2h • ROI &amp; Governance</span></span></label>
-                <label class="ibm-subitem optional-sub" data-sub-id="s1-dlai" data-parent-task="course-1" data-optional="true"><input type="checkbox" class="task-checkbox"><span><strong>TruEra/LlamaIndex RAG Triad Video</strong><span class="sub-course-meta fast">Optional • Free ~2h • Not counted</span></span></label>
+                <div class="ibm-subitem" data-sub-id="s1-genai-exec" data-parent-task="course-1">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. IBM: GenAI for Executives &amp; Leaders</strong><span class="sub-course-meta">~2h • ROI &amp; Governance</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/generative-ai-for-executives-business-leaders-introduction" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="s1-ibm-rag" data-parent-task="course-1">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. IBM: Advanced RAG &amp; Retrievers</strong><span class="sub-course-meta">~2h Select Modules</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/advanced-rag-with-vector-databases-and-retrievers" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="s1-rag-patterns" data-parent-task="course-1">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. Advanced RAG Patterns</strong><span class="sub-course-meta">~2h</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/advanced-rag-patterns" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem optional-sub" data-sub-id="s1-dlai" data-parent-task="course-1" data-optional="true" id="dlai-subitem-wrap">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>4. TruEra/LlamaIndex RAG Triad Video</strong><span class="sub-course-meta fast">Optional • Free ~2h • Not counted</span></span>
+                  </label>
+                  <a href="https://www.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <div class="badge-row">
-              <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-with-vector-databases-and-retrievers" target="_blank" rel="noopener">IBM: Advanced RAG &amp; Retrievers (~2h Select) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/learn/advanced-rag-patterns" target="_blank" rel="noopener">Advanced RAG Patterns (2h) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/learn/generative-ai-for-executives-business-leaders-introduction" target="_blank" rel="noopener">IBM: GenAI for Executives &amp; Leaders (2h) &rarr;</a>
-            </div>
-            <div class="dlai-supplement" id="dlaiRagSupplement" hidden>
-              <span><strong>Optional $0 Supplement (DeepLearning.AI):</strong> TruEra &amp; LlamaIndex <em>RAG Triad</em> video walkthrough (Context Relevance, Groundedness, Answer Relevance) &amp; notebooks—free to watch outside Coursera Plus.</span>
-              <a class="course-link" href="https://www.deeplearning.ai/courses/building-evaluating-advanced-rag" target="_blank" rel="noopener">TruEra/LlamaIndex RAG Triad Video (Free, 2h) &rarr;</a>
-            </div>
           </div>
         </div>
 
+        <!-- Sprint 2A -->
         <div class="task-row avoid-break" data-task-id="course-2a" data-next="Sprint 2A: Validate prior knowledge on IBM Courses 1–4 graded quizzes (~5h).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-2a" aria-label="Mark Sprint 2A completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 2A • Prior-Knowledge Validation</span><span class="admin-badge">~5 Hours (Graded Assessments)</span><span class="prune-badge">~63h PM Basics Skipped</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 2A • Prior-Knowledge Validation</span><span class="pre-badge" id="pre-badge-course-2a"></span><span class="admin-badge">~5 Hours (Graded Assessments)</span><span class="prune-badge">~63h PM Basics Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2a" data-default-date="Dec 7 – Dec 13, 2026" data-buffer-date="Dec 7 – Dec 14, 2026" title="Click to customize target dates">Dec 7 – Dec 13, 2026</span>
             </div>
             <div class="panel-progress" data-progress-for="course-2a" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">IBM AI PM Certificate — Courses 1–4 Prior-Knowledge Validation</h3>
             <div class="provider-line">IBM AI PM Certificate (Part 1 Validation)</div>
             <p class="task-desc"><strong>Light week (~5h of 8h):</strong> Validate prior knowledge through the graded quizzes for Courses 1–4—your 7+ years of Dual-Track Agile covers most lecture content. <strong>Review rule:</strong> any quiz below 80% triggers a targeted review of that module before retaking. Use any spare time to preview Sprint 2B. TDD/BDD now has its own sprint (2C) after the certificate is locked.</p>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-2a">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-s2a-80pct">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>~63 hours</strong> of basic PM lectures; completing Graded Quizzes only (~5 hours).</p>
+                <p><strong>Equivalent Met:</strong> 7+ years of Dual-Track Agile / Product Management baseline and 93.8% <code>MEASPRO</code> backlog ownership.</p>
+                <p><strong>Required Guardrail:</strong> Quizzes are diagnostics. Score below 80% triggers a targeted terminology review of that specific module before retaking.</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
-              <summary class="ibm-subsummary"><span>Track Sprint 2A (<span data-count-for="course-2a">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-2a">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="ibm-1" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>1. PM: An Introduction</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-2" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>2. PM: Foundations &amp; Stakeholder Collaboration</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-3" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>3. PM: Initial Product Strategy and Plan</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-4" data-parent-task="course-2a"><input type="checkbox" class="task-checkbox"><span><strong>4. PM: Developing and Delivering a New Product</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span></label>
+                <div class="ibm-subitem" data-sub-id="ibm-1" data-parent-task="course-2a">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. PM: An Introduction</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-2" data-parent-task="course-2a">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. PM: Foundations &amp; Stakeholder Collaboration</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1h)</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-3" data-parent-task="course-2a">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. PM: Initial Product Strategy and Plan</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-4" data-parent-task="course-2a">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>4. PM: Developing and Delivering a New Product</strong><span class="sub-course-meta fast">Graded Quizzes Only (~1.5h)</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener">Open on Coursera: IBM AI PM Certificate (Courses 1–4) &rarr;</a>
           </div>
         </div>
 
+        <!-- Sprint 2B -->
         <div class="task-row avoid-break" data-task-id="course-2b" data-next="Sprint 2B: IBM AI PM Certificate Courses 5–10 (credential #1).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-2b" aria-label="Mark Sprint 2B completed">
           <div class="task-body">
             <div class="task-top">
               <div class="badge-row"><span class="step-badge">Sprint 2B • Credential #1 Lock</span><span class="admin-badge">~18–20 Hours (Courses 5–10)</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2b" data-default-date="Dec 14 – Dec 31, 2026" data-buffer-date="Dec 15, 2026 – Jan 4, 2027" title="Click to customize target dates">Dec 14 – Dec 31, 2026</span>
             </div>
             <div class="panel-progress" data-progress-for="course-2b" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
-            <h3 class="task-title">IBM AI Product Manager Certificate — Courses 5–10 (Foundation Models, Strategy &amp; Lifecycle)</h3>
+            <h3 class="task-title">IBM AI PM Certificate — Courses 5–10 (Foundation Models, Strategy &amp; Lifecycle)</h3>
             <div class="provider-line">IBM Professional Certificate (Headline Credential Before the Jan 2027 Window)</div>
             <p class="task-desc"><strong>Primary December Priority:</strong> Skim Course 7's intro prompting; go deep on <em>Course 5 ML classification/anomaly framing</em>, <em>Course 8 foundation model cost/latency trade-offs</em>, and <em>Course 9 AI product lifecycle &amp; competitive analysis</em>.</p>
             <div class="sprint-capstone"><strong>Paired Capstone 4 (v0.5 draft by Dec 31; v1.0 by Jan 10):</strong> Draft the 1-page <code>Enterprise AI Platform, Paved Road &amp; Tokenomics ROI Brief</code> comparing Gemini Enterprise, Vertex AI, IBM watsonx, OpenAI, Claude, and Glean, mapped to THD&rsquo;s 3-tier Paved Road and token economics.</div>
+            
             <details class="ibm-subdetails" open>
-              <summary class="ibm-subsummary"><span>Track Courses 5–10 (<span data-count-for="course-2b">0/6</span> Completed)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
+              <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-2b">0/6</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="ibm-5" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>5. AI Foundations: How Artificial Intelligence Works</strong><span class="sub-course-meta">Deep Dive • ML vs. LLM Problem Framing</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-6" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>6. Generative AI Essentials: Fundamentals to Real-World</strong><span class="sub-course-meta">Fast Pass • Enterprise Decision Support</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-7" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>7. Prompt Engineering for Generative AI</strong><span class="sub-course-meta fast">2x Skim Basics • Focus on watsonx Labs</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-8" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>8. Generative AI: Foundation Models and Platforms</strong><span class="sub-course-meta">Deep Dive • Latency, Token Cost &amp; IBM Cloud</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-9" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>9. Product Management: Building AI-Powered Products</strong><span class="sub-course-meta">Deep Dive • AI Lifecycle &amp; Competitive Landscape</span></span></label>
-                <label class="ibm-subitem" data-sub-id="ibm-10" data-parent-task="course-2b"><input type="checkbox" class="task-checkbox"><span><strong>10. Generative AI: Supercharge Your PM Career</strong><span class="sub-course-meta">Deep Dive • Capstone &amp; Certificate Issuance</span></span></label>
+                <div class="ibm-subitem" data-sub-id="ibm-5" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. AI Foundations: How Artificial Intelligence Works</strong><span class="sub-course-meta">Course 5 • Deep Dive • ML vs. LLM Problem Framing</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-6" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. Generative AI Essentials: Fundamentals to Real-World</strong><span class="sub-course-meta">Course 6 • Fast Pass • Enterprise Decision Support</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-7" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. Prompt Engineering for Generative AI</strong><span class="sub-course-meta fast">Course 7 • 2x Skim Basics • Focus on watsonx Labs</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-8" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>4. Generative AI: Foundation Models and Platforms</strong><span class="sub-course-meta">Course 8 • Deep Dive • Latency, Token Cost &amp; IBM Cloud</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-9" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>5. Product Management: Building AI-Powered Products</strong><span class="sub-course-meta">Course 9 • Deep Dive • AI Lifecycle &amp; Competitive Landscape</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="ibm-10" data-parent-task="course-2b">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>6. Generative AI: Supercharge Your PM Career</strong><span class="sub-course-meta">Course 10 • Deep Dive • Capstone &amp; Certificate Issuance</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <a class="course-link" href="https://www.coursera.org/professional-certificates/ibm-ai-product-manager" target="_blank" rel="noopener">Open on Coursera: IBM AI Product Manager Professional Certificate &rarr;</a>
           </div>
         </div>
 
+        <!-- Sprint 2C -->
         <div class="task-row avoid-break" data-task-id="course-2c" data-next="Sprint 2C: IBM Intro to TDD &amp; BDD, Modules 1, 2 &amp; 4 (~9–10h).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-2c" aria-label="Mark Sprint 2C completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 2C • XP / TDD &amp; BDD</span><span class="admin-badge">~9–10 Hours (Modules 1, 2 &amp; 4)</span><span class="prune-badge">Modules 3, 5 &amp; 6 Skipped</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 2C • XP / TDD &amp; BDD</span><span class="pre-badge" id="pre-badge-course-2c"></span><span class="admin-badge">~9–10 Hours (Modules 1, 2 &amp; 4)</span><span class="prune-badge">Modules 3, 5 &amp; 6 Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c2c" data-default-date="Jan 1 – Jan 10, 2027" data-buffer-date="Jan 5 – Jan 17, 2027" title="Click to customize target dates">Jan 1 – Jan 10, 2027</span>
             </div>
             <div class="panel-progress" data-progress-for="course-2c" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">IBM Introduction to Test &amp; Behavior Driven Development (TDD/BDD)</h3>
             <div class="provider-line">IBM DevOps &amp; Software Engineering (~19h full course; ~9–10h for the selected modules)</div>
             <p class="task-desc"><strong>Own sprint, within the cap (~6–7h/wk):</strong> Red-Green-Refactor, test fixtures and mocks, Given-When-Then specs, and CI/CD regression gates—so you can speak to THD's <strong>XP</strong> practices in January interviews.</p>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-2c">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-s2c-tdd">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>Modules 3, 5, &amp; 6</strong>; focusing only on Modules 1, 2, &amp; 4 (~9–10 hours).</p>
+                <p><strong>Equivalent Met:</strong> Hands-on experience building custom master-data and financial validators (e.g., your 125K-row / 28-rule validator).</p>
+                <p><strong>Required Guardrail:</strong> Focus strictly on test fixtures, mocks, and <strong>Given-When-Then BDD specs</strong> to speak fluently to THD's XP engineering practices.</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-2c">0/3</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="tdd-m1" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 1</strong><span class="sub-course-meta">Required</span></span></label>
-                <label class="ibm-subitem" data-sub-id="tdd-m2" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 2</strong><span class="sub-course-meta">Required</span></span></label>
-                <label class="ibm-subitem" data-sub-id="tdd-m4" data-parent-task="course-2c"><input type="checkbox" class="task-checkbox"><span><strong>TDD/BDD Module 4</strong><span class="sub-course-meta">Required</span></span></label>
+                <div class="ibm-subitem" data-sub-id="tdd-m1" data-parent-task="course-2c">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. TDD/BDD Module 1</strong><span class="sub-course-meta">Required</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="tdd-m2" data-parent-task="course-2c">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. TDD/BDD Module 2</strong><span class="sub-course-meta">Required</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="tdd-m4" data-parent-task="course-2c">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. TDD/BDD Module 4</strong><span class="sub-course-meta">Required</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
             <div class="sprint-capstone"><strong>Paired Capstone 2 (part 1):</strong> Convert 5 rules from your 28-rule validator and the <code>MEASPRO-3149</code> test automation backlog into <code>Given-When-Then</code> acceptance criteria + <code>CI/CD release gate</code> thresholds.</div>
-            <a class="course-link" href="https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd" target="_blank" rel="noopener">Open on Coursera: IBM Intro to TDD &amp; BDD (Modules 1, 2 &amp; 4) &rarr;</a>
           </div>
         </div>
 
+        <!-- THD Insider Track -->
         <div class="task-row avoid-break" data-task-id="course-thd" data-next="THD Insider Track: EA Paved Road pages, Claude at THD hub, and Balanced Team AI-PDLC (~3 daytime hours).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-thd" aria-label="Mark THD Insider Track completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">THD Insider Track • Daytime</span><span class="admin-badge">~3 Workday Hours Total</span><span class="prune-badge">myApron AI Hub Basics Skipped</span></div>
+              <div class="badge-row"><span class="step-badge">THD Insider Track • Daytime</span><span class="pre-badge" id="pre-badge-course-thd"></span><span class="admin-badge">~3 Workday Hours Total</span><span class="prune-badge">myApron AI Hub Basics Skipped</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-cthd" data-default-date="Dec 1 – Dec 31, 2026 (Daytime)" data-buffer-date="Dec 1, 2026 – Jan 4, 2027 (Daytime)" title="Click to customize target dates">Dec 1 – Dec 31, 2026 (Daytime)</span>
             </div>
             <div class="panel-progress" data-progress-for="course-thd" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
@@ -1470,29 +1786,72 @@
             <div class="provider-line">THD SharePoint: Enterprise Architecture (45m) + AI Doers / Anthropic Skilljar (2h) + Balanced Team (20m)</div>
             <p class="task-desc"><strong>Insider Complement to the Coursera Core:</strong> (1) EA's <strong>3-Tier Agentic Bridge</strong> (<em>Tier 1 Gemini Enterprise / Agentspace</em> read-only unless <code>PSRB</code>-approved &rarr; <em>Tier 2/3 Google ADK</em> on <code>Magic Forge</code> GKE + approved vendor <code>MCP</code>), Vertex AI <code>BPML</code> CI/CD, and GA model / Legal gates; (2) Anthropic's <em>AI Fluency: Framework and Foundations</em> + THD's internal <em>Tokenomics</em> session; (3) THD's 5D <code>AI-PDLC</code> alongside Dual-Track Agile.</p>
             <div class="sprint-capstone"><strong>Visibility Play:</strong> Book a <strong>10-minute demo slot at Wednesday 1:00 PM ET Claude Office Hours</strong> (<code>#claude-community</code>) in Dec/early Jan to showcase a validation/triage workflow to Orange AI leadership.</div>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-thd">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-thd-bridge">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>myApron AI Hub Basics</strong>.</p>
+                <p><strong>Equivalent Met:</strong> Deep internal institutional knowledge gained during your tenure as Senior BA for myApron HR Knowledge Base (auditing 7,674 assets).</p>
+                <p><strong>Required Guardrail:</strong> Transition directly to the <strong>3-Tier Agentic Bridge</strong> (Magic Forge GKE, Google ADK, and vendor MCP compliance).</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-thd">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="thd-ea-tools" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>EA: AI Tools &amp; Services</strong><span class="sub-course-meta">~45m</span></span></label>
-                <label class="ibm-subitem" data-sub-id="thd-ea-agents" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>EA: AI Agents &amp; GenAI</strong><span class="sub-course-meta">Paved Road tiers</span></span></label>
-                <label class="ibm-subitem" data-sub-id="thd-claude" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>Claude at THD Hub</strong><span class="sub-course-meta">~2h • AI Fluency + Tokenomics</span></span></label>
-                <label class="ibm-subitem" data-sub-id="thd-balanced" data-parent-task="course-thd"><input type="checkbox" class="task-checkbox"><span><strong>Balanced Team AI-PDLC</strong><span class="sub-course-meta">~20m</span></span></label>
+                <div class="ibm-subitem" data-sub-id="thd-ea-tools" data-parent-task="course-thd">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. EA: AI Tools &amp; Services</strong><span class="sub-course-meta">~45m</span></span>
+                  </label>
+                  <a href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Tools-%26-Services.aspx?web=1" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="thd-ea-agents" data-parent-task="course-thd">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. EA: AI Agents &amp; GenAI</strong><span class="sub-course-meta">Paved Road tiers</span></span>
+                  </label>
+                  <a href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Agents-%26-Generative-AI.aspx?web=1" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="thd-claude" data-parent-task="course-thd">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. Claude at THD Hub</strong><span class="sub-course-meta">~2h • AI Fluency + Tokenomics</span></span>
+                  </label>
+                  <a href="https://portal.homedepot.com/sites/ai_doers/SitePages/Claude-at-The-Home-Depot.aspx?web=1" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="thd-balanced" data-parent-task="course-thd">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>4. Balanced Team AI-PDLC</strong><span class="sub-course-meta">~20m</span></span>
+                  </label>
+                  <a href="https://portal.homedepot.com/sites/balancedteam/SitePages/AI-Toolkit.aspx?web=1" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <div class="badge-row">
-              <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Tools-%26-Services.aspx?web=1" target="_blank" rel="noopener">EA: AI Tools &amp; Services (45m) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://portal.homedepot.com/sites/enterprise_architecture/SitePages/AI-Agents-%26-Generative-AI.aspx?web=1" target="_blank" rel="noopener">EA: AI Agents &amp; GenAI &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://portal.homedepot.com/sites/ai_doers/SitePages/Claude-at-The-Home-Depot.aspx?web=1" target="_blank" rel="noopener">Claude at THD Hub (2h) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://portal.homedepot.com/sites/balancedteam/SitePages/AI-Toolkit.aspx?web=1" target="_blank" rel="noopener">Balanced Team AI-PDLC (20m) &rarr;</a>
-            </div>
           </div>
         </div>
 
+        <!-- Sprint 3 -->
         <div class="task-row avoid-break" data-task-id="course-3" data-next="Sprint 3: Duke Managing ML Projects (Course 2) + Human Factors in AI (Course 3).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-3" aria-label="Mark Sprint 3 completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 3 • Prod ML &amp; AI UX</span><span class="admin-badge">~24 Hours (Duke Courses 2 &amp; 3)</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 3 • Prod ML &amp; AI UX</span><span class="pre-badge" id="pre-badge-course-3"></span><span class="admin-badge">~24 Hours (Duke Courses 2 &amp; 3)</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c3" data-default-date="Jan 11 – Jan 31, 2027" data-buffer-date="Jan 18 – Feb 7, 2027" title="Click to customize target dates">Jan 11 – Jan 31, 2027</span>
             </div>
             <div class="panel-progress" data-progress-for="course-3" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
@@ -1500,25 +1859,54 @@
             <div class="provider-line">Duke University Pratt School of Engineering (Skip Course 1 ML Math Intro)</div>
             <p class="task-desc"><strong>Prod ML + "Mindful Friction" UX:</strong> Course 2 covers <strong>CRISP-DM, offline vs. online evaluation, data pipelines, and drift monitoring</strong>. Course 3 covers <strong>communicating model uncertainty, AI capability boundaries, and human-in-the-loop UX</strong>.</p>
             <div class="sprint-capstone"><strong>Paired Capstone 2 (part 2):</strong> Author the <code>Mindful Friction UX &amp; Drift Monitoring Spec</code> for Digital Blueprint &amp; Measure Support (deterministic math boundaries + 1-click HITL dispatch verification).</div>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-3">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-s3-skip">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>Course 1: ML Math Intro</strong>; taking Course 2 &amp; Course 3.</p>
+                <p><strong>Equivalent Met:</strong> Strong operational analytics background, SQL expertise, and Tableau dashboard builds.</p>
+                <p><strong>Required Guardrail:</strong> Safe to skip; Course 2 covers the necessary operational framing (CRISP-DM, model drift monitoring, and "mindful friction" UX) which I will prioritize.</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-3">0/2</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="duke-2" data-parent-task="course-3"><input type="checkbox" class="task-checkbox"><span><strong>Duke Course 2: Managing ML Projects</strong><span class="sub-course-meta">CRISP-DM, evals &amp; drift</span></span></label>
-                <label class="ibm-subitem" data-sub-id="duke-3" data-parent-task="course-3"><input type="checkbox" class="task-checkbox"><span><strong>Duke Course 3: Human Factors in AI</strong><span class="sub-course-meta">Uncertainty &amp; HITL UX</span></span></label>
+                <div class="ibm-subitem" data-sub-id="duke-2" data-parent-task="course-3">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. Duke Course 2: Managing ML Projects</strong><span class="sub-course-meta">CRISP-DM, evals &amp; drift</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/managing-machine-learning-projects" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="duke-3" data-parent-task="course-3">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. Duke Course 3: Human Factors in AI</strong><span class="sub-course-meta">Uncertainty &amp; HITL UX</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/specializations/ai-product-management-duke" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <div class="badge-row">
-              <a class="course-link" href="https://www.coursera.org/learn/managing-machine-learning-projects" target="_blank" rel="noopener">Duke Course 2: Managing ML Projects &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/specializations/ai-product-management-duke" target="_blank" rel="noopener">Duke Specialization (Course 3) &rarr;</a>
-            </div>
           </div>
         </div>
 
+        <!-- Sprint 4 -->
         <div class="task-row avoid-break" data-task-id="course-4" data-next="Sprint 4: Apigee API Design (Modules 1, 2 &amp; 4) + GCP data modules + Create GenAI Apps on GCP.">
-          <input type="checkbox" class="task-checkbox" id="chk-course-4" aria-label="Mark Sprint 4 completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 4 • REST APIs &amp; GCP Pipelines</span><span class="admin-badge">~18 Hours (Selective Modules)</span><span class="prune-badge">Skip Generic Cloud Intro</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 4 • REST APIs &amp; GCP Pipelines</span><span class="pre-badge" id="pre-badge-course-4"></span><span class="admin-badge">~18 Hours (Selective Modules)</span><span class="prune-badge">Skip Generic Cloud Intro</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c4" data-default-date="Feb 1 – Feb 21, 2027" data-buffer-date="Feb 8 – Feb 28, 2027" title="Click to customize target dates">Feb 1 – Feb 21, 2027</span>
             </div>
             <div class="panel-progress" data-progress-for="course-4" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
@@ -1526,42 +1914,118 @@
             <div class="provider-line">Google Cloud (REST API Contracts, BigQuery Pipelines &amp; Production Vertex RAG)</div>
             <p class="task-desc"><strong>APIs, Pipelines &amp; Production RAG:</strong> Modules 1, 2 &amp; 4 of <em>API Design with Apigee</em> (5h), <em>Exploring Data Transformation</em> &amp; <em>Innovating with GCP AI</em> from Digital Leader (6h), and a RAG build in <em>Create GenAI Apps on GCP</em> (7h).</p>
             <div class="sprint-capstone"><strong>Paired Capstone 3:</strong> 1-page <code>OpenAPI Contract, Hybrid Metadata &amp; 30-Min PCF Batch Pipeline Spec</code> mapping <code>AIS iPad &rarr; BOS.json &rarr; Nathan DB &rarr; Salesforce/CAAT &rarr; EDI</code> with idempotency &amp; dead-letter retries.</div>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-4">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-s4-bos">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>Generic Cloud Intro</strong>; taking selective modules (Apigee OpenAPI + GenAI Apps RAG build).</p>
+                <p><strong>Equivalent Met:</strong> Previous technical experience with API integrations and systems design.</p>
+                <p><strong>Required Guardrail:</strong> Before starting the API and GCP pipelines in Sprint 4, review current <code>BOS.json</code> schema and Nathan DB data flows to serve as the real-world blueprint for the OpenAPI contract capstone.</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-4">0/4</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="gcp-api" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>API Design with Apigee (Modules 1, 2 &amp; 4)</strong><span class="sub-course-meta">~5h</span></span></label>
-                <label class="ibm-subitem" data-sub-id="gcp-data" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Digital Leader: Exploring Data Transformation</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span></label>
-                <label class="ibm-subitem" data-sub-id="gcp-ai" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Digital Leader: Innovating with GCP AI</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span></label>
-                <label class="ibm-subitem" data-sub-id="gcp-genai" data-parent-task="course-4"><input type="checkbox" class="task-checkbox"><span><strong>Create GenAI Apps on GCP</strong><span class="sub-course-meta">~7h • RAG build</span></span></label>
+                <div class="ibm-subitem" data-sub-id="gcp-api" data-parent-task="course-4">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. API Design with Apigee (Modules 1, 2 &amp; 4)</strong><span class="sub-course-meta">~5h</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/api-design-apigee-gcp" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="gcp-data" data-parent-task="course-4">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. Digital Leader: Exploring Data Transformation</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/google-cloud-digital-leader-training" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="gcp-ai" data-parent-task="course-4">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>3. Digital Leader: Innovating with GCP AI</strong><span class="sub-course-meta">Part of ~6h Digital Leader block</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/professional-certificates/google-cloud-digital-leader-training" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="gcp-genai" data-parent-task="course-4">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>4. Create GenAI Apps on GCP</strong><span class="sub-course-meta">~7h • RAG build</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/create-generative-ai-apps-on-google-cloud" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <div class="badge-row">
-              <a class="course-link" href="https://www.coursera.org/learn/api-design-apigee-gcp" target="_blank" rel="noopener">GCP API Design &amp; OpenAPI (Modules 1, 2, 4) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/learn/create-generative-ai-apps-on-google-cloud" target="_blank" rel="noopener">Create GenAI Apps on GCP (7h) &rarr;</a><span>&bull;</span>
-              <a class="course-link" href="https://www.coursera.org/professional-certificates/google-cloud-digital-leader-training" target="_blank" rel="noopener">GCP Data &amp; AI Modules &rarr;</a>
-            </div>
           </div>
         </div>
 
+        <!-- Sprint 5 -->
         <div class="task-row avoid-break" data-task-id="course-5" data-next="Sprint 5: ChatGPT &amp; Zapier Modules 2 &amp; 3 (webhooks and agent actions).">
-          <input type="checkbox" class="task-checkbox" id="chk-course-5" aria-label="Mark Sprint 5 completed">
           <div class="task-body">
             <div class="task-top">
-              <div class="badge-row"><span class="step-badge">Sprint 5 • Webhook Orchestration</span><span class="admin-badge">~4 Hours (Modules 2 &amp; 3 Only)</span><span class="prune-badge">~5h Agent Overlap Cut</span></div>
+              <div class="badge-row"><span class="step-badge">Sprint 5 • Webhook Orchestration</span><span class="pre-badge" id="pre-badge-course-5"></span><span class="admin-badge">~4 Hours (Modules 2 &amp; 3 Only)</span><span class="prune-badge">~5h Agent Overlap Cut</span></div>
               <span class="date-badge" contenteditable="plaintext-only" spellcheck="false" data-date-id="date-c5" data-default-date="Feb 22 – Mar 7, 2027" data-buffer-date="Mar 1 – Mar 14, 2027" title="Click to customize target dates">Feb 22 – Mar 7, 2027</span>
             </div>
             <div class="panel-progress" data-progress-for="course-5" aria-live="polite"><div class="panel-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="panel-progress-fill"></div></div><span class="panel-progress-label">0/0 classes • 0%</span></div>
             <h3 class="task-title">ChatGPT &amp; Zapier: Agentic AI (Modules 2 &amp; 3)</h3>
             <div class="provider-line">Vanderbilt University (Modules 1 &amp; 4 Skipped — Overlap with Sprints 1 &amp; 2B)</div>
             <p class="task-desc"><strong>External Webhook Literacy:</strong> Take Module 2 (<em>Custom GPTs</em>) and Module 3 (<em>Building an Agent with Zapier</em>) to learn webhook/action triggers. Any hands-on practice build happens off THD systems.</p>
+            
+            <!-- Embedded Prerequisite Guardrail Card -->
+            <div class="prereq-embed-box avoid-break" id="prereq-embed-5">
+              <div class="prereq-embed-header">
+                <span class="prereq-embed-badge">🛡️ Prerequisite &amp; Fast-Track Validation Audit</span>
+                <label class="prereq-embed-label">
+                  <input type="checkbox" class="task-checkbox" id="pre-s5-sandbox">
+                  <strong>Verify Guardrail</strong>
+                </label>
+              </div>
+              <div class="prereq-embed-body">
+                <p><strong>Skip Action:</strong> Skipped <strong>Modules 1 &amp; 4</strong>; focusing only on Modules 2 &amp; 3 (Custom GPTs &amp; webhooks).</p>
+                <p><strong>Equivalent Met:</strong> Overlapping foundation model and agentic orchestration concepts covered in Sprints 1 &amp; 2B.</p>
+                <p><strong>Required Guardrail:</strong> Since Vanderbilt’s Zapier and Custom GPT modules utilize public APIs, strictly conduct all hands-on exercises in Sprint 5 using mock data within a personal sandbox, never proprietary THD data.</p>
+              </div>
+            </div>
+
             <details class="ibm-subdetails" open>
               <summary class="ibm-subsummary"><span>Track Classes (<span data-count-for="course-5">0/2</span> Done)</span><span class="ibm-subsummary-hint">Toggle List &#9662;</span></summary>
               <div class="ibm-sublist">
-                <label class="ibm-subitem" data-sub-id="zap-m2" data-parent-task="course-5"><input type="checkbox" class="task-checkbox"><span><strong>Module 2: Custom GPTs</strong><span class="sub-course-meta">~2h</span></span></label>
-                <label class="ibm-subitem" data-sub-id="zap-m3" data-parent-task="course-5"><input type="checkbox" class="task-checkbox"><span><strong>Module 3: Building an Agent with Zapier</strong><span class="sub-course-meta">~2h</span></span></label>
+                <div class="ibm-subitem" data-sub-id="zap-m2" data-parent-task="course-5">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>1. Module 2: Custom GPTs</strong><span class="sub-course-meta">~2h</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+                <div class="ibm-subitem" data-sub-id="zap-m3" data-parent-task="course-5">
+                  <label class="subitem-label">
+                    <input type="checkbox" class="task-checkbox">
+                    <span><strong>2. Module 3: Building an Agent with Zapier</strong><span class="sub-course-meta">~2h</span></span>
+                  </label>
+                  <a href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener" class="subitem-link" title="Open course link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
               </div>
             </details>
-            <a class="course-link" href="https://www.coursera.org/learn/agentic-ai-chatgpt-zapier" target="_blank" rel="noopener">Open on Coursera: ChatGPT &amp; Zapier (Modules 2 &amp; 3) &rarr;</a>
           </div>
         </div>
       </div>
@@ -1578,7 +2042,7 @@
 
     <section id="artifacts" class="section-block">
       <div class="section-head">
-        <div><span class="eyebrow-light">Portfolio-Ready Specs &amp; ATS Keyword Mapping</span><h2>2. Capstone Artifacts</h2></div>
+        <div><span class="eyebrow-light">Portfolio-Ready Specs &amp; ATS Keyword Mapping</span><h2>Capstone Artifacts</h2></div>
         <span class="pace-note">4 Checkable Work Samples</span>
       </div>
       <div class="artifact-grid">
@@ -1637,7 +2101,7 @@
 
     <section id="roadmap" class="section-block">
       <div class="section-head">
-        <div><span class="eyebrow-light">Sequenced Execution Timeline</span><h2>3. Learning &amp; Internal Mobility Roadmap</h2></div>
+        <div><span class="eyebrow-light">Sequenced Execution Timeline</span><h2>Learning &amp; Internal Mobility Roadmap</h2></div>
         <span class="pace-note">Nov 2026 – Summer 2027</span>
       </div>
       <div class="roadmap-grid">
@@ -1669,7 +2133,7 @@
 
     <section id="readiness" class="section-block">
       <div class="section-head">
-        <div><span class="eyebrow-light">Internal Leveling &amp; Fit</span><h2>4. THD 4-Pillar Readiness Screen</h2></div>
+        <div><span class="eyebrow-light">Internal Leveling &amp; Fit</span><h2>THD 4-Pillar Readiness Screen</h2></div>
         <span class="pace-note">17+ Yrs THD Tenure (Since May 2009)</span>
       </div>
       <div class="risk-card avoid-break">
@@ -1707,24 +2171,11 @@
       </div>
     </section>
 
-    <section id="qualifying" class="section-block">
-      <div class="section-head">
-        <div><span class="eyebrow-light">Pre-Kickoff Calibration</span><h2>5. Sprint 1 Readiness Notes</h2></div>
-        <span class="pace-note">Saved in this browser • Export to back up</span>
-      </div>
-      <div class="qual-grid">
-        <div class="qual-item"><label for="q-ibm">1. Current IBM Certificate Progress</label><p class="qual-helper">Which of the 10 IBM courses have you started or tested out of?</p><textarea id="q-ibm" rows="2" class="qual-input qual-textarea" placeholder="e.g., Ready to validate Courses 1–4 on Dec 7..."></textarea></div>
-        <div class="qual-item"><label for="q-hours">2. Protected Weekly Study Cadence</label><p class="qual-helper">Which 3 weeknights + weekend block are locked for your 8 hrs/wk cap?</p><textarea id="q-hours" rows="2" class="qual-input qual-textarea" placeholder="e.g., Tue/Wed/Thu 8–9 PM + Sat 7–11 AM"></textarea></div>
-        <div class="qual-item"><label for="q-priority">3. Q1 2027 Target Pillar Priority</label><p class="qual-helper">Pillar 2 Remote Sr. Tech PM (#24218499) vs. Pillar 1 Domain Sr. PM?</p><textarea id="q-priority" rows="2" class="qual-input qual-textarea" placeholder="e.g., Pillar 2 #1, Pillar 1 #2"></textarea></div>
-        <div class="qual-item"><label for="q-metrics">4. Sole Open Metric (10-Ticket Benchmark)</label><p class="qual-helper">Target date to finish 5 manual vs. 5 Support Agent timed runs + AIS scale count?</p><textarea id="q-metrics" rows="2" class="qual-input qual-textarea" placeholder="e.g., Log 10 escalations by Dec 6 + confirm active AIS iPad count"></textarea></div>
-      </div>
-    </section>
-
     <section id="combined-jd" class="section-block">
       <div class="section-head">
         <div>
           <span class="eyebrow-light">4-Pillar THD Target Profile &bull; 50% Strategy / 20% Delivery / 30% People</span>
-          <h2>6. Combined Hybrid AI PM Job Description &amp; Skill Set</h2>
+          <h2>Combined Hybrid AI PM Job Description &amp; Skill Set</h2>
         </div>
         <div class="pace-controls">
           <span class="pace-note">$90K&ndash;$190K+ Band (Sr. Matrix to $240K)</span>
@@ -1859,7 +2310,7 @@
   </div>
 </div>
 
-<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10", "course-2c", "rm-1d", "rm-1e", "rm-2c", "tdd-bdd"]};</script>
+<script>window.PLAN_CFG = {"prefix": "ai_pm_learning", "qualIds": ["q-ibm", "q-hours", "q-priority", "q-metrics"], "legacyIds": ["course-1", "course-2a", "course-2b", "course-thd", "course-3", "course-4", "course-5", "art-1", "art-2", "art-3", "art-4", "rm-1a", "rm-1b", "rm-2a", "rm-2b", "rm-4c", "ibm-1", "ibm-2", "ibm-3", "ibm-4", "ibm-5", "ibm-6", "ibm-7", "ibm-8", "ibm-9", "ibm-10", "course-2c", "rm-1d", "rm-1e", "rm-2c", "tdd-bdd", "pre-s2a-80pct", "pre-s4-bos", "pre-s5-sandbox", "pre-thd-bridge", "pre-s2c-tdd", "pre-s3-skip"]};</script>
 <script>
 (function () {
   const CFG = window.PLAN_CFG;
@@ -1918,7 +2369,7 @@
       const sid = x.getAttribute('data-sub-id'); if (checkState[sid] === undefined) checkState[sid] = true;
     });
   });
-  function box(c) { return c.querySelector(':scope > input[type="checkbox"]'); }
+  function box(c) { return c.querySelector('input[type="checkbox"]'); }
   function paint(c, on) { const b = box(c); if (b) b.checked = on; c.classList.toggle('completed', on); }
   function reqSubs(p) { return document.querySelectorAll('[data-parent-task="' + p + '"]:not([data-optional])'); }
   function subTally(p) { const s = reqSubs(p); let d = 0; s.forEach(function (x) { if (checkState[x.getAttribute('data-sub-id')]) d++; }); return { done: d, total: s.length }; }
@@ -1971,7 +2422,122 @@
     nextAction();
   }
   function save() { setJ(K_CHECKS, checkState); counts(); progress(); if (typeof backupNudge === 'function') backupNudge(); }
-  function renderChecks() { tasks.forEach(function (c) { paint(c, !!checkState[c.getAttribute('data-task-id')]); }); subs.forEach(function (s) { paint(s, !!checkState[s.getAttribute('data-sub-id')]); }); counts(); progress(); }
+
+  const prereqChecks = {
+    'pre-s2a-80pct': 'course-2a',
+    'pre-s2c-tdd': 'course-2c',
+    'pre-thd-bridge': 'course-thd',
+    'pre-s3-skip': 'course-3',
+    'pre-s4-bos': 'course-4',
+    'pre-s5-sandbox': 'course-5'
+  };
+
+  function updatePrereqBadges() {
+    Object.keys(prereqChecks).forEach(function (chkId) {
+      const isChecked = !!checkState[chkId];
+      const checkbox = document.getElementById(chkId);
+      if (checkbox) {
+        checkbox.checked = isChecked;
+        const boxCard = checkbox.closest('.prereq-embed-box');
+        if (boxCard) {
+          boxCard.classList.toggle('completed', isChecked);
+        }
+      }
+      
+      const sprintId = prereqChecks[chkId];
+      const badge = document.getElementById('pre-badge-' + sprintId);
+      if (badge) {
+        if (isChecked) {
+          badge.textContent = '✓ Prereq Verified';
+          badge.className = 'pre-badge verified';
+        } else {
+          badge.textContent = '⚠️ Prereq Pending';
+          badge.className = 'pre-badge pending';
+        }
+      }
+    });
+  }
+
+  Object.keys(prereqChecks).forEach(function (chkId) {
+    const el = document.getElementById(chkId);
+    if (el) {
+      el.addEventListener('change', function () {
+        checkState[chkId] = el.checked;
+        el.closest('.prereq-embed-box').classList.toggle('completed', el.checked);
+        save();
+        updatePrereqBadges();
+      });
+    }
+  });
+
+  // Open/Close Sprint cards
+  const taskRows = document.querySelectorAll('.task-row[data-task-id^="course-"]');
+  taskRows.forEach(function (row) {
+    const body = row.querySelector('.task-body');
+    const headerToggle = document.createElement('div');
+    headerToggle.className = 'task-header-toggle';
+    headerToggle.title = "Click to expand/collapse sprint details";
+    
+    const collapsibleContent = document.createElement('div');
+    collapsibleContent.className = 'task-collapsible-content';
+    
+    const top = body.querySelector('.task-top');
+    const progress = body.querySelector('.panel-progress');
+    const title = body.querySelector('.task-title');
+    const provider = body.querySelector('.provider-line');
+    
+    if (top) headerToggle.appendChild(top);
+    if (progress) headerToggle.appendChild(progress);
+    if (title) headerToggle.appendChild(title);
+    if (provider) headerToggle.appendChild(provider);
+    
+    while (body.firstChild) {
+      collapsibleContent.appendChild(body.firstChild);
+    }
+    
+    body.appendChild(headerToggle);
+    body.appendChild(collapsibleContent);
+    
+    const badgeRow = headerToggle.querySelector('.badge-row');
+    if (badgeRow) {
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'expand-btn no-print';
+      expandBtn.textContent = 'Expand ▾';
+      badgeRow.appendChild(expandBtn);
+      
+      headerToggle.addEventListener('click', function (e) {
+        if (e.target.closest('input[type="checkbox"]') || e.target.closest('a') || e.target.closest('button')) return;
+        const isExpanded = row.classList.toggle('expanded');
+        expandBtn.textContent = isExpanded ? 'Collapse ▴' : 'Expand ▾';
+      });
+      
+      expandBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isExpanded = row.classList.toggle('expanded');
+        expandBtn.textContent = isExpanded ? 'Collapse ▴' : 'Expand ▾';
+      });
+    }
+  });
+
+  // Auto-expand first uncompleted sprint on load
+  let firstUncompletedExpanded = false;
+  taskRows.forEach(function (row) {
+    const pid = row.getAttribute('data-task-id');
+    if (!firstUncompletedExpanded && !checkState[pid]) {
+      row.classList.add('expanded');
+      const btn = row.querySelector('.expand-btn');
+      if (btn) btn.textContent = 'Collapse ▴';
+      firstUncompletedExpanded = true;
+    }
+  });
+  if (!firstUncompletedExpanded && taskRows.length > 0) {
+    taskRows[0].classList.add('expanded');
+    const btn = taskRows[0].querySelector('.expand-btn');
+    if (btn) btn.textContent = 'Collapse ▴';
+  }
+
+  function renderChecks() { tasks.forEach(function (c) { paint(c, !!checkState[c.getAttribute('data-task-id')]); }); subs.forEach(function (s) { paint(s, !!checkState[s.getAttribute('data-sub-id')]); }); if (typeof updatePrereqBadges === 'function') { updatePrereqBadges(); } counts(); progress(); }
 
   tasks.forEach(function (c) {
     const id = c.getAttribute('data-task-id'), b = box(c); if (!b) return;
@@ -2009,7 +2575,7 @@
   const badges = document.querySelectorAll('[data-date-id]');
   const bufBtn = document.getElementById('holidayBufferBtn');
   const dlaiBtn = document.getElementById('dlaiRagToggleBtn');
-  const dlaiBox = document.getElementById('dlaiRagSupplement');
+  const dlaiBox = document.getElementById('dlai-subitem-wrap');
   function parts(t) { return (t || '').replace(/\(.*?\)/g, '').split(/\s*[–—-]\s*/).map(function (x) { return x.trim(); }).filter(Boolean); }
     function endOf(t) {
       const p = parts(t); if (!p.length) return '';
@@ -2026,9 +2592,9 @@
       if (!dateState.custom[fid] && !dateState.custom[lid]) return s.getAttribute(attr);
       const lp = parts(l.textContent); const yr = ((lp[lp.length - 1] || '').match(/\d{4}/) || [''])[0];
       const fp = parts(f.textContent); const fyr = ((fp[fp.length - 1] || '').match(/\d{4}/) || [''])[0];
-      let st = startOf(f.textContent);
-      if (fyr && yr && fyr !== yr && !/\d{4}/.test(st)) st += ', ' + fyr;
-      return st + ' – ' + endOf(l.textContent) + (yr ? ', ' + yr : '');
+      let startText = startOf(f.textContent);
+      if (fyr && yr && fyr !== yr && !/\d{4}/.test(startText)) startText += ', ' + fyr;
+      return startText + ' – ' + endOf(l.textContent) + (yr ? ', ' + yr : '');
     }
   function renderDlaiToggle() {
     const on = !!dateState.dlaiRagOn;
@@ -2141,21 +2707,18 @@
   const K_TAB = CFG.prefix + '_active_tab_v1';
 
   function activateTab(targetId, updateHash) {
-    const valid = targetId === 'all' || document.getElementById(targetId);
-    const active = valid ? targetId : 'all';
+    const valid = !!document.getElementById(targetId);
+    const active = valid ? targetId : 'course-plan';
     tabLinks.forEach(function (link) {
       const isMatch = link.getAttribute('data-tab-target') === active;
       link.classList.toggle('active-tab', isMatch);
       link.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
     allSections.forEach(function (sec) {
-      sec.hidden = !(active === 'all' || sec.id === active);
+      sec.hidden = sec.id !== active;
     });
     if (execBanner) {
-      execBanner.hidden = !(active === 'all' || active === 'course-plan');
-    }
-    if (active === 'all' || active === 'qualifying') {
-      renderQual();
+      execBanner.hidden = active !== 'course-plan';
     }
     setJ(K_TAB, active);
     if (
@@ -2167,7 +2730,7 @@
       window.location.protocol !== 'blob:'
     ) {
       try {
-        window.history.replaceState(null, '', active === 'all' ? window.location.pathname + window.location.search : '#' + active);
+        window.history.replaceState(null, '', '#' + active);
       } catch (e) {}
     }
   }
@@ -2180,8 +2743,52 @@
   });
 
   const initialHash = (window.location.hash || '').replace(/^#/, '');
-  const savedTab = getJ(K_TAB, 'all');
-  activateTab(initialHash && document.getElementById(initialHash) ? initialHash : savedTab, false);
+  const savedTab = getJ(K_TAB, 'course-plan');
+
+  // CATEGORY NAV SYNCHRONIZATION
+  const categoryTabs = document.querySelectorAll('.category-tab');
+  const categoryGroups = {
+    'learning': ['course-plan', 'artifacts', 'roadmap'],
+    'readiness': ['readiness', 'combined-jd']
+  };
+
+  function activateCategory(catId) {
+    categoryTabs.forEach(function (btn) {
+      const isMatch = btn.getAttribute('data-category') === catId;
+      btn.classList.toggle('active', isMatch);
+    });
+
+    tabLinks.forEach(function (link) {
+      const target = link.getAttribute('data-tab-target');
+      const shouldShow = categoryGroups[catId].indexOf(target) > -1;
+      link.hidden = !shouldShow;
+    });
+
+    const activeSubTab = document.querySelector('.nav-links a.active-tab');
+    const activeTarget = activeSubTab ? activeSubTab.getAttribute('data-tab-target') : 'course-plan';
+    if (categoryGroups[catId].indexOf(activeTarget) === -1) {
+      const firstTarget = categoryGroups[catId][0];
+      activateTab(firstTarget, true);
+    }
+  }
+
+  categoryTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activateCategory(btn.getAttribute('data-category'));
+    });
+  });
+
+  // Auto-detect category on load
+  let initialActiveTarget = initialHash && document.getElementById(initialHash) ? initialHash : savedTab;
+  let activeCat = 'learning';
+  Object.keys(categoryGroups).forEach(function (cat) {
+    if (categoryGroups[cat].indexOf(initialActiveTarget) > -1) {
+      activeCat = cat;
+    }
+  });
+  
+  activateCategory(activeCat);
+  activateTab(initialActiveTarget, false);
 
   const copyJdBtn = document.getElementById('copyJdBtn');
   const JD_MARKDOWN = [
