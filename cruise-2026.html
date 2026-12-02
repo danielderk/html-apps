@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.10.1 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.10.2 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -1103,7 +1103,7 @@
         position: sticky;
         top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
-        /* v1.10.1: keep the whole panel reachable when it is taller than the window */
+        /* v1.10.2: keep the whole panel reachable when it is taller than the window */
         max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
         max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
         overflow-y: auto;
@@ -1432,7 +1432,7 @@
     .prep-list li {
       margin-bottom: 8px;
     }
-    /* v1.10.1 Saved Prep Checkboxes */
+    /* v1.10.2 Saved Prep Checkboxes */
     .prep-list.prep-checklist { list-style: none; padding-left: 0; }
     .prep-checklist li { margin-bottom: 6px; }
     .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
@@ -2033,7 +2033,7 @@
     <div class="header-inner">
       <div class="header-top-meta">
         <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.10.1</span>
+        <span class="version-badge">Version 1.10.2</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -2190,7 +2190,7 @@
           <div class="planner-actions">
             <button type="button" id="copy-checklist-btn" class="btn btn-action-main">Copy Itinerary Summary</button>
             <button type="button" id="print-plan-btn" class="btn">Print / Save as PDF</button>
-            <button type="button" id="clear-plan-btn" class="btn">Reset Plan</button>
+            <button type="button" id="clear-plan-btn" class="btn">Reset to Default Picks</button>
           </div>
           <textarea id="checklist-output" class="visually-hidden" readonly tabindex="-1" aria-hidden="true"></textarea>
         </aside>
@@ -2313,7 +2313,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.10.1';
+    const APP_VERSION = 'v1.10.2';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -3336,7 +3336,7 @@
         stkitts: { primary: 'stkitts-southfriars', backup: 'stkitts-cockleshell' }
       }
     };
-    // v1.10.1: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
+    // v1.10.2: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
     const DEFAULT_PLAN = JSON.parse(JSON.stringify(state.plan));
 
     function showToast(message) { const toast=document.getElementById('app-toast'); if(!toast)return; toast.textContent=message; toast.hidden=false; clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.hidden=true,2600); }
@@ -3348,7 +3348,8 @@
       Object.assign(state, durableSaved);
       if (!state.prepChecks || typeof state.prepChecks !== 'object') state.prepChecks = {};
       state.plan = Object.assign({ tortola:{primary:'',backup:''}, antigua:{primary:'',backup:''}, barbados:{primary:'',backup:''}, stlucia:{primary:'',backup:''}, stkitts:{primary:'',backup:''} }, savedPlan);
-      if (!Object.values(state.plan).some(p => p && (p.primary || p.backup))) state.plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
+      // Fill any port with no saved pick from the family defaults (per slot, so one lost port can't blank out)
+      Object.keys(DEFAULT_PLAN).forEach(k => { const p = state.plan[k] || (state.plan[k] = { primary: '', backup: '' }); if (!p.primary && !p.backup) state.plan[k] = Object.assign({}, DEFAULT_PLAN[k]); });
       state.booking = Object.assign({ tortola:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, antigua:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, barbados:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stlucia:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stkitts:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''} }, savedBooking);
     } if(saved.family) FAMILY_MEMBERS.splice(0,FAMILY_MEMBERS.length,...saved.family); if(saved.shared) SHARED_PACKING_CATEGORIES.splice(0,SHARED_PACKING_CATEGORIES.length,...saved.shared); } catch(e) { console.warn('Saved planner data could not be read; keeping it in storage.', e); } }
     function minutesFromTime(text) { const m=String(text).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!m)return null; let h=Number(m[1])%12; if(m[3].toUpperCase()==='PM')h+=12; return h*60+Number(m[2]); }
@@ -4985,10 +4986,9 @@
       location.reload();
     });
     document.getElementById('clear-plan-btn').addEventListener('click', () => {
-      Object.keys(state.plan).forEach(k => {
-        state.plan[k].primary = '';
-        state.plan[k].backup = '';
-      });
+      if (!confirm('Reset all ports to the family\'s default Primary and Backup picks?')) return;
+      Object.keys(DEFAULT_PLAN).forEach(k => { state.plan[k] = Object.assign({}, DEFAULT_PLAN[k]); });
+      saveState();
       renderAll();
     });
 
@@ -5031,7 +5031,7 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
-    // v1.10.1: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    // v1.10.2: Turn the static Pre-Cruise Prep bullets into saved checkboxes
     function initPrepChecklist() {
       document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
         const list = card.querySelector('.prep-list');
