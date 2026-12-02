@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.9.3 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.9.7 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -1103,7 +1103,7 @@
         position: sticky;
         top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
-        /* v1.9.3: keep the whole panel reachable when it is taller than the window */
+        /* v1.9.7: keep the whole panel reachable when it is taller than the window */
         max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
         max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
         overflow-y: auto;
@@ -1432,7 +1432,7 @@
     .prep-list li {
       margin-bottom: 8px;
     }
-    /* v1.9.3 Saved Prep Checkboxes */
+    /* v1.9.7 Saved Prep Checkboxes */
     .prep-list.prep-checklist { list-style: none; padding-left: 0; }
     .prep-checklist li { margin-bottom: 6px; }
     .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
@@ -1918,6 +1918,83 @@
     .itinerary-booking-details summary { cursor:pointer; font-size:.74rem; font-weight:700; color:var(--brand); margin-top:6px; }
     .itinerary-booking-details .status-row { grid-template-columns:1fr; }
     .itinerary-booking-details .status-field label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); }
+    .doboth-card { background:var(--surface); border:1px solid var(--border); border-top:4px solid #7c3aed; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:var(--space-4); margin-bottom:var(--space-5); }
+    .doboth-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .doboth-print-btn { flex:0 0 auto; font:inherit; font-size:.84rem; font-weight:800; background:#7c3aed; color:#fff; border:1px solid #6d28d9; border-radius:999px; padding:7px 16px; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .doboth-print-btn:hover { background:#6d28d9; }
+    .doboth-print-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .doboth-lunch { list-style:none; margin:0 0 6px; padding:0; font-size:.83rem; }
+    .doboth-lunch li { padding:6px 10px; border:1px solid #fde68a; background:#fffbeb; border-radius:8px; margin-bottom:6px; color:var(--ink-secondary); }
+    .doboth-lunch li span { font-size:.76rem; color:var(--muted); }
+    .doboth-timeline li.lunch::before { border-color:#f59e0b; background:#fef3c7; }
+    .doboth-card h2 { margin:0 0 4px; font-size:1.1rem; color:var(--ink); }
+    .doboth-desc { margin:0 0 12px; font-size:.84rem; color:var(--muted); }
+    .doboth-empty { font-size:.88rem; color:var(--muted); background:var(--surface-subtle); border:1px dashed var(--border-strong); border-radius:8px; padding:12px; margin:0; }
+    .doboth-toggles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin-bottom:12px; }
+    .doboth-toggle { display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--surface-subtle); cursor:pointer; text-align:left; font:inherit; color:var(--ink); width:100%; }
+    .doboth-toggle:disabled { cursor:not-allowed; opacity:.55; }
+    .doboth-toggle.on { background:#f5f3ff; border-color:#a78bfa; }
+    .doboth-switch { flex:0 0 auto; width:36px; height:20px; border-radius:999px; background:#cbd5e1; position:relative; transition:background .15s; }
+    .doboth-switch::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:left .15s; }
+    .doboth-toggle.on .doboth-switch { background:#7c3aed; }
+    .doboth-toggle.on .doboth-switch::after { left:18px; }
+    .doboth-toggle-text { display:flex; flex-direction:column; min-width:0; }
+    .doboth-role { font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+    .doboth-name { font-size:.84rem; font-weight:700; line-height:1.25; }
+    .doboth-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-bottom:12px; }
+    .doboth-metric { border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:#fff; display:flex; flex-direction:column; gap:1px; }
+    .doboth-metric .lbl { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+    .doboth-metric .val { font-size:1rem; font-weight:800; color:var(--ink); }
+    .doboth-metric .sub { font-size:.72rem; color:var(--muted); }
+    .doboth-fit { border-radius:8px; padding:9px 12px; font-size:.86rem; margin-bottom:12px; border:1px solid; }
+    .doboth-fit.ok { background:#ecfdf5; border-color:#6ee7b7; color:#065f46; }
+    .doboth-fit.tight { background:#fffbeb; border-color:#fcd34d; color:#92400e; }
+    .doboth-fit.bad { background:#fef2f2; border-color:#fca5a5; color:#991b1b; }
+    .doboth-timeline { list-style:none; margin:0 0 10px; padding:0; border-left:2px solid #ddd6fe; }
+    .doboth-timeline li { position:relative; padding:0 0 9px 16px; font-size:.84rem; color:var(--ink-secondary); }
+    .doboth-timeline li::before { content:''; position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid #7c3aed; }
+    .doboth-timeline li.travel::before { border-color:#94a3b8; }
+    .doboth-timeline .t { display:inline-block; min-width:72px; font-weight:800; color:var(--ink); }
+    .doboth-costlines { list-style:none; margin:0 0 10px; padding:0; font-size:.82rem; }
+    .doboth-costlines li { display:flex; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px dashed var(--border); }
+    .doboth-costlines li.total { font-weight:800; border-bottom:none; color:var(--ink); }
+    .doboth-sub-h { font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#5b21b6; margin:12px 0 6px; }
+    .doboth-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .doboth-mini { font:inherit; font-size:.78rem; font-weight:700; border:1px solid var(--border-strong); background:#fff; color:var(--ink); border-radius:999px; padding:4px 12px; cursor:pointer; }
+    .doboth-mini:hover { border-color:#7c3aed; color:#5b21b6; }
+    .doboth-table-wrap { overflow-x:auto; }
+    .doboth-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    .doboth-table th, .doboth-table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .doboth-table th { font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--surface-subtle); }
+    .doboth-table tfoot td { font-weight:800; color:var(--ink); border-bottom:none; }
+    .doboth-chip { display:inline-block; font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 8px; border:1px solid; white-space:nowrap; }
+    .doboth-chip.ok { background:#ecfdf5; color:#065f46; border-color:#6ee7b7; }
+    .doboth-chip.tight { background:#fffbeb; color:#92400e; border-color:#fcd34d; }
+    .doboth-chip.bad { background:#fef2f2; color:#991b1b; border-color:#fca5a5; }
+    .doboth-chip.na { background:var(--surface-subtle); color:var(--muted); border-color:var(--border); }
+    .doboth-pills { display:flex; gap:4px; flex-wrap:wrap; }
+    .doboth-pill { font:inherit; font-size:.72rem; font-weight:700; border-radius:999px; padding:2px 9px; border:1px solid var(--border-strong); background:#fff; color:var(--muted); cursor:pointer; }
+    .doboth-pill.on { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+    .doboth-pill:disabled { opacity:.45; cursor:not-allowed; }
+    .doboth-note { font-size:.74rem; color:var(--muted); margin:8px 0 0; }
+    .compare-box { margin-top:12px; padding-top:10px; border-top:1px dashed #a7f3d0; }
+    .compare-title { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#065f46; margin:0 0 8px !important; }
+    .compare-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+    .compare-cell { background:#fff; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:1px; }
+    .compare-verdict { background:#ecfdf5; border-color:#059669; }
+    .compare-lbl { font-size:.7rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+    .compare-val { font-size:.95rem; font-weight:800; color:#064e3b; }
+    .compare-sub { font-size:.7rem; color:var(--muted); }
+    .compare-note { font-size:.75rem !important; color:var(--muted) !important; margin-top:6px !important; }
+    .weather-card { background:var(--surface); border:1px solid var(--border); border-top:4px solid #0284c7; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:var(--space-5); margin-bottom:var(--space-5); }
+    .weather-card h2 { margin:0 0 4px; font-size:1.2rem; }
+    .weather-card > p { margin:0 0 12px; font-size:.86rem; color:var(--muted); }
+    .weather-verdict { background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:.9rem; }
+    .weather-table-wrap { overflow-x:auto; }
+    .weather-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+    .weather-table th, .weather-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .weather-table th { font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--surface-subtle); }
+    .weather-src { margin:10px 0 0 !important; font-size:.74rem !important; color:var(--muted); }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
@@ -2047,6 +2124,17 @@
             </div>
           </div>
 
+          <section class="doboth-card" id="doboth-panel" aria-labelledby="doboth-title">
+            <div class="doboth-head">
+              <div>
+                <h2 id="doboth-title">Do Both: Primary + Backup</h2>
+                <p class="doboth-desc">See what the day looks like if you do both picks. Switch either one off to compare. This panel follows the date you pick in <strong>Filter by Date</strong>.</p>
+              </div>
+              <button type="button" class="doboth-print-btn" id="doboth-print" title="Print the day plan with itinerary, contacts, and packing list">🖨️ Print Day Plan</button>
+            </div>
+            <div id="doboth-body"></div>
+          </section>
+
           <div id="cards-container" class="cards-stack"></div>
         </section>
 
@@ -2060,6 +2148,7 @@
             <p class="cost-total-eyebrow">Trip Snapshot · Family of 4</p>
             <div class="cost-total-main"><span id="live-base-total" class="cost-total-amount">$0</span><span id="live-ports-count" class="cost-total-ports">0 of 5 ports planned</span></div>
             <p id="live-allin-note" class="cost-total-note">Select Primary excursions to calculate estimated costs.</p>
+              <p id="live-compare-note" class="cost-total-sub" style="margin-top:4px;font-weight:700;"></p>
           </div>
           <div id="pace-balance" class="balance-box" aria-live="polite">
             <p class="balance-title">Port-Day Pace & Energy Balance</p>
@@ -2092,6 +2181,23 @@
 
     <!-- VIEW 3: PACKING CHECK LIST (Select Daniel, Kristen, Lizzie, or Lillian) -->
     <section id="view-packing" class="view-panel" role="tabpanel" aria-labelledby="view-btn-packing" tabindex="-1" hidden>
+      <section class="weather-card" aria-labelledby="weather-title">
+        <h2 id="weather-title">Likely Weather · Dec 12–22</h2>
+        <p>Typical mid-December conditions from long-term averages—check the forecast a few days before sailing.</p>
+        <div class="weather-verdict"><strong>Do you need a jacket?</strong> Not a warm one for the islands. Pack one light layer each (zip hoodie, cardigan, or packable windbreaker) for cold ship A/C, windy sea-day decks, ferry/boat rides, and evenings. A real jacket is only useful for the trip to and from Fort Lauderdale—early-morning embarkation and Dec 22 disembarkation can be in the 60s°F, and home in Atlanta will be colder.</div>
+        <div class="weather-table-wrap"><table class="weather-table">
+          <thead><tr><th>Date · Place</th><th>Day / Night</th><th>Rain &amp; Sea</th><th>What to Wear</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Dec 12 &amp; 22</strong> · Fort Lauderdale</td><td>~mid-70s / low-60s°F</td><td>Mostly dry; cool fronts possible</td><td>Light jacket or hoodie for travel days</td></tr>
+            <tr><td><strong>Dec 13–14, 20–21</strong> · Sea days</td><td>Upper 70s–low 80s°F</td><td>Breezy on open decks</td><td>Windbreaker or cover-up for the top deck</td></tr>
+            <tr><td><strong>Dec 15</strong> · Tortola</td><td>~84 / 73°F</td><td>Brief passing showers; sea ~81°F</td><td>Swim gear, sun hat; small poncho in daypack</td></tr>
+            <tr><td><strong>Dec 16</strong> · Antigua</td><td>~83 / 73°F</td><td>Fairly dry; sea ~81°F</td><td>Swim gear, umbrella-shade plan, sun protection</td></tr>
+            <tr><td><strong>Dec 17</strong> · Barbados</td><td>~84 / 74°F</td><td>One of the drier ports; sea ~81°F</td><td>Swim gear; rashguards for the snorkel boat</td></tr>
+            <tr><td><strong>Dec 18</strong> · St. Lucia</td><td>~85 / 75°F</td><td>Wettest stop—short tropical showers likely</td><td>Closed-toe shoes for riding; quick-dry layer</td></tr>
+            <tr><td><strong>Dec 19</strong> · St. Kitts</td><td>~84 / 74°F</td><td>Light showers possible; breezy Atlantic side</td><td>Sneakers for Black Rocks/forts; swim gear for beaches</td></tr>
+          </tbody></table></div>
+        <p class="weather-src">Island averages: CurrentResults.com December climate table (St. John USVI used as a proxy for Tortola). Fort Lauderdale and sea-day figures are general estimates.</p>
+      </section>
       <div class="member-picker-hero">
         <div class="member-picker-top">
           <div>
@@ -2177,7 +2283,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.9.3';
+    const APP_VERSION = 'v1.9.7';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -2258,6 +2364,7 @@
       // PORT 1: TORTOLA (DEC 15)
       {
         id: 'tortola-smugglers',
+        compare: { shipLow: 240, shipHigh: 320, diyLow: 112, diyHigh: 112, note: 'Ship beach-break w/ transfer vs. regulated BVI taxi ($14/pp each way).' },
         portId: 'tortola',
         title: "Smuggler's Cove Secluded Beach & Reef Snorkel",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_BVI.JPG?width=800',
@@ -2292,6 +2399,7 @@
       },
       {
         id: 'tortola-longbay',
+        compare: { shipLow: 240, shipHigh: 320, diyLow: 112, diyHigh: 112, note: 'Ship beach-break vs. regulated BVI taxi.' },
         portId: 'tortola',
         title: 'Long Bay Beach (West End) Shoreline Walk & Calm Swim',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg?width=800',
@@ -2326,6 +2434,7 @@
       },
       {
         id: 'tortola-canebrewers',
+        compare: { shipLow: 180, shipHigh: 260, diyLow: 96, diyHigh: 128, note: 'Ship Cane Garden Bay beach break vs. shared safari taxi.' },
         portId: 'tortola',
         title: 'Brewers Bay & Cane Garden Bay North-Shore Beach Day',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cane_Garden_Bay,_Tortola.JPG?width=800',
@@ -2360,6 +2469,7 @@
       },
       {
         id: 'tortola-baths',
+        compare: { shipLow: 420, shipHigh: 440, diyLow: 210, diyHigh: 230, note: 'Ship ferry tour (waits for you) vs. Speedy’s ferry + taxi + $3 park fee.' },
         portId: 'tortola',
         title: 'The Baths at Virgin Gorda Boulder Trail & Grotto Swim',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Baths_-_Virgin_Gorda.jpg?width=1000',
@@ -2396,6 +2506,7 @@
       // PORT 2: ST. JOHNS, ANTIGUA (DEC 16)
       {
         id: 'antigua-valleychurch',
+        compare: { shipLow: 200, shipHigh: 280, diyLow: 65, diyHigh: 80, note: 'Ship beach break vs. regulated family taxi van.' },
         portId: 'antigua',
         title: 'Valley Church Beach Calm Turquoise Bay',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Antigua_-_Valley_Church_Bay_%E2%80%93_Fryes_Bay_%E2%80%93_Picarts_Bay_%E2%80%93_Cocobay_Resort_-_panoramio.jpg?width=960',
@@ -2430,6 +2541,7 @@
       },
       {
         id: 'antigua-dickenson',
+        compare: { shipLow: 160, shipHigh: 240, diyLow: 28, diyHigh: 32, note: 'Ship beach break vs. 10-min taxi van.' },
         portId: 'antigua',
         title: 'Dickenson Bay (Dickinson Bay) Easy Short-Hop Beach Morning',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dickenson_Bay_Antigua_South.jpg?width=1200',
@@ -2464,6 +2576,7 @@
       },
       {
         id: 'antigua-stingray',
+        compare: { shipLow: 360, shipHigh: 420, diyLow: 300, diyHigh: 320, note: 'Ship version vs. GetYourGuide package (transfer included).' },
         portId: 'antigua',
         title: 'Stingray City Antigua Shallow Sandbar & Reef Snorkel',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Southern_stingray_with_fish.jpg?width=1000',
@@ -2499,6 +2612,7 @@
       },
       {
         id: 'antigua-dockyard',
+        compare: { shipLow: 280, shipHigh: 360, diyLow: 200, diyHigh: 220, note: 'Ship heritage tour vs. private taxi tour + $15/pp park pass.' },
         portId: 'antigua',
         title: "Nelson's Dockyard (UNESCO) & Shirley Heights Scenic History",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelson%27s_Dockyard.jpg?width=800',
@@ -2535,6 +2649,7 @@
       // PORT 3: BRIDGETOWN, BARBADOS (DEC 17)
       {
         id: 'barbados-carlisle-beach',
+        compare: { shipLow: 160, shipHigh: 240, diyLow: 40, diyHigh: 40, note: 'Ship beach break vs. $5/pp official shared taxi.' },
         portId: 'barbados',
         title: 'Carlisle Bay (Pebbles & Brownes Beach) Calm DIY Beach Day',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Carlisle_Bay,_Barbados.jpg?width=800',
@@ -2569,6 +2684,7 @@
       },
       {
         id: 'barbados-carlisle-snorkel',
+        compare: { shipLow: 240, shipHigh: 320, diyLow: 200, diyHigh: 200, note: 'Ship snorkel tour vs. ~$40/pp local boat + taxi.' },
         portId: 'barbados',
         title: 'Carlisle Bay Sea Turtle & Shallow Shipwreck Snorkel (90-Min)',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawksbill_Turtle_1.jpg?width=800',
@@ -2603,6 +2719,7 @@
       },
       {
         id: 'barbados-harrisons',
+        compare: { shipLow: 340, shipHigh: 380, diyLow: 215, diyHigh: 250, note: 'Ship tour vs. tram-only tickets + round-trip taxi.' },
         portId: 'barbados',
         title: "Harrison's Cave Underground Eco-Tram & Aviary Walk",
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Harrisons_Cave_(6975342587).jpg?width=800',
@@ -2637,6 +2754,7 @@
       },
       {
         id: 'barbados-wildlife',
+        compare: { shipLow: 340, shipHigh: 400, diyLow: 220, diyHigh: 280, note: 'Ship tour vs. private driver + Reserve entry (verify gate fee).' },
         portId: 'barbados',
         title: 'Barbados Wildlife Reserve (Green Monkeys) & Coastal Swim',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chlorocebus_pygerythrus,_Barbados.jpg?width=960',
@@ -2673,6 +2791,7 @@
       // PORT 4: CASTRIES, ST. LUCIA (DEC 18)
       {
         id: 'stlucia-sandyhoofs',
+        compare: { shipLow: null, shipHigh: null, diyLow: 476, diyHigh: 476, note: 'Booked direct with Sandy Hoofs; not a standard Celebrity offering.' },
         portId: 'stlucia',
         title: 'Sandy Hoofs Private Beach Horseback Ride & Ocean Wade',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_man_on_a_horse_at_beach.jpg?width=800',
@@ -2708,6 +2827,7 @@
       },
       {
         id: 'stlucia-pigeon',
+        compare: { shipLow: 240, shipHigh: 320, diyLow: 106, diyHigh: 106, note: 'Ship tour vs. port taxi + park entry.' },
         portId: 'stlucia',
         title: 'Pigeon Island National Park, Fort Rodney Lookout & Twin Coves',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Lucia_-_Pigeon_Island_from_Fort_Rodney.jpg?width=960',
@@ -2742,6 +2862,7 @@
       },
       {
         id: 'stlucia-reduit',
+        compare: { shipLow: 200, shipHigh: 280, diyLow: 60, diyHigh: 70, note: 'Ship beach break vs. port taxi van.' },
         portId: 'stlucia',
         title: 'Reduit Beach (Rodney Bay) Calm Full-Service Swim Day',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Reduit_Beach,_Rodney_Bay,_St._Lucia_11.jpg?width=960',
@@ -2776,6 +2897,7 @@
       },
       {
         id: 'stlucia-pitons-guided',
+        compare: { shipLow: 480, shipHigh: 520, diyLow: 320, diyHigh: 400, note: 'Ship land+sea tour vs. private driver tour + site entries (no ship-wait guarantee on a long day).' },
         portId: 'stlucia',
         title: 'Sulphur Springs Volcano, Toraille Waterfall & Piton Views',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Soufriere_and_the_Pitons_,_St.Lucia_(30071886266).jpg?width=960',
@@ -2812,6 +2934,7 @@
       // PORT 5: BASSETERRE, ST. KITTS & NEVIS (DEC 19)
       {
         id: 'stkitts-southfriars',
+        compare: { shipLow: 200, shipHigh: 280, diyLow: 60, diyHigh: 64, note: 'Ship Carambola beach break vs. Port Zante taxi van.' },
         portId: 'stkitts',
         title: 'South Friars Bay Calm Reef Snorkel & Golden-Sand Lounge',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Frigate_Bay_St._Kitts.JPG?width=800',
@@ -2846,6 +2969,7 @@
       },
       {
         id: 'stkitts-cockleshell',
+        compare: { shipLow: 200, shipHigh: 280, diyLow: 80, diyHigh: 80, note: 'Ship beach break vs. Port Zante taxi van.' },
         portId: 'stkitts',
         title: 'Cockleshell Beach & Timothy Hill Two-Ocean Overlook',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timothy_Hills_~_St._Kitts.jpg?width=800',
@@ -2879,7 +3003,78 @@
         risksAndMotion: 'Transit: ~30 min each way along the winding Southeast Peninsula road (loops up and down coastal hills). Motion sickness: Moderate road curves—take Dramamine 45 min before leaving the pier. Buffer caution: Only one main road connects the peninsula to Basseterre, so never cut the return buffer close.'
       },
       {
+        id: 'stkitts-turtlebeach',
+        compare: { shipLow: 220, shipHigh: 300, diyLow: 80, diyHigh: 100, note: 'Ship SE Peninsula beach break vs. fixed-fare taxi/SUV for 4.' },
+        portId: 'stkitts',
+        title: 'Turtle Beach (Southeast Peninsula) Calm Swim & Nevis Views',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Turtle_Beach,_St._Kitts.jpg?width=900',
+        imagePosition: 'center 70%',
+        tallMedia: false,
+        imageCaption: 'Turtle Beach · Southeast Peninsula, St. Kitts',
+        dontMiss: false,
+        dontMissWhy: '',
+        priceTier: '$',
+        estBaseCost: 90,
+        estAllInLow: 175,
+        estAllInHigh: 270,
+        costSummary: '~$80–$100 family base (Free beach access + fixed-fare Port Zante taxi/SUV for 4; one operator lists $40 car / $50 SUV one way).',
+        incidentals: [
+          'Travel / Taxis: ~$80–$100 round-trip per vehicle (car seats 3; book an SUV/van for 4) + $10–$15 driver tip.',
+          'Loungers & Umbrellas: ~$20–$40 for chairs and shade at the beach bar.',
+          'Food & Drinks: ~$55–$95 for a casual beachfront lunch.',
+          'Souvenirs: ~$10–$25 at Port Zante on return.'
+        ],
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: 'Not rated',
+        ratingSource: 'Verify on Tripadvisor/Google',
+        backBy: '3:15 PM',
+        familyFit: 'A quieter, sheltered bay near the far end of the Southeast Peninsula with calm water, snorkeling off the shore, and big views across The Narrows to Nevis. Good fit if you want a mellow final port day farther from cruise crowds.',
+        bookingInstructions: 'Pre-book a fixed-fare transfer from Port Zante (confirm an SUV/van for 4) or take a regulated taxi at the pier; agree the fare and a ~2:30 PM pickup before you leave. Public minibuses do not run on the peninsula.',
+        links: [
+          { label: 'Port Zante Fixed Taxi Fares (Konnect)', url: 'https://www.konnecttransfers.com/st-kitts-cruise-port-taxi' },
+          { label: 'Getting Around St. Kitts', url: 'https://enjoystkitts.com/plan/getting-around/' }
+        ],
+        risksAndMotion: 'Transit: ~30–35 min each way down the winding Southeast Peninsula road (same single road as Cockleshell—never cut the buffer close). Motion sickness: Moderate hill curves—Dramamine 45 min before leaving the pier. Water notes: Generally calm leeward water; wear water shoes near rocky/reef sections.'
+      },
+      {
+        id: 'stkitts-blackrocks',
+        compare: { shipLow: 200, shipHigh: 280, diyLow: 80, diyHigh: 100, note: 'Ship island tour vs. fixed-fare island-tour taxi for 1–4 riders.' },
+        portId: 'stkitts',
+        title: 'Black Rocks Atlantic Lava Formations & North-Coast Scenic Loop',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Black_Rocks_St._Kitts.JPG?width=900',
+        imagePosition: 'center 60%',
+        tallMedia: false,
+        imageCaption: 'Black Rocks Volcanic Coastline · St. Kitts',
+        dontMiss: false,
+        dontMissWhy: '',
+        priceTier: '$',
+        estBaseCost: 90,
+        estAllInLow: 140,
+        estAllInHigh: 220,
+        costSummary: '~$80–$100 family base (Fixed-fare island-tour taxi for 1–4 riders; often combined with Romney Manor or Brimstone Hill).',
+        incidentals: [
+          'Travel / Driver: ~$80–$100 per vehicle for a 2–2.5 hr island loop (or ~$90–$100 SUV round trip to Black Rocks only) + $15–$20 tip.',
+          'Add-On Stops: $3/person Romney Manor/Caribelle Batik if added to the loop.',
+          'Food & Drinks: ~$25–$50 for drinks/snacks at roadside stands or back at Port Zante.',
+          'Souvenirs: ~$10–$30 at Port Zante or Caribelle Batik.'
+        ],
+        energy: 'Relaxing',
+        bookingType: 'Independent/Taxi',
+        rating: 'Not rated',
+        ratingSource: 'Verify on Tripadvisor/Google',
+        backBy: '3:30 PM',
+        familyFit: 'A dramatic photo stop where old lava flows meet crashing Atlantic surf—striking, short, and low-effort. It is a viewpoint, not a swim beach, so it works best as part of a scenic island drive rather than a full beach day.',
+        bookingInstructions: 'Book a fixed-fare island-tour taxi from Port Zante (confirm vehicle size for 4) and ask to include Black Rocks plus Romney Manor or a Timothy Hill stop. Agree total price, stops, and return time before departure.',
+        links: [
+          { label: 'Black Rocks Transfer Fares (Konnect)', url: 'https://www.konnecttransfers.com/airport-to-black-rocks' },
+          { label: 'Taxi vs. Car Rental for Cruisers', url: 'https://stkittscarrental.com/taxi-vs-car-rental-for-cruise-visitors-in-st-kitts/' }
+        ],
+        risksAndMotion: 'Transit: ~30–40 min each way on the island ring road to the Atlantic coast. Motion sickness: Mild-to-moderate road curves—Dramamine 30–45 min ahead if sensitive. Safety notes: No swimming—rough Atlantic surf and uneven, sharp volcanic rock; stay back from the edge and wear sneakers.'
+      },
+      {
         id: 'stkitts-brimstone',
+        compare: { shipLow: 300, shipHigh: 380, diyLow: 185, diyHigh: 185, note: 'Ship tour vs. private taxi loop + site entries.' },
         portId: 'stkitts',
         title: 'Brimstone Hill Fortress (UNESCO) & Romney Manor Gardens',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Leeward_Islands_banner_Brimstone_Hill_Fortress.JPG?width=1200',
@@ -2914,6 +3109,7 @@
       },
       {
         id: 'stkitts-railway',
+        compare: { shipLow: 520, shipHigh: 540, diyLow: null, diyHigh: null, note: 'Ship-only: cruise lines hold the rail allocation on ship days.' },
         portId: 'stkitts',
         title: 'St. Kitts Scenic Railway ("Sugar Train" Coastline Loop)',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St._Kitts_Scenic_Railway_(49931767708).jpg?width=1000',
@@ -3159,6 +3355,386 @@
       return `<span class="dollar-rating" title="${escapeHtml(labels[tier] || '')}" aria-label="Price rating ${escapeHtml(tier)} out of 4 dollar signs">${escapeHtml(tier)}${faded ? `<span class="dollar-rating-muted" aria-hidden="true">${faded}</span>` : ''}</span>`;
     }
 
+
+  // ===== Do Both (Primary + Backup) planner =====
+  // leg = one-way minutes pier→site; onsite = minutes at site; zone = area for site-to-site hops;
+  // taxi = family-vehicle one-way fare (DIY only); pierOnly = ship/guided tour that starts & ends at the pier.
+  const DO_BOTH_DATA = {
+    'tortola-smugglers': { leg: 35, onsite: 150, zone: 'west', taxi: 56 },
+    'tortola-longbay': { leg: 30, onsite: 150, zone: 'west', taxi: 56 },
+    'tortola-canebrewers': { leg: 25, onsite: 180, zone: 'north', taxi: 50 },
+    'tortola-baths': { leg: 50, onsite: 150, zone: 'vg', pierOnly: true },
+    'antigua-valleychurch': { leg: 30, onsite: 150, zone: 'sw', taxi: 35 },
+    'antigua-dickenson': { leg: 15, onsite: 150, zone: 'nw', taxi: 15 },
+    'antigua-stingray': { leg: 50, onsite: 120, zone: 'ne', pierOnly: true },
+    'antigua-dockyard': { leg: 40, onsite: 150, zone: 'south', pierOnly: true },
+    'barbados-carlisle-beach': { leg: 10, onsite: 150, zone: 'bay', taxi: 20 },
+    'barbados-carlisle-snorkel': { leg: 10, onsite: 100, zone: 'bay', taxi: 20 },
+    'barbados-harrisons': { leg: 35, onsite: 120, zone: 'central', pierOnly: true },
+    'barbados-wildlife': { leg: 45, onsite: 150, zone: 'north', pierOnly: true },
+    'stlucia-sandyhoofs': { leg: 40, onsite: 120, zone: 'north', taxi: 45 },
+    'stlucia-pigeon': { leg: 30, onsite: 150, zone: 'north', taxi: 40 },
+    'stlucia-reduit': { leg: 25, onsite: 150, zone: 'north', taxi: 30 },
+    'stlucia-pitons-guided': { leg: 85, onsite: 180, zone: 'south', pierOnly: true },
+    'stkitts-southfriars': { leg: 20, onsite: 150, zone: 'sep', taxi: 30 },
+    'stkitts-cockleshell': { leg: 30, onsite: 150, zone: 'sep', taxi: 40 },
+    'stkitts-turtlebeach': { leg: 35, onsite: 150, zone: 'sep', taxi: 45 },
+    'stkitts-blackrocks': { leg: 35, onsite: 45, zone: 'north', taxi: 45 },
+    'stkitts-brimstone': { leg: 35, onsite: 120, zone: 'nw', taxi: 45 },
+    'stkitts-railway': { leg: 15, onsite: 180, zone: 'rail', pierOnly: true }
+  };
+  // Direct site-to-site hops (minutes, family-vehicle fare). Missing pairs route back through the pier.
+  const DO_BOTH_HOPS = {
+    tortola: { 'west|west': [10, 30], 'north|west': [25, 60], 'north|north': [10, 30] },
+    antigua: { 'nw|sw': [30, 45] },
+    barbados: { 'bay|bay': [5, 0] },
+    stlucia: { 'north|north': [10, 25] },
+    stkitts: { 'sep|sep': [10, 25], 'north|sep': [50, 65], 'nw|sep': [45, 60], 'north|nw': [20, 35] }
+  };
+  const DISEMBARK_MIN = 30;
+  const LUNCH_MIN = 45;
+  const LUNCH_EARLIEST = 11 * 60 + 15;
+  function fmtClock(mins) { if (mins == null || !Number.isFinite(mins)) return '—'; let h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60); if (m === 60) { h++; m = 0; } const ap = h >= 12 ? 'PM' : 'AM'; const h12 = h % 12 === 0 ? 12 : h % 12; return h12 + ':' + String(m).padStart(2, '0') + ' ' + ap; }
+  function fmtDur(mins) { mins = Math.round(mins); const h = Math.floor(mins / 60), m = mins % 60; return h ? (h + ' hr' + (m ? ' ' + m + ' min' : '')) : (m + ' min'); }
+  function getDoBoth(portId) {
+    if (!state.doBoth || typeof state.doBoth !== 'object') state.doBoth = {};
+    if (!state.doBoth[portId]) state.doBoth[portId] = { primary: true, backup: true, backupFirst: false };
+    return state.doBoth[portId];
+  }
+  function doBothHop(portId, a, b) {
+    const da = DO_BOTH_DATA[a.id] || { leg: 30, onsite: 120, zone: a.id, taxi: 40 };
+    const db = DO_BOTH_DATA[b.id] || { leg: 30, onsite: 120, zone: b.id, taxi: 40 };
+    const key = [da.zone, db.zone].sort().join('|');
+    const hop = (!da.pierOnly && !db.pierOnly) ? (DO_BOTH_HOPS[portId] || {})[key] : null;
+    if (hop) return { direct: true, min: hop[0], fare: hop[1], saved: (da.taxi || 0) + (db.taxi || 0), label: 'Direct taxi hop' };
+    return { direct: false, min: da.leg + db.leg, fare: 0, saved: 0, label: (da.pierOnly || db.pierOnly) ? 'Back through the pier (guided tours start and end at the ship)' : 'Back through the pier' };
+  }
+  function computeDoBoth(port) {
+    const slot = state.plan[port.id] || {};
+    const cfg = getDoBoth(port.id);
+    const p = getExcursionById(slot.primary), b = getExcursionById(slot.backup);
+    const items = [];
+    if (p && cfg.primary) items.push({ role: 'Primary', item: p });
+    if (b && cfg.backup) items.push({ role: 'Backup', item: b });
+    if (items.length === 2 && cfg.backupFirst) items.reverse();
+    const res = { port, p, b, cfg, items, timeline: [], costLines: [], low: 0, high: 0, travelMin: 0, travelFare: 0, onsiteMin: 0, backAt: null, target: null, fit: 'na' };
+    if (!items.length) return res;
+    const arrive = minutesFromTime(port.shipHours.split('–')[0].trim());
+    const depart = minutesFromTime(port.shipHours.split('–').pop().trim());
+    let t = arrive + DISEMBARK_MIN;
+    res.timeline.push({ t, text: 'Off the ship and leave the pier', travel: false });
+    items.forEach((entry, i) => {
+      const d = DO_BOTH_DATA[entry.item.id] || { leg: 30, onsite: 120, taxi: 0 };
+      if (i === 0) { res.timeline.push({ t, text: 'Ride to ' + entry.item.title + ' (' + fmtDur(d.leg) + ')', travel: true }); t += d.leg; res.travelMin += d.leg; }
+      res.timeline.push({ t, text: entry.role + ': ' + entry.item.title + ' · ~' + fmtDur(d.onsite) + ' on site', travel: false });
+      t += d.onsite; res.onsiteMin += d.onsite;
+      if (!res.lunchAt && (t >= LUNCH_EARLIEST || i === items.length - 1)) {
+        if (t < LUNCH_EARLIEST) { const extra = LUNCH_EARLIEST - t; res.timeline.push({ t, text: 'Extra free time at ' + entry.item.title + ' before lunch (~' + fmtDur(extra) + ')', travel: false }); t += extra; res.onsiteMin += extra; }
+        res.lunchAt = t; res.lunchWhere = entry.item;
+        const spots = (typeof LUNCH_SPOTS !== 'undefined' && LUNCH_SPOTS[entry.item.id]) || [];
+        const first = spots[0];
+        const where = !first ? ' near ' + entry.item.title
+          : /Check the tour/.test(first.name) ? ' break (check whether the tour includes lunch)'
+          : /Back on the ship/.test(first.name) ? ' break near ' + entry.item.title + ' (few food options here)'
+          : ' at ' + first.name;
+        res.timeline.push({ t, text: 'Lunch' + where + ' (~' + fmtDur(LUNCH_MIN) + '; food cost is in the all-in estimate)', travel: false, lunch: true });
+        t += LUNCH_MIN; res.lunchMin = LUNCH_MIN;
+      }
+      if (i === 0 && items.length === 2) {
+        const hop = doBothHop(port.id, entry.item, items[1].item);
+        res.hop = hop;
+        res.timeline.push({ t, text: hop.label + ' to the next stop (' + fmtDur(hop.min) + ')', travel: true });
+        t += hop.min; res.travelMin += hop.min;
+      }
+      if (i === items.length - 1) { res.timeline.push({ t, text: 'Ride back to the pier (' + fmtDur(d.leg) + ')', travel: true }); t += d.leg; res.travelMin += d.leg; }
+    });
+    res.backAt = t;
+    res.timeline.push({ t, text: 'Back at the pier', travel: false });
+    // Target = the stricter back-by time of the included picks
+    const targets = items.map(e => minutesFromTime(e.item.backBy)).filter(Number.isFinite);
+    res.target = targets.length ? Math.min(...targets) : depart - 60;
+    res.slack = res.target - res.backAt;
+    res.fit = res.slack >= 30 ? 'ok' : (res.slack >= 0 ? 'tight' : 'bad');
+    res.depart = depart;
+    // Costs
+    items.forEach(e => { res.costLines.push({ label: e.role + ': ' + e.item.title + ' (all-in)', low: e.item.estAllInLow, high: e.item.estAllInHigh }); res.low += e.item.estAllInLow; res.high += e.item.estAllInHigh; });
+    items.forEach(e => { const d = DO_BOTH_DATA[e.item.id]; if (d && !d.pierOnly) res.travelFare += 2 * (d.taxi || 0); });
+    if (res.hop && res.hop.direct) {
+      res.costLines.push({ label: 'Direct taxi hop between stops', low: res.hop.fare, high: res.hop.fare, sign: '+' });
+      res.costLines.push({ label: 'Pier taxi legs you skip', low: -res.hop.saved, high: -res.hop.saved, sign: '−' });
+      res.low += res.hop.fare - res.hop.saved; res.high += res.hop.fare - res.hop.saved;
+      res.travelFare += res.hop.fare - res.hop.saved;
+    }
+    return res;
+  }
+  function fitText(r) {
+    if (r.fit === 'ok') return 'Fits comfortably: back about ' + fmtDur(r.slack) + ' before the ' + fmtClock(r.target) + ' back-by time.';
+    if (r.fit === 'tight') return 'Tight: only ' + fmtDur(r.slack) + ' to spare before the ' + fmtClock(r.target) + ' back-by time. Cut on-site time or pick a closer stop.';
+    return "Doesn't fit: about " + fmtDur(-r.slack) + ' past the ' + fmtClock(r.target) + ' back-by time. Cut that much on-site time or switch one pick off.';
+  }
+  function chipFor(r) {
+    if (!r.items.length) return '<span class="doboth-chip na">Nothing on</span>';
+    const map = { ok: ['ok', 'Fits'], tight: ['tight', 'Tight'], bad: ['bad', "Doesn't fit"] };
+    const [c, t] = map[r.fit]; return '<span class="doboth-chip ' + c + '">' + t + '</span>';
+  }
+  function toggleButton(portId, role, item, on) {
+    return `<button type="button" class="doboth-toggle ${on && item ? 'on' : ''}" data-doboth-port="${portId}" data-doboth-role="${role}" aria-pressed="${on && item ? 'true' : 'false'}" ${item ? '' : 'disabled'}>
+      <span class="doboth-switch" aria-hidden="true"></span>
+      <span class="doboth-toggle-text"><span class="doboth-role">${role === 'primary' ? 'Primary pick' : 'Backup pick'}</span><span class="doboth-name">${item ? escapeHtml(item.title) : 'None selected yet'}</span></span>
+    </button>`;
+  }
+  function renderDoBoth() {
+    const body = document.getElementById('doboth-body'); if (!body) return;
+    const filter = state.portFilter || 'ALL';
+    const pbtn = document.getElementById('doboth-print');
+    if (pbtn) { pbtn.textContent = filter === 'ALL' ? '🖨️ Print All Port Days' : '🖨️ Print Day Plan'; pbtn.disabled = !PORTS.some(p => (filter === 'ALL' || p.id === filter) && computeDoBoth(p).items.length); }
+    if (filter !== 'ALL') {
+      const port = PORTS.find(p => p.id === filter); if (!port) { body.innerHTML = ''; return; }
+      const r = computeDoBoth(port);
+      if (!r.p && !r.b) { body.innerHTML = `<p class="doboth-empty">No Primary or Backup pick for ${escapeHtml(port.date)} yet. Pick both from the cards below to see the combined day.</p>`; return; }
+      const toggles = `<div class="doboth-toggles">${toggleButton(port.id, 'primary', r.p, r.cfg.primary)}${toggleButton(port.id, 'backup', r.b, r.cfg.backup)}</div>`;
+      if (!r.items.length) { body.innerHTML = toggles + '<p class="doboth-empty">Both picks are off. Turn one on to see the summary.</p>'; return; }
+      const swap = r.items.length === 2 ? `<div class="doboth-actions"><button type="button" class="doboth-mini" data-doboth-swap="${port.id}">⇅ Swap order (do ${r.cfg.backupFirst ? 'Primary' : 'Backup'} first)</button></div>` : '';
+      const costRows = r.costLines.map(c => `<li><span>${escapeHtml(c.label)}</span><span>${c.sign === '−' ? '−' + formatUsd(-c.low) : (c.sign === '+' ? '+' + formatUsd(c.low) : formatUsd(c.low) + '–' + formatUsd(c.high))}</span></li>`).join('');
+      body.innerHTML = `${toggles}${swap}
+        <div class="doboth-fit ${r.fit}"><strong>${escapeHtml(port.date)} · ${escapeHtml(port.name)}</strong> (ship ${escapeHtml(port.shipHours)}). ${escapeHtml(fitText(r))}</div>
+        <div class="doboth-metrics">
+          <div class="doboth-metric"><span class="lbl">Total est. cost</span><span class="val">${formatUsd(r.low)}–${formatUsd(r.high)}</span><span class="sub">All-in, family of 4</span></div>
+          <div class="doboth-metric"><span class="lbl">Travel time</span><span class="val">${fmtDur(r.travelMin)}</span><span class="sub">${r.hop ? 'Including ' + fmtDur(r.hop.min) + ' between stops' : 'Round trip from the pier'}</span></div>
+          <div class="doboth-metric"><span class="lbl">Taxi spend</span><span class="val">~${formatUsd(r.travelFare)}</span><span class="sub">DIY legs only; guided tours include transport</span></div>
+          <div class="doboth-metric"><span class="lbl">Time on site</span><span class="val">${fmtDur(r.onsiteMin)}</span><span class="sub">Plus ${fmtDur(r.lunchMin || 0)} lunch at ${fmtClock(r.lunchAt)}</span></div>
+          <div class="doboth-metric"><span class="lbl">Back at pier</span><span class="val">${fmtClock(r.backAt)}</span><span class="sub">Back-by ${fmtClock(r.target)} · ship leaves ${fmtClock(r.depart)}</span></div>
+        </div>
+        <p class="doboth-sub-h">Day timeline</p>
+        <ul class="doboth-timeline">${r.timeline.map(x => `<li class="${x.travel ? 'travel' : (x.lunch ? 'lunch' : '')}"><span class="t">${fmtClock(x.t)}</span>${escapeHtml(x.text)}</li>`).join('')}</ul>
+        ${(() => { const ls = lunchSpotsFor(r); if (!ls) return ''; return `<p class="doboth-sub-h">Lunch nearby · ${escapeHtml(ls.at.title)}</p><ul class="doboth-lunch">${ls.list.map(x => `<li><strong>${escapeHtml(x.name)}</strong> · ${escapeHtml(x.note)}<br><span>${escapeHtml(x.where)}</span></li>`).join('')}</ul><p class="doboth-note">🍱 ${escapeHtml(SHIP_FOOD_NOTE)}</p>`; })()}
+        <p class="doboth-sub-h">Cost breakdown</p>
+        <ul class="doboth-costlines">${costRows}<li class="total"><span>Total</span><span>${formatUsd(r.low)}–${formatUsd(r.high)}</span></li></ul>
+        <p class="doboth-note">Times and fares are planning estimates. Guided-tour start times are set by the operator, so check slot times before booking both. Agree every taxi fare before you ride.</p>`;
+      return;
+    }
+    // All dates overview
+    const rows = PORTS.map(port => computeDoBoth(port));
+    let low = 0, high = 0, travel = 0, fare = 0, pLow = 0, pHigh = 0, active = 0;
+    rows.forEach(r => { low += r.low; high += r.high; travel += r.travelMin; fare += r.travelFare; if (r.items.length) active++; if (r.p) { pLow += r.p.estAllInLow; pHigh += r.p.estAllInHigh; } });
+    const pill = (r, role) => { const item = role === 'primary' ? r.p : r.b; const on = item && r.cfg[role]; return `<button type="button" class="doboth-pill ${on ? 'on' : ''}" data-doboth-port="${r.port.id}" data-doboth-role="${role}" aria-pressed="${on ? 'true' : 'false'}" ${item ? '' : 'disabled'} title="${item ? escapeHtml(item.title) : 'None selected'}">${role === 'primary' ? 'Primary' : 'Backup'}</button>`; };
+    const trs = rows.map(r => `<tr>
+        <td><strong>${escapeHtml(r.port.date)}</strong><br><span style="color:var(--muted)">${escapeHtml(r.port.name.split(',')[0])}</span></td>
+        <td><div class="doboth-pills">${pill(r, 'primary')}${pill(r, 'backup')}</div></td>
+        <td>${r.items.length ? formatUsd(r.low) + '–' + formatUsd(r.high) : '—'}</td>
+        <td>${r.items.length ? fmtDur(r.travelMin) + (r.travelFare ? '<br><span style="color:var(--muted)">~' + formatUsd(r.travelFare) + ' taxis</span>' : '') : '—'}</td>
+        <td>${r.items.length ? fmtClock(r.backAt) + '<br>' + chipFor(r) : chipFor(r)}</td>
+      </tr>`).join('');
+    body.innerHTML = `<div class="doboth-metrics">
+        <div class="doboth-metric"><span class="lbl">Total est. cost</span><span class="val">${active ? formatUsd(low) + '–' + formatUsd(high) : '$0'}</span><span class="sub">With the picks switched on below</span></div>
+        <div class="doboth-metric"><span class="lbl">Primary only</span><span class="val">${pLow ? formatUsd(pLow) + '–' + formatUsd(pHigh) : '$0'}</span><span class="sub">${active && pLow ? 'Difference ~' + formatUsd(Math.round(((low + high) - (pLow + pHigh)) / 2)) : 'For comparison'}</span></div>
+        <div class="doboth-metric"><span class="lbl">Travel time</span><span class="val">${fmtDur(travel)}</span><span class="sub">Across all port days</span></div>
+        <div class="doboth-metric"><span class="lbl">Taxi spend</span><span class="val">~${formatUsd(fare)}</span><span class="sub">DIY legs only</span></div>
+      </div>
+      <div class="doboth-table-wrap"><table class="doboth-table">
+        <thead><tr><th>Day</th><th>Include</th><th>Est. cost</th><th>Travel</th><th>Back at pier</th></tr></thead>
+        <tbody>${trs}</tbody>
+      </table></div>
+      <p class="doboth-note">Pick a date in Filter by Date to see that day's timeline, cost breakdown, and swap order. All figures are planning estimates.</p>`;
+  }
+
+
+  // ===== Lunch recommendations (sourced from Tripadvisor / venue sites, Dec 2026) =====
+  const L = {
+    nigels: { name: "Nigel's Boom Boom Beach Bar & Grill", note: 'On the sand at Smuggler’s Cove · casual Caribbean · $', where: 'Smuggler’s Cove, West End, Tortola' },
+    patricias: { name: "Patricia's Beach Bar", note: 'Small beach bar, well reviewed for lunch · $', where: 'Near Smuggler’s Cove, Tortola' },
+    tropfusion: { name: 'Tropical Fusion Beach Bar & Grill', note: 'Right at Long Bay · seafood/Caribbean · $$', where: 'Long Bay, West End, Tortola' },
+    myetts: { name: "Myett's Garden & Grille", note: 'Beachfront, easy for families · $$', where: 'Cane Garden Bay, Tortola' },
+    bananas: { name: "Banana's Bar & Grill", note: 'Top-rated small seafood spot on the bay · $$', where: 'Cane Garden Bay, Tortola' },
+    pierRT: { name: 'Road Town waterfront (SushiBar and others)', note: 'Walkable from the pier if you’re back early · $$', where: 'Waterfront Dr, Road Town · (284) 441-4444', },
+    saltplage: { name: 'Salt Plage (Siboney Beach Club)', note: 'Lunch under beach umbrellas, noon–3 PM · $$', where: 'Dickenson Bay, Antigua · (268) 462-2162' },
+    anas: { name: "Ana's on the Beach", note: 'Mediterranean/Caribbean on the beach; opens 11 AM, closed Mondays (Dec 16 is a Wednesday) · $$$', where: 'Dickenson Bay, Antigua · 268-562-8562' },
+    kontiki: { name: 'Kon Tiki Bar', note: 'Floating bar just off the beach—fun, drinks/snacks · $', where: 'Dickenson Bay, Antigua · (268) 764-7902' },
+    boardwalk: { name: 'Boardwalk Prime', note: 'Lunch right at the cruise harbour · $$$', where: 'Redcliffe Quay, St. John’s, Antigua' },
+    boatyard: { name: 'The Boatyard', note: 'On Carlisle Bay with loungers, showers, and free ride back to the cruise terminal for cruise guests (conditions apply); 9 AM–6 PM · $$', where: 'Bay Street, Bridgetown · (246) 826-4448' },
+    cuz: { name: "Cuz's Fish Stand", note: 'Famous marlin cutter; cash only, Mon–Fri, can sell out (Dec 17 is a Thursday) · $', where: 'Pebbles Beach parking lot, Carlisle Bay' },
+    lobster: { name: 'Lobster Alive', note: 'Sit-down seafood on the beach, opens noon · $$–$$$', where: 'Bay Street, Bridgetown · (246) 435-0305' },
+    prudys: { name: "Prudy's Escape", note: 'Little beach café at Pigeon Island, local plates · $', where: 'Pigeon Island, St. Lucia' },
+    parrot: { name: 'Thirsty Parrot', note: 'Fish tacos, good after the fort hike · $$', where: 'Near Pigeon Island, St. Lucia' },
+    spinnakers: { name: 'Spinnakers Beach Bar & Grill', note: 'Right on Reduit Beach, family-friendly · $$', where: 'Reduit Beach, Rodney Bay, St. Lucia' },
+    wingz: { name: 'Wingz N Tingz', note: 'Quick, cheap local plates near the beach · $', where: 'Rodney Bay, St. Lucia' },
+    reggae: { name: 'Reggae Beach Bar & Grill', note: 'Grilled fish, burgers, ribs; loungers & snorkeling; 10 AM–6 PM · $$', where: 'Cockleshell Beach (by Turtle Beach), SE Peninsula · (869) 762-5050' },
+    lionrock: { name: 'Lion Rock Beach Bar & Grill', note: 'Small, friendly, big Nevis views · $$', where: 'Cockleshell/SE Peninsula, St. Kitts' },
+    spicemill: { name: 'Spice Mill Restaurant', note: 'Sit-down Caribbean, a bit nicer · $$–$$$', where: 'Cockleshell Bay, St. Kitts' },
+    shipBack: { name: 'Back on the ship', note: 'Return to the ship and eat at the buffet (included); best when the tour finishes early', where: 'Your ship' },
+    tourIncl: { name: 'Check the tour listing', note: 'Many ship tours include a snack, drink, or lunch stop—confirm in the Cruise Planner before booking', where: 'Celebrity Cruise Planner' }
+  };
+  const LUNCH_SPOTS = {
+    'tortola-smugglers': [L.nigels, L.patricias, L.tropfusion],
+    'tortola-longbay': [L.tropfusion, L.nigels],
+    'tortola-canebrewers': [L.myetts, L.bananas],
+    'tortola-baths': [L.tourIncl, L.pierRT],
+    'antigua-dickenson': [L.saltplage, L.anas, L.kontiki],
+    'antigua-valleychurch': [L.boardwalk, L.shipBack],
+    'antigua-stingray': [L.tourIncl, L.boardwalk],
+    'antigua-dockyard': [L.tourIncl, L.boardwalk],
+    'barbados-carlisle-beach': [L.boatyard, L.cuz, L.lobster],
+    'barbados-carlisle-snorkel': [L.boatyard, L.cuz, L.lobster],
+    'barbados-harrisons': [L.tourIncl, L.boatyard, L.lobster],
+    'barbados-wildlife': [L.tourIncl, L.boatyard, L.cuz],
+    'stlucia-pigeon': [L.prudys, L.parrot],
+    'stlucia-reduit': [L.spinnakers, L.wingz],
+    'stlucia-sandyhoofs': [L.spinnakers, L.prudys, L.wingz],
+    'stlucia-pitons-guided': [L.tourIncl],
+    'stkitts-turtlebeach': [L.reggae, L.lionrock, L.spicemill],
+    'stkitts-cockleshell': [L.reggae, L.lionrock, L.spicemill],
+    'stkitts-southfriars': [L.reggae, L.spicemill],
+    'stkitts-blackrocks': [L.shipBack],
+    'stkitts-brimstone': [L.tourIncl, L.shipBack],
+    'stkitts-railway': [L.tourIncl, L.shipBack]
+  };
+  // Prefer lunch spots at whichever included stop has real restaurants
+  function lunchSpotsFor(r) {
+    const order = r.lunchWhere ? [r.lunchWhere, ...r.items.map(e => e.item).filter(i => i !== r.lunchWhere)] : r.items.map(e => e.item);
+    for (const it of order) { const list = (LUNCH_SPOTS[it.id] || []).filter(x => x !== L.tourIncl && x !== L.shipBack); if (list.length) return { at: it, list: LUNCH_SPOTS[it.id] }; }
+    const it = order[0]; return it ? { at: it, list: LUNCH_SPOTS[it.id] || [L.shipBack] } : null;
+  }
+  const SHIP_FOOD_NOTE = 'Celebrity does not provide packed lunches, and Caribbean ports generally don’t allow fresh food (fruit, sandwiches, meat) to be carried off the ship. Sealed, store-bought snacks like granola bars are usually fine; bottled water is fine.';
+  // ===== Print Day Plan =====
+  const PORT_CONTACTS = {
+    tortola: { emergency: '999 or 911 (police, fire, ambulance)', pier: 'Cyril B. Romney Tortola Pier Park, Road Town, Tortola, British Virgin Islands' },
+    antigua: { emergency: '999 or 911 (police, fire, ambulance)', pier: 'Heritage Quay / Redcliffe Quay cruise piers, St. John\u2019s, Antigua' },
+    barbados: { emergency: 'Police 211 · Ambulance 511 · Fire 311', pier: 'Bridgetown Cruise Terminal, Deep Water Harbour, Bridgetown, Barbados' },
+    stlucia: { emergency: '999 or 911 (police, fire, ambulance)', pier: 'Pointe Seraphine / La Place Carenage cruise terminals, Castries, St. Lucia' },
+    stkitts: { emergency: '911 (police, fire, ambulance)', pier: 'Port Zante Cruise Terminal, Basseterre, St. Kitts' }
+  };
+  const TRIP_CONTACTS = [
+    { label: 'U.S. Embassy Bridgetown, 24/7 emergency line for U.S. citizens', value: '+1-246-227-4000 · Wildey Business Park, St. Michael, Barbados (serves Antigua, Barbados, St. Kitts, St. Lucia)' },
+    { label: 'U.S. State Dept. emergency line (from anywhere)', value: '+1-202-501-4444' },
+    { label: 'Family at home calling the ship (satellite, ~$7.95/min)', value: '1-877-266-1020 (U.S.) · +1-321-953-9002 (outside U.S.); caller needs ship name and stateroom' },
+    { label: 'Celebrity existing reservations', value: '1-888-751-7804' }
+  ];
+  function dayPackingList(r) {
+    const text = r.items.map(e => [e.item.title, e.item.familyFit, e.item.risksAndMotion, e.item.bookingInstructions].join(' ')).join(' ').toLowerCase();
+    const has = re => re.test(text);
+    const list = [
+      'SeaPass cards for all 4 + adult photo IDs',
+      'Small USD bills for taxis, tips, and lunch (taxi fares agreed before riding)',
+      'This printed plan + confirmations; watch/phone set to ship time',
+      'Reef-safe sunscreen, sunglasses, hats',
+      'Refillable water bottles (filled onboard)',
+      'Motion-comfort pouch: Dramamine (adult + kids), ginger chews, Sea-Bands',
+      'Waterproof phone pouches + small dry bag',
+      'Light rain poncho or packable layer',
+      'Basic first aid: bandages, blister pads, hand sanitizer, wipes'
+    ];
+    if (has(/beach|swim|snorkel|bay|sandbar|stingray|turtle|reef|water/)) list.push('Swimsuits worn under clothes, rashguards, quick-dry towels or ship towel cards, cover-ups, change of dry clothes, wet bag');
+    if (has(/snorkel|reef|stingray|wreck|turtle/)) list.push('Water shoes; masks/snorkels if you own them (tours usually supply gear)');
+    if (has(/horse|riding|fort|fortress|hike|climb|rock|lava|trail|cave|tram|railway|wildlife|dockyard/)) list.push('Closed-toe sneakers with grip and socks');
+    if (has(/horse|riding/)) list.push('Long, comfortable shorts or pants for riding');
+    if (has(/ferry|virgin gorda|baths/)) list.push('Passports for all 4 (required for the BVI inter-island ferry)');
+    if (has(/beach|lounger|umbrella/)) list.push('Beach bag; cash for chair/umbrella rental');
+    if (has(/cave|railway|tram/)) list.push('Light layer for A/C or a breezy open-air ride');
+    list.push('Sealed, store-bought snacks for the kids (no fruit or buffet food off the ship)');
+    return list;
+  }
+  function printDayHtml(r) {
+    const port = r.port;
+    const c = PORT_CONTACTS[port.id] || {};
+    const bk = (state.booking && state.booking[port.id]) || {};
+    const esc = escapeHtml;
+    const timeline = r.timeline.map(x => `<tr class="${x.lunch ? 'lunch' : ''}"><td class="tm">${fmtClock(x.t)}</td><td>${x.lunch ? '🍽️ ' : (x.travel ? '🚕 ' : '📍 ')}${esc(x.text)}</td></tr>`).join('');
+    const picks = r.items.map(e => {
+      const it = e.item;
+      const isPrimary = e.role === 'Primary';
+      const links = (it.links || []).map(l => `<li>${esc(l.label)}: <span class="url">${esc(l.url)}</span></li>`).join('');
+      const bookingLine = isPrimary
+        ? `<p><strong>Booking status:</strong> ${esc(bk.status || 'Not booked')} &nbsp; <strong>Confirmation #:</strong> ${esc(bk.confirmation || '________________')}<br><strong>Meeting point / instructions:</strong> ${esc(bk.meeting || '________________________________')}</p>`
+        : `<p><strong>Confirmation #:</strong> ________________ &nbsp; <strong>Meeting point:</strong> ________________________</p>`;
+      return `<div class="pick"><h3>${esc(e.role)}: ${esc(it.title)}</h3>
+        <p class="meta">${esc(it.bookingType)} · ${esc(it.energy)} · Back to ship by ${esc(it.backBy)} · Est. all-in ${formatUsd(it.estAllInLow)}–${formatUsd(it.estAllInHigh)}</p>
+        ${bookingLine}
+        <p><strong>How to get there:</strong> ${esc(it.bookingInstructions)}</p>
+        <p><strong>Watch-outs:</strong> ${esc(it.risksAndMotion)}</p>
+        ${links ? `<ul class="links">${links}</ul>` : ''}
+        <p><strong>Driver / operator name &amp; phone:</strong> ________________________________</p></div>`;
+    }).join('');
+    const costs = r.costLines.map(cl => `<tr><td>${esc(cl.label)}</td><td class="num">${cl.sign === '−' ? '−' + formatUsd(-cl.low) : (cl.sign === '+' ? '+' + formatUsd(cl.low) : formatUsd(cl.low) + '–' + formatUsd(cl.high))}</td></tr>`).join('');
+    const fitLabel = { ok: 'Fits comfortably', tight: 'Tight', bad: "Doesn't fit" }[r.fit] || '';
+    const pack = dayPackingList(r).map(p => `<li><span class="box"></span>${esc(p)}</li>`).join('');
+    const contacts = [
+      { label: 'Local emergency (' + port.name + ')', value: c.emergency || 'Ask the port agent' },
+      { label: 'Cruise pier / meet-back location', value: c.pier || port.pierNote }
+    ].concat(TRIP_CONTACTS).map(x => `<tr><td>${esc(x.label)}</td><td>${esc(x.value)}</td></tr>`).join('');
+    return `<section class="day">
+      <header><h1>${esc(port.date)} · ${esc(port.name)}</h1>
+        <p class="sub">Ship in port ${esc(port.shipHours)} · Pier: ${esc(port.pierNote)}</p>
+        <div class="kpis"><div><span>Back at pier</span><b>${fmtClock(r.backAt)}</b></div><div><span>Back-by target</span><b>${fmtClock(r.target)}</b></div><div><span>Ship departs</span><b>${fmtClock(r.depart)}</b></div><div><span>Est. total</span><b>${formatUsd(r.low)}–${formatUsd(r.high)}</b></div><div><span>Travel</span><b>${fmtDur(r.travelMin)}</b></div><div><span>Plan check</span><b>${esc(fitLabel)}</b></div></div>
+        ${r.fit !== 'ok' ? `<p class="warn">${esc(fitText(r))}</p>` : ''}
+      </header>
+      <h2>Itinerary</h2><table class="tl">${timeline}</table>
+      ${(() => { const ls = lunchSpotsFor(r); if (!ls) return ''; return `<h2>Lunch Nearby · ${esc(ls.at.title)}</h2><table class="ct">${ls.list.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.note)}<br><span class="meta">${esc(x.where)}</span></td></tr>`).join('')}</table><p class="meta" style="margin:4px 0 0">${esc(SHIP_FOOD_NOTE)}</p>`; })()}
+      <h2>Excursion Details</h2>${picks}
+      <div class="cols">
+        <div><h2>Important Contacts &amp; Addresses</h2><table class="ct">${contacts}</table></div>
+        <div><h2>What to Bring</h2><ul class="pack">${pack}</ul></div>
+      </div>
+      <h2>Cost Breakdown</h2><table class="ct">${costs}<tr class="tot"><td>Total (family of 4, all-in)</td><td class="num">${formatUsd(r.low)}–${formatUsd(r.high)}</td></tr></table>
+      <p class="foot">Times, fares, and costs are planning estimates. Confirm tour start times, agree every taxi fare before riding, and keep 45+ minutes of buffer before all-aboard. Emergency numbers are from public listings; confirm with the ship's daily planner.</p>
+    </section>`;
+  }
+  function printDoBoth() {
+    const filter = state.portFilter || 'ALL';
+    const ports = filter === 'ALL' ? PORTS : PORTS.filter(p => p.id === filter);
+    const days = ports.map(computeDoBoth).filter(r => r.items.length);
+    if (!days.length) { alert('Switch on a Primary or Backup pick first, then print.'); return; }
+    const css = `*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;color:#102437;margin:0;font-size:11.5px;line-height:1.4}
+      .day{padding:18px 22px;page-break-after:always}.day:last-child{page-break-after:auto}
+      h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#5b21b6;border-bottom:2px solid #ddd6fe;padding-bottom:3px;margin:14px 0 6px}
+      h3{font-size:12.5px;margin:0 0 2px}.sub{margin:2px 0 8px;color:#5a7186}
+      .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.kpis div{border:1px solid #dde5ed;border-radius:6px;padding:5px 7px}.kpis span{display:block;font-size:9.5px;text-transform:uppercase;color:#5a7186}.kpis b{font-size:12.5px}
+      .warn{background:#fffbeb;border:1px solid #fcd34d;padding:6px 8px;border-radius:6px;margin:8px 0 0}
+      table{width:100%;border-collapse:collapse}td{padding:4px 6px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+      .tl .tm{width:72px;font-weight:700;white-space:nowrap}.tl tr.lunch td{background:#fef9c3}
+      .pick{border:1px solid #dde5ed;border-radius:6px;padding:7px 9px;margin-bottom:7px;page-break-inside:avoid}.pick p{margin:3px 0}.meta{color:#5a7186}
+      .links{margin:3px 0 3px 16px;padding:0}.url{color:#0c6b82;word-break:break-all}
+      .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;page-break-inside:avoid}
+      .ct td:first-child{font-weight:600;width:44%}.num{text-align:right;white-space:nowrap}.tot td{font-weight:800;border-bottom:none}
+      .pack{list-style:none;margin:0;padding:0}.pack li{display:flex;gap:7px;padding:3px 0}.box{flex:0 0 11px;height:11px;border:1.5px solid #334b61;border-radius:2px;margin-top:2px}
+      .foot{color:#5a7186;font-size:9.5px;margin-top:10px}
+      @page{size:letter;margin:.4in}`;
+    const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cruise Day Plan</title><style>${css}</style></head><body>${days.map(printDayHtml).join('')}</body></html>`;
+    let frame = document.getElementById('doboth-print-frame');
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.id = 'doboth-print-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+    document.body.appendChild(frame);
+    const fd = frame.contentWindow.document;
+    fd.open(); fd.write(doc); fd.close();
+    setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
+  }
+  function bindDoBoth() {
+    const panel = document.getElementById('doboth-panel'); if (!panel || panel.dataset.bound) return;
+    panel.dataset.bound = '1';
+    const pb = document.getElementById('doboth-print');
+    if (pb) pb.addEventListener('click', printDoBoth);
+    panel.addEventListener('click', e => {
+      const tg = e.target.closest('[data-doboth-role]');
+      if (tg && !tg.disabled) { const cfg = getDoBoth(tg.dataset.dobothPort); cfg[tg.dataset.dobothRole] = !cfg[tg.dataset.dobothRole]; saveState(); renderDoBoth(); return; }
+      const sw = e.target.closest('[data-doboth-swap]');
+      if (sw) { const cfg = getDoBoth(sw.dataset.dobothSwap); cfg.backupFirst = !cfg.backupFirst; saveState(); renderDoBoth(); }
+    });
+  }
+    function rangeText(lo, hi) { if (lo == null) return 'Not available'; return lo === hi ? '~' + formatUsd(lo) : '~' + formatUsd(lo) + '–' + formatUsd(hi); }
+    function renderCompare(item) {
+      const c = item.compare; if (!c) return '';
+      let verdict = '';
+      if (c.shipLow == null) verdict = 'DIY / direct booking only';
+      else if (c.diyLow == null) verdict = 'Cruise-line only';
+      else { const save = Math.round(((c.shipLow + c.shipHigh) - (c.diyLow + c.diyHigh)) / 2); verdict = save > 0 ? 'DIY saves ~' + formatUsd(save) : 'About the same'; }
+      return `<div class="compare-box"><p class="compare-title">Cruise Line vs. DIY · Family of 4 (base cost)</p>
+        <div class="compare-grid"><div class="compare-cell"><span class="compare-lbl">Book via Celebrity</span><span class="compare-val">${escapeHtml(rangeText(c.shipLow, c.shipHigh))}</span><span class="compare-sub">Ship-wait guarantee</span></div>
+        <div class="compare-cell"><span class="compare-lbl">Book DIY</span><span class="compare-val">${escapeHtml(rangeText(c.diyLow, c.diyHigh))}</span><span class="compare-sub">You own the return timing</span></div>
+        <div class="compare-cell compare-verdict"><span class="compare-lbl">Difference</span><span class="compare-val">${escapeHtml(verdict)}</span></div></div>
+        <p class="compare-note">${escapeHtml(c.note)} Planning estimates—verify live prices in the Celebrity Cruise Planner and with operators.</p></div>`;
+    }
     function getExcursionById(excId) {
       return EXCURSIONS.find(e => e.id === excId);
     }
@@ -3361,6 +3937,7 @@
                       Estimated All-In Port Spend (w/ Incidentals): ${formatUsd(item.estAllInLow)}–${formatUsd(item.estAllInHigh)}
                     </p>
                     <ul class="incidentals-list">${incidentalsHtml}</ul>
+                    ${renderCompare(item)}
                   </div>
 
                   <div
@@ -3562,6 +4139,9 @@
       }
 
       const costStats = { totalBaseUsd, totalAllInLow, totalAllInHigh, selectedTotal };
+      { let sh = 0, dy = 0, n = 0; PORTS.forEach(p => { const e = getExcursionById(state.plan[p.id].primary); if (e && e.compare && e.compare.shipLow != null && e.compare.diyLow != null) { sh += (e.compare.shipLow + e.compare.shipHigh) / 2; dy += (e.compare.diyLow + e.compare.diyHigh) / 2; n++; } });
+        const cmpEl = document.getElementById('live-compare-note');
+        if (cmpEl) cmpEl.textContent = n ? `Cruise line vs. DIY (${n} comparable port${n > 1 ? 's' : ''}): ~${formatUsd(Math.round(sh))} via Celebrity vs. ~${formatUsd(Math.round(dy))} DIY.` : ''; }
       document.getElementById('checklist-output').value = buildSummaryChecklistText(relaxCount, mediumCount, activeCount, costStats);
       renderPrintSheet(relaxCount, mediumCount, activeCount, costStats);
       updateReadiness(costStats);
@@ -4090,10 +4670,12 @@
     }
 
     function renderAll() {
+      bindDoBoth();
       syncControls();
       if (state.activeView === 'excursions') {
         renderCards();
         renderPlanner();
+        renderDoBoth();
       } else if (state.activeView === 'packing') {
         renderSharedPacking();
         renderMemberPacking();
@@ -4163,6 +4745,7 @@
         state.portFilter = btn.dataset.port;
         syncControls();
         renderCards();
+        renderDoBoth();
       });
     });
     document.querySelectorAll('#energy-filters .filter-chip').forEach(btn => {
@@ -4254,7 +4837,7 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
-    // v1.9.3: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    // v1.9.7: Turn the static Pre-Cruise Prep bullets into saved checkboxes
     function initPrepChecklist() {
       document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
         const list = card.querySelector('.prep-list');
