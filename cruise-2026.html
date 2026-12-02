@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.9.7 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.9.8 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -1103,7 +1103,7 @@
         position: sticky;
         top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
-        /* v1.9.7: keep the whole panel reachable when it is taller than the window */
+        /* v1.9.8: keep the whole panel reachable when it is taller than the window */
         max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
         max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
         overflow-y: auto;
@@ -1432,7 +1432,7 @@
     .prep-list li {
       margin-bottom: 8px;
     }
-    /* v1.9.7 Saved Prep Checkboxes */
+    /* v1.9.8 Saved Prep Checkboxes */
     .prep-list.prep-checklist { list-style: none; padding-left: 0; }
     .prep-checklist li { margin-bottom: 6px; }
     .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
@@ -2003,7 +2003,7 @@
     <div class="header-inner">
       <div class="header-top-meta">
         <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.9.3</span>
+        <span class="version-badge">Version 1.9.8</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -2283,7 +2283,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.9.7';
+    const APP_VERSION = 'v1.9.8';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -3156,7 +3156,10 @@
           { id: 'dan-shoes', text: 'Closed-toe sneakers (required for Sandy Hoofs horseback riding & fort climbs) + grippy water shoes + dinner shoes' },
           { id: 'dan-swim', text: '2–3 swim trunks, UV rashguard, wide-brim sun hat, polarized sunglasses & dry collared/casual shirt for return taxis' },
           { id: 'dan-dinner', text: 'Celebrity dining outfits: 2 Evening Chic looks (collared button-down & nice dark jeans/slacks) + Smart Casual resort shirts' },
-          { id: 'dan-tech', text: 'Cruise-compliant USB-only multi-port wall hub, European 2-pin outlet adapter & waterproof phone pouch' }
+          { id: 'dan-tech', text: 'Cruise-compliant USB-only multi-port wall hub, European 2-pin outlet adapter & waterproof phone pouch' },
+          { id: 'dan-custom-adapter', text: '220 Adapter - check 110-220' },
+          { id: 'dan-custom-printer', text: 'Printer and scrap book' },
+          { id: 'dan-custom-suite', text: 'Suite' }
         ],
         whatNotToBring: [
           'Surge-protected power strips, multi-plug AC outlet blocks, or extension cords — confiscated at Celebrity security as fire hazards.',
@@ -3177,7 +3180,8 @@
           { id: 'kri-shoes', text: 'Closed-toe athletic shoes (mandatory for St. Lucia beach horseback ride & fort climbs) + grippy water shoes + evening sandals' },
           { id: 'kri-swim', text: '2–3 swimsuits, breathable UV swim top, breezy dry cover-up for town/taxis & personal snorkel mask' },
           { id: 'kri-dinner', text: '2 Evening Chic dinner outfits (cocktail dress/jumpsuit or dressy top) + Smart Casual sundresses & light wrap for ship A/C' },
-          { id: 'kri-cabin', text: 'Magnetic wall hooks for wet swimwear, pool-chair towel clips & waterproof phone lanyard' }
+          { id: 'kri-cabin', text: 'Magnetic wall hooks for wet swimwear, pool-chair towel clips & waterproof phone lanyard' },
+          { id: 'kri-custom-wine', text: 'Wine' }
         ],
         whatNotToBring: [
           'Garment steamer or travel clothes iron — confiscated at embarkation security (flat irons, curling irons, and hair dryers ARE permitted).',
@@ -3295,13 +3299,15 @@
         stkitts: { status: 'Not booked', confirmation: '', deadline: '', meeting: '', paid: '' }
       },
       plan: {
-        tortola: { primary: '', backup: '' },
-        antigua: { primary: '', backup: '' },
-        barbados: { primary: '', backup: '' },
-        stlucia: { primary: '', backup: '' },
-        stkitts: { primary: '', backup: '' }
+        tortola: { primary: 'tortola-baths', backup: 'tortola-smugglers' },
+        antigua: { primary: 'antigua-stingray', backup: 'antigua-valleychurch' },
+        barbados: { primary: 'barbados-carlisle-snorkel', backup: 'barbados-carlisle-beach' },
+        stlucia: { primary: 'stlucia-sandyhoofs', backup: 'stlucia-pigeon' },
+        stkitts: { primary: 'stkitts-southfriars', backup: 'stkitts-cockleshell' }
       }
     };
+    // v1.9.8: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
+    const DEFAULT_PLAN = JSON.parse(JSON.stringify(state.plan));
 
     function showToast(message) { const toast=document.getElementById('app-toast'); if(!toast)return; toast.textContent=message; toast.hidden=false; clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.hidden=true,2600); }
     function saveState() { try { const { activeView, mobileExcursionPane, editingPackItemId, expanded, ...durable } = state; localStorage.setItem(STORAGE_KEY, JSON.stringify({state: durable, family:FAMILY_MEMBERS, shared:SHARED_PACKING_CATEGORIES})); const el=document.getElementById('save-status'); if(el) el.textContent='Saved locally · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); } catch(_) { const el=document.getElementById('save-status'); if(el) el.textContent='Local saving unavailable in this browser mode'; } }
@@ -3312,8 +3318,9 @@
       Object.assign(state, durableSaved);
       if (!state.prepChecks || typeof state.prepChecks !== 'object') state.prepChecks = {};
       state.plan = Object.assign({ tortola:{primary:'',backup:''}, antigua:{primary:'',backup:''}, barbados:{primary:'',backup:''}, stlucia:{primary:'',backup:''}, stkitts:{primary:'',backup:''} }, savedPlan);
+      if (!Object.values(state.plan).some(p => p && (p.primary || p.backup))) state.plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
       state.booking = Object.assign({ tortola:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, antigua:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, barbados:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stlucia:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''}, stkitts:{status:'Not booked',confirmation:'',deadline:'',meeting:'',paid:''} }, savedBooking);
-    } if(saved.family) FAMILY_MEMBERS.splice(0,FAMILY_MEMBERS.length,...saved.family); if(saved.shared) SHARED_PACKING_CATEGORIES.splice(0,SHARED_PACKING_CATEGORIES.length,...saved.shared); } catch(_) { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} } }
+    } if(saved.family) FAMILY_MEMBERS.splice(0,FAMILY_MEMBERS.length,...saved.family); if(saved.shared) SHARED_PACKING_CATEGORIES.splice(0,SHARED_PACKING_CATEGORIES.length,...saved.shared); } catch(e) { console.warn('Saved planner data could not be read; keeping it in storage.', e); } }
     function minutesFromTime(text) { const m=String(text).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!m)return null; let h=Number(m[1])%12; if(m[3].toUpperCase()==='PM')h+=12; return h*60+Number(m[2]); }
     function returnBuffer(port,item) { const departure=port.shipHours.split('–').pop().trim(); const diff=minutesFromTime(departure)-minutesFromTime(item.backBy); if(!Number.isFinite(diff)||diff<0)return 'Verify return buffer'; return Math.floor(diff/60)+' hr '+(diff%60)+' min buffer'; }
     function updateNavBadges(booked, pct) {
@@ -4837,7 +4844,7 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
-    // v1.9.7: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    // v1.9.8: Turn the static Pre-Cruise Prep bullets into saved checkboxes
     function initPrepChecklist() {
       document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
         const list = card.querySelector('.prep-list');
