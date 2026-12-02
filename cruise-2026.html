@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.10.2 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.10.4 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -1103,7 +1103,7 @@
         position: sticky;
         top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
-        /* v1.10.2: keep the whole panel reachable when it is taller than the window */
+        /* v1.10.4: keep the whole panel reachable when it is taller than the window */
         max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
         max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
         overflow-y: auto;
@@ -1432,7 +1432,7 @@
     .prep-list li {
       margin-bottom: 8px;
     }
-    /* v1.10.2 Saved Prep Checkboxes */
+    /* v1.10.4 Saved Prep Checkboxes */
     .prep-list.prep-checklist { list-style: none; padding-left: 0; }
     .prep-checklist li { margin-bottom: 6px; }
     .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
@@ -1952,6 +1952,11 @@
     .fix-trim { border-radius:6px; padding:6px 8px; }
     .fix-trim.flex { background:#ecfdf5; color:#065f46; }
     .fix-trim.fixed { background:#f1f5f9; color:#334b61; }
+    .doboth-addcost { color:var(--ink); }
+    .doboth-free { border:1px solid #bbf7d0; background:#f0fdf4; border-radius:10px; padding:10px 12px; margin:4px 0 12px; font-size:.84rem; color:var(--ink-secondary); }
+    .doboth-free ul { margin:0 0 0 18px; padding:0; }
+    .doboth-free li { margin:3px 0; }
+    .doboth-timeline li.free::before { border-color:#16a34a; background:#dcfce7; }
     .doboth-custom { font-size:.82rem; color:var(--ink-secondary); background:var(--surface-subtle); border:1px dashed var(--border-strong); border-radius:8px; padding:7px 10px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .doboth-lunch { list-style:none; margin:0 0 6px; padding:0; font-size:.83rem; }
     .doboth-lunch li { padding:6px 10px; border:1px solid #fde68a; background:#fffbeb; border-radius:8px; margin-bottom:6px; color:var(--ink-secondary); }
@@ -2033,7 +2038,7 @@
     <div class="header-inner">
       <div class="header-top-meta">
         <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.10.2</span>
+        <span class="version-badge">Version 1.10.4</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -2313,7 +2318,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.10.2';
+    const APP_VERSION = 'v1.10.4';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -3336,7 +3341,7 @@
         stkitts: { primary: 'stkitts-southfriars', backup: 'stkitts-cockleshell' }
       }
     };
-    // v1.10.2: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
+    // v1.10.4: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
     const DEFAULT_PLAN = JSON.parse(JSON.stringify(state.plan));
 
     function showToast(message) { const toast=document.getElementById('app-toast'); if(!toast)return; toast.textContent=message; toast.hidden=false; clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.hidden=true,2600); }
@@ -3430,6 +3435,7 @@
     stkitts: { 'sep|sep': [10, 25], 'north|sep': [50, 65], 'nw|sep': [45, 60], 'north|nw': [20, 35] }
   };
   const DISEMBARK_MIN = 30;
+  const COMFORT_MIN_TL = 30;
   const LUNCH_MIN = 45;
   const LUNCH_EARLIEST = 11 * 60 + 15;
   function fmtClock(mins) { if (mins == null || !Number.isFinite(mins)) return '—'; let h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60); if (m === 60) { h++; m = 0; } const ap = h >= 12 ? 'PM' : 'AM'; const h12 = h % 12 === 0 ? 12 : h % 12; return h12 + ':' + String(m).padStart(2, '0') + ' ' + ap; }
@@ -3492,6 +3498,7 @@
     });
     res.backAt = t;
     res.timeline.push({ t, text: 'Back at the pier', travel: false });
+    if (items.length === 1) { const tgt = Math.min(...items.map(e => minutesFromTime(e.item.backBy)).filter(Number.isFinite)); const fr = tgt - COMFORT_MIN_TL - t; if (fr >= 30) res.timeline.push({ t, text: 'Free time: ~' + fmtDur(fr) + ' near the pier or back aboard (ideas below)', travel: false, free: true }); }
     // Target = the stricter back-by time of the included picks
     const targets = items.map(e => minutesFromTime(e.item.backBy)).filter(Number.isFinite);
     res.target = targets.length ? Math.min(...targets) : depart - 60;
@@ -3499,7 +3506,12 @@
     res.fit = res.slack >= 30 ? 'ok' : (res.slack >= 0 ? 'tight' : 'bad');
     res.depart = depart;
     // Costs
-    items.forEach(e => { res.costLines.push({ label: e.role + ': ' + e.item.title + ' (all-in)', low: e.item.estAllInLow, high: e.item.estAllInHigh }); res.low += e.item.estAllInLow; res.high += e.item.estAllInHigh; });
+    items.forEach((e, i) => {
+      // First-listed pick carries the day's lunch & souvenir budget (Primary when both are on)
+      const isAnchor = items.length === 1 || e.role === 'Primary';
+      if (isAnchor) { res.costLines.push({ label: e.role + ': ' + e.item.title + ' (all-in, incl. lunch & souvenirs)', low: e.item.estAllInLow, high: e.item.estAllInHigh }); res.low += e.item.estAllInLow; res.high += e.item.estAllInHigh; }
+      else { const a = addOnCost(e.item); res.addOn = a; res.costLines.push({ label: e.role + ' add-on: ' + e.item.title + ' (' + a.parts + '; lunch counted once)', low: a.low, high: a.high }); res.low += a.low; res.high += a.high; }
+    });
     items.forEach(e => { const d = DO_BOTH_DATA[e.item.id]; if (d && !d.pierOnly) res.travelFare += 2 * (d.taxi || 0); });
     if (res.hop && res.hop.direct) {
       res.costLines.push({ label: 'Direct taxi hop between stops', low: res.hop.fare, high: res.hop.fare, sign: '+' });
@@ -3510,6 +3522,62 @@
     return res;
   }
 
+
+  // ===== Add-on cost when an excursion is the 2nd stop of the day =====
+  // Lunch & souvenirs are budgeted once per day (in the Primary's all-in), so the add-on is
+  // transport/activity + tips + on-site extras only. Built from each card's incidentals.
+  const ADDON_COST = {
+    'tortola-smugglers': [127, 162, 'Taxi $112 · tip $15–$20 · chairs $0–$30'],
+    'tortola-longbay': [127, 182, 'Taxi $112 · tip $15–$20 · loungers $0–$50'],
+    'tortola-canebrewers': [111, 178, 'Taxi $96–$128 · tip $15 · chairs $0–$35'],
+    'tortola-baths': [445, 460, 'Ship tour $420 · crew tips $20–$30 · locker $5–$10'],
+    'antigua-valleychurch': [105, 135, 'Taxi $65–$80 · tip $10–$15 · chairs/umbrella $30–$40 (shade is limited)'],
+    'antigua-dickenson': [36, 82, 'Taxi $28–$32 · tip $8–$10 · chairs $0–$40'],
+    'antigua-stingray': [335, 345, 'Tour + transfer $310 · tips $25–$35'],
+    'antigua-dockyard': [300, 310, 'Tour $280 · tips $20–$30'],
+    'barbados-carlisle-beach': [48, 105, 'Taxi $40 · tip $8–$10 · chairs $0–$55'],
+    'barbados-carlisle-snorkel': [220, 230, 'Boat + taxi $200 · crew tips $20–$30'],
+    'barbados-harrisons': [360, 365, 'Tour $340 · tips $20–$25'],
+    'barbados-wildlife': [360, 370, 'Tour $340 · tips $20–$30'],
+    'stlucia-sandyhoofs': [511, 526, 'Ride + van $476 · tips $35–$50'],
+    'stlucia-pigeon': [118, 151, 'Taxi $80 + park entry $26 · tip $12–$15 · chairs $0–$30'],
+    'stlucia-reduit': [70, 120, 'Taxi $60–$70 · tip $10–$15 · chairs $0–$35'],
+    'stlucia-pitons-guided': [510, 520, 'Tour $480 · tips $30–$40'],
+    'stkitts-southfriars': [70, 139, 'Taxi $60–$64 · tip $10–$15 · loungers $0–$60'],
+    'stkitts-cockleshell': [92, 135, 'Taxi $80 · tip $12–$15 · chairs $0–$40'],
+    'stkitts-turtlebeach': [90, 155, 'Taxi $80–$100 · tip $10–$15 · chairs $0–$40'],
+    'stkitts-blackrocks': [95, 132, 'Island-loop taxi $80–$100 · tip $15–$20 · stops $0–$12'],
+    'stkitts-brimstone': [187, 217, 'Private van $110–$140 · tip $20 · fort + gardens entry ~$57'],
+    'stkitts-railway': [540, 550, 'Ship tour $520 · tips $20–$30']
+  };
+  function addOnCost(item) { const a = ADDON_COST[item.id]; return a ? { low: a[0], high: a[1], parts: a[2] } : { low: item.estAllInLow, high: item.estAllInHigh, parts: 'All-in estimate' }; }
+  // Things to do with free time near each pier (walkable or a short taxi)
+  const PIER_IDEAS = {
+    tortola: ['Road Town Pier Park shops and cafés (right at the pier)', 'J.R. O’Neal Botanic Gardens (~10-min walk)', 'Main Street’s colorful shops and Sunny Caribbee spice shop (~10-min walk)'],
+    antigua: ['Heritage Quay and Redcliffe Quay shops and cafés (right at the pier)', 'Museum of Antigua & Barbuda (~10-min walk)', 'St. John’s Cathedral (~10-min walk)'],
+    barbados: ['Cruise terminal shops (in the terminal)', 'Quick $5/pp taxi to Carlisle Bay for a swim at The Boatyard (~10 min)', 'Parliament Buildings and National Heroes Square in Bridgetown (short taxi)'],
+    stlucia: ['Pointe Seraphine duty-free shops (at the pier)', 'Castries Central Market for spices and crafts (~15-min walk)', 'Derek Walcott Square and Cathedral Basilica (~15-min walk)'],
+    stkitts: ['Port Zante shops and cafés (right at the pier)', 'The Circus and Independence Square (~5–10-min walk)', 'National Museum by The Circus (~5-min walk)']
+  };
+  const SHIP_IDEA = 'Head back aboard early: quieter pools and hot tubs, and the included buffet saves a paid lunch';
+  function freeTimeIdeas(r) {
+    const ideas = [];
+    const p = r.items.length === 1 ? r.items[0].item : null;
+    const free = r.target - COMFORT_MIN - r.backAt;
+    if (p && canTrim(p) && free >= 30) ideas.push('Stay longer at ' + p.title + ' (self-guided): up to ~' + fmtDur(Math.floor(free / 15) * 15) + ' more, then a later taxi pickup');
+    else if (p && !canTrim(p)) ideas.push(p.title + ' is vendor-led with a fixed length, so the extra time comes after you’re back at the pier');
+    (PIER_IDEAS[r.port.id] || []).forEach(x => ideas.push(x));
+    ideas.push(SHIP_IDEA);
+    return { free: Math.max(0, free), ideas };
+  }
+  function freeTimeHtml(r, compact) {
+    const ft = freeTimeIdeas(r);
+    if (ft.free < 30) return '';
+    return `<div class="doboth-free"><p class="doboth-sub-h" style="margin-top:0">How to use the extra ~${fmtDur(ft.free)}</p>
+      <p class="doboth-note" style="margin:0 0 6px">Back at the pier by ${fmtClock(r.backAt)}, and you still keep a ${COMFORT_MIN}-min cushion before the ${fmtClock(r.target)} back-by time.</p>
+      <ul>${ft.ideas.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+      ${compact ? '' : '<p class="doboth-note">Walk times are approximate. Check opening hours on the day.</p>'}</div>`;
+  }
   // ===== Fix suggestions for Tight / Doesn't-fit days =====
   // Fixed-length activities can't be shortened (ship tours, boat trips, horseback rides). Others have a sensible minimum.
   const FIXED_ONSITE = { 'barbados-carlisle-snorkel': true, 'stlucia-sandyhoofs': true };
@@ -3578,10 +3646,11 @@
         .slice(0, 3);
       alts.forEach(a => fixes.push({ kind: 'alt', title: 'Swap Backup to ' + a.x.title, detail: [a.x.energy, a.x.bookingType].concat(a.first ? ['do it first'] : [], a.trimmed).join(' · '), altId: a.x.id, altFirst: !!a.first, altOnsite: a.onsite, altLunch: a.lunchMin, after: a.after }));
     }
-    // 4) Last resort
-    if (two && !fixes.some(f => f.after.fit === 'ok')) {
+    // 4) Drop the Backup (always offered)
+    if (two && r.p && r.cfg.primary) {
       const po = computeDoBoth(r.port, { cfg: { backup: false } });
-      fixes.push({ kind: 'primaryOnly', title: 'Do the Primary only', detail: 'Keep the Backup as a rain or sold-out plan.', after: po });
+      const ft = freeTimeIdeas(po);
+      fixes.push({ kind: 'primaryOnly', title: 'Remove the Backup, do the Primary only', detail: 'Keep the Backup as a rain or sold-out plan' + (ft.free >= 30 ? '. Frees ~' + fmtDur(ft.free) + ' before the back-by cushion.' : '.'), after: po });
     }
     lastFixes[r.port.id] = fixes;
     return fixes;
@@ -3625,23 +3694,33 @@
     const customBar = custom ? `<div class="doboth-custom">✂️ Custom stop times are applied to this day. <button type="button" class="doboth-mini" data-doboth-reset="${r.port.id}">Reset to default times</button></div>` : '';
     if (!fixes.length) return customBar;
     const lab = { ok: 'Fits', tight: 'Tight', bad: "Doesn't fit" };
+    // Cost shown = what the option adds on top of doing the Primary alone
+    const po = computeDoBoth(r.port, { cfg: { backup: false } });
+    const addCost = f => {
+      if (f.kind === 'primaryOnly') { const sv = Math.round(((r.low + r.high) - (po.low + po.high)) / 2); return 'Adds $0' + (sv > 0 ? ' · saves ~' + formatUsd(sv) + ' vs. doing both' : ''); }
+      if (f.after.addOn) return 'Adds ' + formatUsd(Math.max(0, f.after.low - po.low)) + '–' + formatUsd(Math.max(0, f.after.high - po.high)) + ' to Primary (' + f.after.addOn.parts + ')';
+      const lo = Math.max(0, f.after.low - po.low), hi = Math.max(0, f.after.high - po.high);
+      return 'Adds ' + (lo === hi ? formatUsd(lo) : formatUsd(lo) + '–' + formatUsd(hi)) + ' to Primary';
+    };
     return customBar + `<div class="doboth-fixes"><p class="doboth-sub-h" style="margin-top:0">Suggested fixes</p>
       ${fixes.map((f, i) => {
         const alt = f.kind === 'alt' ? getExcursionById(f.altId) : null;
         const key = r.port.id + ':' + (f.altId || '');
-        const open = alt && openFixDetails[key];
+        const isPO = f.kind === 'primaryOnly';
+        const poKey = r.port.id + ':primaryOnly';
+        const open = (alt && openFixDetails[key]) || (isPO && openFixDetails[poKey]);
         let badges = '';
         if (alt) badges = trimBadge(alt);
         else if (f.kind === 'trim' || f.kind === 'swap') badges = r.items.map(e => `<span class="trim-who">${escapeHtml(e.role)}:</span> ${trimBadge(e.item)}`).join(' ');
         return `<div class="doboth-fix-wrap"><div class="doboth-fix">
         <div class="doboth-fix-text"><strong>${escapeHtml(f.title)}</strong><span>${escapeHtml(f.detail)}</span>
           ${badges ? `<span class="trim-row">${badges}</span>` : ''}
-          <span class="doboth-fix-res">Back at ${fmtClock(f.after.backAt)} · <span class="doboth-chip ${f.after.fit}">${lab[f.after.fit] || ''}</span> · ${formatUsd(f.after.low)}–${formatUsd(f.after.high)}</span></div>
+          <span class="doboth-fix-res">Back at ${fmtClock(f.after.backAt)} · <span class="doboth-chip ${f.after.fit}">${lab[f.after.fit] || ''}</span> · <strong class="doboth-addcost">${addCost(f)}</strong></span></div>
         <div class="doboth-fix-btns">
-          ${alt ? `<button type="button" class="doboth-fix-more" data-fix-details="${key}" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Hide details ▲' : 'Details ▼'}</button>` : ''}
+          ${alt || isPO ? `<button type="button" class="doboth-fix-more" data-fix-details="${isPO ? poKey : key}" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Hide details ▲' : (isPO ? 'Free time ▼' : 'Details ▼')}</button>` : ''}
           <button type="button" class="doboth-fix-btn" data-fix-port="${r.port.id}" data-fix-idx="${i}">Apply</button>
         </div>
-      </div>${open ? fixDetailsHtml(r.port.id, alt) : ''}</div>`; }).join('')}</div>`;
+      </div>${open ? (isPO ? `<div class="fix-details">${freeTimeHtml(f.after, true) || '<p>Little extra time on this day; the Primary fills most of it.</p>'}</div>` : fixDetailsHtml(r.port.id, alt)) : ''}</div>`; }).join('')}</div>`;
   }
   function applyFix(portId, idx) {
     const f = (lastFixes[portId] || [])[idx]; if (!f) return;
@@ -3695,8 +3774,9 @@
           <div class="doboth-metric"><span class="lbl">Back at pier</span><span class="val">${fmtClock(r.backAt)}</span><span class="sub">Back-by ${fmtClock(r.target)} · ship leaves ${fmtClock(r.depart)}</span></div>
         </div>
         <p class="doboth-sub-h">Day timeline</p>
-        <ul class="doboth-timeline">${r.timeline.map(x => `<li class="${x.travel ? 'travel' : (x.lunch ? 'lunch' : '')}"><span class="t">${fmtClock(x.t)}</span>${escapeHtml(x.text)}</li>`).join('')}</ul>
+        <ul class="doboth-timeline">${r.timeline.map(x => `<li class="${x.travel ? 'travel' : (x.lunch ? 'lunch' : (x.free ? 'free' : ''))}"><span class="t">${fmtClock(x.t)}</span>${escapeHtml(x.text)}</li>`).join('')}</ul>
         ${(() => { const ls = lunchSpotsFor(r); if (!ls) return ''; return `<p class="doboth-sub-h">Lunch nearby · ${escapeHtml(ls.at.title)}</p><ul class="doboth-lunch">${ls.list.map(x => `<li><strong>${escapeHtml(x.name)}</strong> · ${escapeHtml(x.note)}<br><span>${escapeHtml(x.where)}</span></li>`).join('')}</ul><p class="doboth-note">🍱 ${escapeHtml(SHIP_FOOD_NOTE)}</p>`; })()}
+        ${r.items.length === 1 ? freeTimeHtml(r) : ''}
         <p class="doboth-sub-h">Cost breakdown</p>
         <ul class="doboth-costlines">${costRows}<li class="total"><span>Total</span><span>${formatUsd(r.low)}–${formatUsd(r.high)}</span></li></ul>
         <p class="doboth-note">Times and fares are planning estimates. Guided-tour start times are set by the operator, so check slot times before booking both. Agree every taxi fare before you ride.</p>`;
@@ -5031,7 +5111,7 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
-    // v1.10.2: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    // v1.10.4: Turn the static Pre-Cruise Prep bullets into saved checkboxes
     function initPrepChecklist() {
       document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
         const list = card.querySelector('.prep-list');
