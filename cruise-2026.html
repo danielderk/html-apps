@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cruise Excursion Planner · v1.9.8 · Celebrity Cruises (Dec 12–22)</title>
+  <title>Cruise Excursion Planner · v1.10.0 · Celebrity Cruises (Dec 12–22)</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACK0lEQVR42mNgGAWjYBRQC9gA8Ssg/gvEd4G4D4j5hponZgDxfzRsMNQ8sQuLJ0yHmif+Y8GDEugAcQEQtwBxHlJI12LxwDw0vX5AvAdNzWYgVqeHw7WB+AWOkAbhozjExYDYEog/4tELwhNp6XgNApbjw0+JUHMOiGuAmINWHvhDgQfw4ZVALErrpJOOZOEPKjo+nV6ZVgaHuDUQT6HQE6B8MQ2IpQayVFIF4llUiJGl9HR0CRC/pkGeOE9rh1vQKDMj40paOV6FSg4ExdwbAmpoAh5SMZRjoGaqAXE7FnkrajvehAhHzQXiACBWBmJZKPsxHvWr0OxIQZIrprYHWvA4pISA3ul49C5GU8sHLVqbqO2BNVgsByUpSTR1iUA8G4jno4l34fGEE5paDmgdQ1WwA83SU1jUFCHJX8IifwiHBy7Qo9xfSaCs5kZzlDYWNTz0LnWQQSNSyxIb2ITkmON4zCnC4QFdWnvAFaltjw4U0RzjQUbPzZAesZBKZH+YnAKBg2GAgASaQ1qI0OODpuf7QLZEF6A5RoiMAYCewTIScYYEfV8HQ/JBL1FSSNB7FK1NNCDgGZoHuEjQuwiI5wyk49Ez73MS9asN9OBWDZoHpg21YUT0ZrLbUB8HHVLAZ6h7YMpANIepCa4Q6FUNOgDq37ZBOzG4hhbXAXHsYHT8NDJGHDwGi+NPUTBs4jXQjs+jwtjPgIJnVPBA2EB64AMVPFDKMApGweAEADML/F+wZi7HAAAAAElFTkSuQmCC">
   <style>
     :root {
@@ -1103,7 +1103,7 @@
         position: sticky;
         top: calc(var(--nav-offset, 68px) + 12px);
         align-self: start;
-        /* v1.9.8: keep the whole panel reachable when it is taller than the window */
+        /* v1.10.0: keep the whole panel reachable when it is taller than the window */
         max-height: calc(100vh - var(--nav-offset, 68px) - 24px);
         max-height: calc(100dvh - var(--nav-offset, 68px) - 24px);
         overflow-y: auto;
@@ -1432,7 +1432,7 @@
     .prep-list li {
       margin-bottom: 8px;
     }
-    /* v1.9.8 Saved Prep Checkboxes */
+    /* v1.10.0 Saved Prep Checkboxes */
     .prep-list.prep-checklist { list-style: none; padding-left: 0; }
     .prep-checklist li { margin-bottom: 6px; }
     .prep-check-label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: background .15s ease; }
@@ -1918,11 +1918,20 @@
     .itinerary-booking-details summary { cursor:pointer; font-size:.74rem; font-weight:700; color:var(--brand); margin-top:6px; }
     .itinerary-booking-details .status-row { grid-template-columns:1fr; }
     .itinerary-booking-details .status-field label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); }
-    .doboth-card { background:var(--surface); border:1px solid var(--border); border-top:4px solid #7c3aed; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:var(--space-4); margin-bottom:var(--space-5); }
+    .doboth-card { background:var(--surface); border:1px solid var(--border); border-top:4px solid #0c6b82; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:var(--space-4); margin-bottom:var(--space-5); }
     .doboth-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-    .doboth-print-btn { flex:0 0 auto; font:inherit; font-size:.84rem; font-weight:800; background:#7c3aed; color:#fff; border:1px solid #6d28d9; border-radius:999px; padding:7px 16px; cursor:pointer; box-shadow:var(--shadow-sm); }
-    .doboth-print-btn:hover { background:#6d28d9; }
+    .doboth-print-btn { flex:0 0 auto; font:inherit; font-size:.84rem; font-weight:800; background:#0c6b82; color:#fff; border:1px solid #095568; border-radius:999px; padding:7px 16px; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .doboth-print-btn:hover { background:#095568; }
     .doboth-print-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .doboth-fixes { border:1px solid #bfe3ea; background:#f4fafb; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+    .doboth-fix { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-top:1px solid #dcebef; }
+    .doboth-fix:first-of-type { border-top:none; }
+    .doboth-fix-text { display:flex; flex-direction:column; gap:2px; font-size:.84rem; color:var(--ink-secondary); min-width:0; }
+    .doboth-fix-text strong { color:var(--ink); }
+    .doboth-fix-res { font-size:.76rem; color:var(--muted); }
+    .doboth-fix-btn { flex:0 0 auto; font:inherit; font-size:.8rem; font-weight:800; background:var(--brand); color:#fff; border:1px solid var(--brand-hover); border-radius:999px; padding:5px 14px; cursor:pointer; }
+    .doboth-fix-btn:hover { background:var(--brand-hover); }
+    .doboth-custom { font-size:.82rem; color:var(--ink-secondary); background:var(--surface-subtle); border:1px dashed var(--border-strong); border-radius:8px; padding:7px 10px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .doboth-lunch { list-style:none; margin:0 0 6px; padding:0; font-size:.83rem; }
     .doboth-lunch li { padding:6px 10px; border:1px solid #fde68a; background:#fffbeb; border-radius:8px; margin-bottom:6px; color:var(--ink-secondary); }
     .doboth-lunch li span { font-size:.76rem; color:var(--muted); }
@@ -1933,10 +1942,10 @@
     .doboth-toggles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin-bottom:12px; }
     .doboth-toggle { display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--surface-subtle); cursor:pointer; text-align:left; font:inherit; color:var(--ink); width:100%; }
     .doboth-toggle:disabled { cursor:not-allowed; opacity:.55; }
-    .doboth-toggle.on { background:#f5f3ff; border-color:#a78bfa; }
+    .doboth-toggle.on { background:#e6f4f7; border-color:#7fc3d1; }
     .doboth-switch { flex:0 0 auto; width:36px; height:20px; border-radius:999px; background:#cbd5e1; position:relative; transition:background .15s; }
     .doboth-switch::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:left .15s; }
-    .doboth-toggle.on .doboth-switch { background:#7c3aed; }
+    .doboth-toggle.on .doboth-switch { background:#0c6b82; }
     .doboth-toggle.on .doboth-switch::after { left:18px; }
     .doboth-toggle-text { display:flex; flex-direction:column; min-width:0; }
     .doboth-role { font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
@@ -1950,18 +1959,18 @@
     .doboth-fit.ok { background:#ecfdf5; border-color:#6ee7b7; color:#065f46; }
     .doboth-fit.tight { background:#fffbeb; border-color:#fcd34d; color:#92400e; }
     .doboth-fit.bad { background:#fef2f2; border-color:#fca5a5; color:#991b1b; }
-    .doboth-timeline { list-style:none; margin:0 0 10px; padding:0; border-left:2px solid #ddd6fe; }
+    .doboth-timeline { list-style:none; margin:0 0 10px; padding:0; border-left:2px solid #bfe3ea; }
     .doboth-timeline li { position:relative; padding:0 0 9px 16px; font-size:.84rem; color:var(--ink-secondary); }
-    .doboth-timeline li::before { content:''; position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid #7c3aed; }
+    .doboth-timeline li::before { content:''; position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid #0c6b82; }
     .doboth-timeline li.travel::before { border-color:#94a3b8; }
     .doboth-timeline .t { display:inline-block; min-width:72px; font-weight:800; color:var(--ink); }
     .doboth-costlines { list-style:none; margin:0 0 10px; padding:0; font-size:.82rem; }
     .doboth-costlines li { display:flex; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px dashed var(--border); }
     .doboth-costlines li.total { font-weight:800; border-bottom:none; color:var(--ink); }
-    .doboth-sub-h { font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#5b21b6; margin:12px 0 6px; }
+    .doboth-sub-h { font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#0c6b82; margin:12px 0 6px; }
     .doboth-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
     .doboth-mini { font:inherit; font-size:.78rem; font-weight:700; border:1px solid var(--border-strong); background:#fff; color:var(--ink); border-radius:999px; padding:4px 12px; cursor:pointer; }
-    .doboth-mini:hover { border-color:#7c3aed; color:#5b21b6; }
+    .doboth-mini:hover { border-color:#0c6b82; color:#0c6b82; }
     .doboth-table-wrap { overflow-x:auto; }
     .doboth-table { width:100%; border-collapse:collapse; font-size:.82rem; }
     .doboth-table th, .doboth-table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
@@ -1974,7 +1983,7 @@
     .doboth-chip.na { background:var(--surface-subtle); color:var(--muted); border-color:var(--border); }
     .doboth-pills { display:flex; gap:4px; flex-wrap:wrap; }
     .doboth-pill { font:inherit; font-size:.72rem; font-weight:700; border-radius:999px; padding:2px 9px; border:1px solid var(--border-strong); background:#fff; color:var(--muted); cursor:pointer; }
-    .doboth-pill.on { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+    .doboth-pill.on { background:#0c6b82; border-color:#0c6b82; color:#fff; }
     .doboth-pill:disabled { opacity:.45; cursor:not-allowed; }
     .doboth-note { font-size:.74rem; color:var(--muted); margin:8px 0 0; }
     .compare-box { margin-top:12px; padding-top:10px; border-top:1px dashed #a7f3d0; }
@@ -2003,7 +2012,7 @@
     <div class="header-inner">
       <div class="header-top-meta">
         <p class="header-eyebrow">Celebrity Cruises · Dec 12–22, 2026 · Roundtrip Fort Lauderdale</p>
-        <span class="version-badge">Version 1.9.8</span>
+        <span class="version-badge">Version 1.10.0</span>
       </div>
       <h1 class="header-title">Cruise Excursion Planner</h1>
       <p class="header-subtitle">
@@ -2283,7 +2292,7 @@
 
   <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script>
-    const APP_VERSION = 'v1.9.8';
+    const APP_VERSION = 'v1.10.0';
     const STORAGE_KEY = 'cruisePlanner2026-v1.7';
     const SAIL_START_ISO = '2026-12-12T00:00:00-05:00';
     const SAIL_END_ISO = '2026-12-22T23:59:59-05:00';
@@ -3306,7 +3315,7 @@
         stkitts: { primary: 'stkitts-southfriars', backup: 'stkitts-cockleshell' }
       }
     };
-    // v1.9.8: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
+    // v1.10.0: family's saved picks, restored from the Dec 2 printout. Applied when browser storage has no picks.
     const DEFAULT_PLAN = JSON.parse(JSON.stringify(state.plan));
 
     function showToast(message) { const toast=document.getElementById('app-toast'); if(!toast)return; toast.textContent=message; toast.hidden=false; clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.hidden=true,2600); }
@@ -3416,10 +3425,13 @@
     if (hop) return { direct: true, min: hop[0], fare: hop[1], saved: (da.taxi || 0) + (db.taxi || 0), label: 'Direct taxi hop' };
     return { direct: false, min: da.leg + db.leg, fare: 0, saved: 0, label: (da.pierOnly || db.pierOnly) ? 'Back through the pier (guided tours start and end at the ship)' : 'Back through the pier' };
   }
-  function computeDoBoth(port) {
+  function computeDoBoth(port, ov) {
+    ov = ov || {};
     const slot = state.plan[port.id] || {};
-    const cfg = getDoBoth(port.id);
-    const p = getExcursionById(slot.primary), b = getExcursionById(slot.backup);
+    const cfg = Object.assign({}, getDoBoth(port.id), ov.cfg || {});
+    const onsiteOv = ov.onsite || cfg.onsite || {};
+    const lunchLen = ov.lunchMin != null ? ov.lunchMin : (cfg.lunchMin != null ? cfg.lunchMin : LUNCH_MIN);
+    const p = getExcursionById(slot.primary), b = getExcursionById(ov.backup !== undefined ? ov.backup : slot.backup);
     const items = [];
     if (p && cfg.primary) items.push({ role: 'Primary', item: p });
     if (b && cfg.backup) items.push({ role: 'Backup', item: b });
@@ -3433,8 +3445,9 @@
     items.forEach((entry, i) => {
       const d = DO_BOTH_DATA[entry.item.id] || { leg: 30, onsite: 120, taxi: 0 };
       if (i === 0) { res.timeline.push({ t, text: 'Ride to ' + entry.item.title + ' (' + fmtDur(d.leg) + ')', travel: true }); t += d.leg; res.travelMin += d.leg; }
-      res.timeline.push({ t, text: entry.role + ': ' + entry.item.title + ' · ~' + fmtDur(d.onsite) + ' on site', travel: false });
-      t += d.onsite; res.onsiteMin += d.onsite;
+      const onMin = onsiteOv[entry.item.id] != null ? onsiteOv[entry.item.id] : d.onsite;
+      res.timeline.push({ t, text: entry.role + ': ' + entry.item.title + ' · ~' + fmtDur(onMin) + ' on site' + (onMin < d.onsite ? ' (shortened from ' + fmtDur(d.onsite) + ')' : ''), travel: false });
+      t += onMin; res.onsiteMin += onMin;
       if (!res.lunchAt && (t >= LUNCH_EARLIEST || i === items.length - 1)) {
         if (t < LUNCH_EARLIEST) { const extra = LUNCH_EARLIEST - t; res.timeline.push({ t, text: 'Extra free time at ' + entry.item.title + ' before lunch (~' + fmtDur(extra) + ')', travel: false }); t += extra; res.onsiteMin += extra; }
         res.lunchAt = t; res.lunchWhere = entry.item;
@@ -3444,8 +3457,8 @@
           : /Check the tour/.test(first.name) ? ' break (check whether the tour includes lunch)'
           : /Back on the ship/.test(first.name) ? ' break near ' + entry.item.title + ' (few food options here)'
           : ' at ' + first.name;
-        res.timeline.push({ t, text: 'Lunch' + where + ' (~' + fmtDur(LUNCH_MIN) + '; food cost is in the all-in estimate)', travel: false, lunch: true });
-        t += LUNCH_MIN; res.lunchMin = LUNCH_MIN;
+        res.timeline.push({ t, text: 'Lunch' + where + ' (~' + fmtDur(lunchLen) + (lunchLen < LUNCH_MIN ? ', quick lunch' : '') + '; food cost is in the all-in estimate)', travel: false, lunch: true });
+        t += lunchLen; res.lunchMin = lunchLen;
       }
       if (i === 0 && items.length === 2) {
         const hop = doBothHop(port.id, entry.item, items[1].item);
@@ -3474,10 +3487,113 @@
     }
     return res;
   }
+
+  // ===== Fix suggestions for Tight / Doesn't-fit days =====
+  // Fixed-length activities can't be shortened (ship tours, boat trips, horseback rides). Others have a sensible minimum.
+  const FIXED_ONSITE = { 'barbados-carlisle-snorkel': true, 'stlucia-sandyhoofs': true };
+  const MIN_ONSITE = { 'stkitts-blackrocks': 20, 'stlucia-pigeon': 75 };
+  const QUICK_LUNCH_MIN = 30;
+  const COMFORT_MIN = 30;
+  const lastFixes = {};
+  function canTrim(item) { const d = DO_BOTH_DATA[item.id]; return !!d && !d.pierOnly && !FIXED_ONSITE[item.id]; }
+  function onsiteOf(r, item) { const o = (r.cfg.onsite || {})[item.id]; return o != null ? o : (DO_BOTH_DATA[item.id] || { onsite: 120 }).onsite; }
+  function planTrim(r, backupFirst) {
+    const port = r.port;
+    const base = computeDoBoth(port, { cfg: { backupFirst } });
+    let need = COMFORT_MIN - base.slack;
+    if (need <= 0) return null;
+    const onsite = Object.assign({}, r.cfg.onsite || {});
+    const changes = [];
+    // Trim the Backup first, then the Primary (you chose the Primary for a reason)
+    const order = [...base.items].sort((a, b) => (a.role === 'Backup' ? -1 : 1) - (b.role === 'Backup' ? -1 : 1));
+    order.forEach(e => {
+      if (need <= 0 || !canTrim(e.item)) return;
+      const cur = onsiteOf(r, e.item), min = MIN_ONSITE[e.item.id] || 60;
+      const cut = Math.min(cur - min, Math.ceil(need / 5) * 5);
+      if (cut > 0) { onsite[e.item.id] = cur - cut; need -= cut; changes.push('Shorten ' + e.role + ' (' + e.item.title + ') from ' + fmtDur(cur) + ' to ' + fmtDur(cur - cut)); }
+    });
+    let lunchMin = r.cfg.lunchMin != null ? r.cfg.lunchMin : LUNCH_MIN;
+    if (need > 0 && lunchMin > QUICK_LUNCH_MIN) { need -= lunchMin - QUICK_LUNCH_MIN; changes.push('Make lunch a quick ' + QUICK_LUNCH_MIN + '-min stop'); lunchMin = QUICK_LUNCH_MIN; }
+    if (!changes.length) return null;
+    const after = computeDoBoth(port, { cfg: { backupFirst }, onsite, lunchMin });
+    return { onsite, lunchMin, backupFirst, changes, after };
+  }
+  function suggestFixes(r) {
+    if (!r.items.length || r.fit === 'ok') return [];
+    const fixes = [];
+    const two = r.items.length === 2;
+    // 1) Swap order
+    if (two) {
+      const sw = computeDoBoth(r.port, { cfg: { backupFirst: !r.cfg.backupFirst } });
+      if (sw.slack >= r.slack + 10) fixes.push({ kind: 'swap', title: 'Swap the order', detail: 'Do the ' + (r.cfg.backupFirst ? 'Primary' : 'Backup') + ' first. The route back is shorter.', after: sw });
+    }
+    // 2) Trim time (current order, plus swapped order if that works better)
+    const t1 = planTrim(r, !!r.cfg.backupFirst);
+    const t2 = two ? planTrim(r, !r.cfg.backupFirst) : null;
+    const best = [t1, t2].filter(Boolean).sort((a, b) => b.after.slack - a.after.slack)[0];
+    if (best && best.after.slack > r.slack) {
+      const swapped = best.backupFirst !== !!r.cfg.backupFirst;
+      fixes.push({ kind: 'trim', title: 'Keep both picks, trim the time', detail: (swapped ? ['Swap the order'] : []).concat(best.changes).join(' · '), plan: best, after: best.after });
+    }
+    // 3) A different Backup that fits with your Primary
+    if (r.p && r.cfg.primary) {
+      const alts = EXCURSIONS.filter(x => x.portId === r.port.id && x.id !== r.p.id && x.id !== (r.b && r.b.id)).map(x => {
+          let best = null;
+          [false, true].forEach(first => {
+            const base = { backup: x.id, onsite: {}, lunchMin: LUNCH_MIN, cfg: { backup: true, backupFirst: first } };
+            let after = computeDoBoth(r.port, base), onsite = {}, lunchMin = LUNCH_MIN, trimmed = [];
+            let need = COMFORT_MIN - after.slack;
+            if (need > 0 && canTrim(x)) { const cur = (DO_BOTH_DATA[x.id] || {}).onsite || 120, min = MIN_ONSITE[x.id] || 60; const cut = Math.min(cur - min, Math.ceil(need / 5) * 5); if (cut > 0) { onsite[x.id] = cur - cut; need -= cut; trimmed.push('~' + fmtDur(cur - cut) + ' there'); } }
+            if (need > 0) { lunchMin = QUICK_LUNCH_MIN; trimmed.push('quick lunch'); }
+            if (trimmed.length) after = computeDoBoth(r.port, Object.assign({}, base, { onsite, lunchMin }));
+            const cand = { x, after, first, onsite, lunchMin, trimmed };
+            if (!best || cand.after.slack > best.after.slack) best = cand;
+          });
+          return best;
+        })
+        .filter(a => a.after.slack >= 0)
+        .sort((a, b) => (b.after.fit === 'ok') - (a.after.fit === 'ok') || a.trimmed.length - b.trimmed.length || a.after.low - b.after.low)
+        .slice(0, 3);
+      alts.forEach(a => fixes.push({ kind: 'alt', title: 'Swap Backup to ' + a.x.title, detail: [a.x.energy, a.x.bookingType].concat(a.first ? ['do it first'] : [], a.trimmed).join(' · '), altId: a.x.id, altFirst: !!a.first, altOnsite: a.onsite, altLunch: a.lunchMin, after: a.after }));
+    }
+    // 4) Last resort
+    if (two && !fixes.some(f => f.after.fit === 'ok')) {
+      const po = computeDoBoth(r.port, { cfg: { backup: false } });
+      fixes.push({ kind: 'primaryOnly', title: 'Do the Primary only', detail: 'Keep the Backup as a rain or sold-out plan.', after: po });
+    }
+    lastFixes[r.port.id] = fixes;
+    return fixes;
+  }
+  function renderFixes(r) {
+    const fixes = suggestFixes(r);
+    const cfg = r.cfg;
+    const custom = (cfg.onsite && Object.keys(cfg.onsite).length) || cfg.lunchMin != null;
+    const customBar = custom ? `<div class="doboth-custom">✂️ Custom stop times are applied to this day. <button type="button" class="doboth-mini" data-doboth-reset="${r.port.id}">Reset to default times</button></div>` : '';
+    if (!fixes.length) return customBar;
+    const lab = { ok: 'Fits', tight: 'Tight', bad: "Doesn't fit" };
+    return customBar + `<div class="doboth-fixes"><p class="doboth-sub-h" style="margin-top:0">Suggested fixes</p>
+      ${fixes.map((f, i) => `<div class="doboth-fix">
+        <div class="doboth-fix-text"><strong>${escapeHtml(f.title)}</strong><span>${escapeHtml(f.detail)}</span>
+          <span class="doboth-fix-res">Back at ${fmtClock(f.after.backAt)} · <span class="doboth-chip ${f.after.fit}">${lab[f.after.fit] || ''}</span> · ${formatUsd(f.after.low)}–${formatUsd(f.after.high)}</span></div>
+        <button type="button" class="doboth-fix-btn" data-fix-port="${r.port.id}" data-fix-idx="${i}">Apply</button>
+      </div>`).join('')}</div>`;
+  }
+  function applyFix(portId, idx) {
+    const f = (lastFixes[portId] || [])[idx]; if (!f) return;
+    const cfg = getDoBoth(portId);
+    let planChanged = false;
+    if (f.kind === 'swap') cfg.backupFirst = !cfg.backupFirst;
+    else if (f.kind === 'trim') { cfg.onsite = f.plan.onsite; cfg.lunchMin = f.plan.lunchMin; cfg.backupFirst = f.plan.backupFirst; }
+    else if (f.kind === 'alt') { state.plan[portId].backup = f.altId; cfg.backup = true; cfg.backupFirst = f.altFirst; cfg.onsite = f.altOnsite || {}; if (f.altLunch != null && f.altLunch !== LUNCH_MIN) cfg.lunchMin = f.altLunch; else delete cfg.lunchMin; if (!Object.keys(cfg.onsite).length) delete cfg.onsite; planChanged = true; }
+    else if (f.kind === 'primaryOnly') cfg.backup = false;
+    saveState();
+    if (planChanged && typeof renderAll === 'function') renderAll(); else renderDoBoth();
+    if (typeof showToast === 'function') showToast('Fix applied: ' + f.title);
+  }
   function fitText(r) {
     if (r.fit === 'ok') return 'Fits comfortably: back about ' + fmtDur(r.slack) + ' before the ' + fmtClock(r.target) + ' back-by time.';
-    if (r.fit === 'tight') return 'Tight: only ' + fmtDur(r.slack) + ' to spare before the ' + fmtClock(r.target) + ' back-by time. Cut on-site time or pick a closer stop.';
-    return "Doesn't fit: about " + fmtDur(-r.slack) + ' past the ' + fmtClock(r.target) + ' back-by time. Cut that much on-site time or switch one pick off.';
+    if (r.fit === 'tight') return 'Tight: only ' + fmtDur(r.slack) + ' to spare before the ' + fmtClock(r.target) + ' back-by time. See suggested fixes below.';
+    return "Doesn't fit: about " + fmtDur(-r.slack) + ' past the ' + fmtClock(r.target) + ' back-by time. See suggested fixes below.';
   }
   function chipFor(r) {
     if (!r.items.length) return '<span class="doboth-chip na">Nothing on</span>';
@@ -3505,6 +3621,7 @@
       const costRows = r.costLines.map(c => `<li><span>${escapeHtml(c.label)}</span><span>${c.sign === '−' ? '−' + formatUsd(-c.low) : (c.sign === '+' ? '+' + formatUsd(c.low) : formatUsd(c.low) + '–' + formatUsd(c.high))}</span></li>`).join('');
       body.innerHTML = `${toggles}${swap}
         <div class="doboth-fit ${r.fit}"><strong>${escapeHtml(port.date)} · ${escapeHtml(port.name)}</strong> (ship ${escapeHtml(port.shipHours)}). ${escapeHtml(fitText(r))}</div>
+        ${renderFixes(r)}
         <div class="doboth-metrics">
           <div class="doboth-metric"><span class="lbl">Total est. cost</span><span class="val">${formatUsd(r.low)}–${formatUsd(r.high)}</span><span class="sub">All-in, family of 4</span></div>
           <div class="doboth-metric"><span class="lbl">Travel time</span><span class="val">${fmtDur(r.travelMin)}</span><span class="sub">${r.hop ? 'Including ' + fmtDur(r.hop.min) + ' between stops' : 'Round trip from the pier'}</span></div>
@@ -3542,7 +3659,7 @@
         <thead><tr><th>Day</th><th>Include</th><th>Est. cost</th><th>Travel</th><th>Back at pier</th></tr></thead>
         <tbody>${trs}</tbody>
       </table></div>
-      <p class="doboth-note">Pick a date in Filter by Date to see that day's timeline, cost breakdown, and swap order. All figures are planning estimates.</p>`;
+      <p class="doboth-note">Pick a date in Filter by Date to see that day's timeline, cost breakdown, and suggested fixes for any Tight or Doesn't-fit day. All figures are planning estimates.</p>`;
   }
 
 
@@ -3692,7 +3809,7 @@
     if (!days.length) { alert('Switch on a Primary or Backup pick first, then print.'); return; }
     const css = `*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;color:#102437;margin:0;font-size:11.5px;line-height:1.4}
       .day{padding:18px 22px;page-break-after:always}.day:last-child{page-break-after:auto}
-      h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#5b21b6;border-bottom:2px solid #ddd6fe;padding-bottom:3px;margin:14px 0 6px}
+      h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#0c6b82;border-bottom:2px solid #bfe3ea;padding-bottom:3px;margin:14px 0 6px}
       h3{font-size:12.5px;margin:0 0 2px}.sub{margin:2px 0 8px;color:#5a7186}
       .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.kpis div{border:1px solid #dde5ed;border-radius:6px;padding:5px 7px}.kpis span{display:block;font-size:9.5px;text-transform:uppercase;color:#5a7186}.kpis b{font-size:12.5px}
       .warn{background:#fffbeb;border:1px solid #fcd34d;padding:6px 8px;border-radius:6px;margin:8px 0 0}
@@ -3725,6 +3842,10 @@
     panel.addEventListener('click', e => {
       const tg = e.target.closest('[data-doboth-role]');
       if (tg && !tg.disabled) { const cfg = getDoBoth(tg.dataset.dobothPort); cfg[tg.dataset.dobothRole] = !cfg[tg.dataset.dobothRole]; saveState(); renderDoBoth(); return; }
+      const fx = e.target.closest('[data-fix-port]');
+      if (fx) { applyFix(fx.dataset.fixPort, Number(fx.dataset.fixIdx)); return; }
+      const rs = e.target.closest('[data-doboth-reset]');
+      if (rs) { const cfg = getDoBoth(rs.dataset.dobothReset); delete cfg.onsite; delete cfg.lunchMin; saveState(); renderDoBoth(); return; }
       const sw = e.target.closest('[data-doboth-swap]');
       if (sw) { const cfg = getDoBoth(sw.dataset.dobothSwap); cfg.backupFirst = !cfg.backupFirst; saveState(); renderDoBoth(); }
     });
@@ -4844,7 +4965,7 @@
     updateHeaderCountdown();
     setInterval(updateHeaderCountdown, 1000);
 
-    // v1.9.8: Turn the static Pre-Cruise Prep bullets into saved checkboxes
+    // v1.10.0: Turn the static Pre-Cruise Prep bullets into saved checkboxes
     function initPrepChecklist() {
       document.querySelectorAll('#view-prep .prep-card').forEach((card, c) => {
         const list = card.querySelector('.prep-list');
